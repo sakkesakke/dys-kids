@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Dys Kids",
+  "short_name": "Dys Kids",
+  "start_url": "/en/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f6f3eb",
+  "theme_color": "#174936",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "lang": "en",
+  "description": "Read school questions aloud, break work into steps, and use a number line or place-value grid. Homework help for children with dyslexia."
+}

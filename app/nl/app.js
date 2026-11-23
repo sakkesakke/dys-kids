@@ -11,6 +11,27 @@ function applyRoom(){document.body.classList.toggle('roomy',roomy);$('roomy').se
 $('roomy').onclick=()=>{roomy=!roomy;applyRoom();save('roomy',roomy)};
 applyRoom();
 $('skip').onclick=event=>{event.preventDefault();$('app').focus()};
+const compactMenu = window.matchMedia('(max-width: 50rem)');
+const menuToggle = $('menu-toggle');
+const appMenu = $('app-menu');
+function showMenu(open) {
+ appMenu.hidden = !open;
+ menuToggle.setAttribute('aria-expanded', String(open));
+}
+function matchMenuWidth() {
+ menuToggle.hidden = !compactMenu.matches;
+ if (compactMenu.matches && appMenu.contains(document.activeElement)) menuToggle.focus();
+ showMenu(!compactMenu.matches);
+}
+matchMenuWidth();
+compactMenu.addEventListener('change', matchMenuWidth);
+menuToggle.onclick = () => showMenu(appMenu.hidden);
+menuToggle.closest('nav').addEventListener('keydown', event => {
+ if (event.key === 'Escape' && compactMenu.matches && !appMenu.hidden) {
+  showMenu(false);
+  menuToggle.focus();
+ }
+});
 const stopAudio=()=>window.speechSynthesis?.cancel();
 function getLocalVoice(language) {
  const voices = window.speechSynthesis?.getVoices() || [];
@@ -38,6 +59,7 @@ function render(moveFocus = true){
 document.addEventListener('click',event=>{
  const button=event.target.closest('[data-go]');
  if(!button)return;
+ if(compactMenu.matches) showMenu(false);
  if(button.hasAttribute('data-homework-example')) loadHomeworkExample();
  pendingExample=button.dataset.example==='true';
  pendingFocus=pendingExample?'reader':button.dataset.focus||'';

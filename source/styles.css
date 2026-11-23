@@ -201,3 +201,10 @@ button:disabled{opacity:.55;cursor:default}
 .front-tools div { border-top:2px solid #456553; padding:.6rem 0; }
 .front-tools a { display:inline-flex; align-items:center; min-height:44px; font-size:1.12rem; color:#174936; font-weight:700; }
 @media(max-width:700px){ .front-intro,.front-tools { grid-template-columns:1fr; } }
+#app-menu { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem; }
+@media (max-width:50rem) {
+  nav:has(#menu-toggle) { display:grid; grid-template-columns:minmax(0,1fr) auto; }
+  nav .brand:has(+ #menu-toggle) { width:auto; min-width:0; }
+  #menu-toggle { max-width:11rem; }
+  #app-menu { grid-column:1/-1; padding:.5rem 0; border-top:1px solid #617465; }
+}

@@ -128,7 +128,7 @@ markup = markup.replace('<link rel="stylesheet" href="styles.css">', '''
 <link rel="icon" href="/icon-32.png" sizes="32x32">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="theme-color" content="#174936">''')
-markup = markup.replace('</nav></header>', '__LANGUAGES__</nav></header>', 1)
+markup = markup.replace('</div></nav></header>', '__LANGUAGES__</div></nav></header>', 1)
 markup = markup.replace('</html>', '<script src="/install.js"></script>\n</html>')
 
 install_copy = json.loads((source / 'install.json').read_text())
@@ -148,6 +148,7 @@ for lang in languages:
     )
     page = localize_html(markup, lang).replace('__LANGUAGES__', '<div class="languages">' + links + '</div>')
     page = page.replace('<button id="roomy"', resource_links(lang) + '<button id="roomy"', 1)
+    page = page.replace('href="/manifest.webmanifest"', f'href="/{lang}/manifest.webmanifest"')
     home = re.search(r'<template id="home">([\s\S]*?)</template>', page)[1]
     page = page.replace('<main id="app" tabindex="-1"></main>', '<main id="app" tabindex="-1">' + home + '</main>')
     title = re.search(r'<title>(.*?)</title>', page)[1]
@@ -206,7 +207,7 @@ def write_guide_page(lang, suffix, title, description, contents):
     file.write_text(f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{heading}</title>{metadata(path, title + ' | Dys Kids', description, suffix)}
-<link rel="stylesheet" href="/styles.css"><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-32.png" sizes="32x32"><script defer src="/install.js"></script></head>
+<link rel="stylesheet" href="/styles.css"><link rel="manifest" href="/{lang}/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-32.png" sizes="32x32"><script defer src="/install.js"></script></head>
 <body><a class="skip" href="#guide">{skip}</a>
 <header><nav><a class="brand" href="/{lang}/">{wordmark}</a><div class="languages">{links}</div></nav></header>
 <main id="guide" tabindex="-1" class="guide">{contents}</main>
@@ -267,16 +268,20 @@ else:
 .language-home .languages { margin-top: .75rem; padding: 0; min-height: 0; }
 .creator p { margin: .3rem 0 0; }
 ''')
-(out / 'manifest.webmanifest').write_text(json.dumps({
+manifest = {
     'id': '/', 'name': 'Dys Kids', 'short_name': 'Dys Kids', 'start_url': '/', 'scope': '/',
     'display': 'standalone', 'background_color': '#f6f3eb', 'theme_color': '#174936',
     'icons': [{'src': f'/icon-{size}.png', 'sizes': f'{size}x{size}', 'type': 'image/png',
                'purpose': 'any maskable'} for size in (192, 512)]
-}, indent=2))
+}
+(out / 'manifest.webmanifest').write_text(json.dumps(manifest, indent=2))
+for lang in languages:
+    localized = {**manifest, 'start_url': f'/{lang}/', 'lang': lang, 'description': descriptions[lang]}
+    (out / lang / 'manifest.webmanifest').write_text(json.dumps(localized, ensure_ascii=False, indent=2))
 copyfile(source / 'install.js', out / 'install.js')
 assets = ['/', '/dys-kids-logo.png', '/ocr-models.js', '/styles.css', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
 for lang in languages:
-    assets.extend([f'/{lang}/', *(f'/{lang}/{name}' for name in ('app.js', 'math.js', 'homework.js', 'coach.js'))])
+    assets.extend([f'/{lang}/', f'/{lang}/manifest.webmanifest', *(f'/{lang}/{name}' for name in ('app.js', 'math.js', 'homework.js', 'coach.js'))])
 assets.extend(guide_paths)
 digest = hashlib.sha256()
 for url in assets:
