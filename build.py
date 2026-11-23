@@ -18,6 +18,7 @@ for line in (source / 'translations.tsv').read_text().splitlines():
     key, french, dutch = line.split('|')
     translations[key] = {'fr': french, 'nl': dutch}
 languages = {'en': 'English', 'fr': 'Français', 'nl': 'Nederlands'}
+reading_languages = {**languages, 'de': 'Deutsch', 'es': 'Español'}
 word_sets = {
     'fr': [
         ('re', 'faire', 'Faire quelque chose une deuxième fois.'),
@@ -71,7 +72,8 @@ def metadata(path, title, description, guide_suffix=None):
     ]
     suffix = guide_suffix or ''
     default = f'/en/{suffix}' if guide_suffix else '/'
-    for code, target in [('x-default', default), *((lang, f'/{lang}/{suffix}') for lang in languages)]:
+    editions = reading_languages if suffix.startswith(('guides/', 'faq/')) else languages
+    for code, target in [('x-default', default), *((lang, f'/{lang}/{suffix}') for lang in editions)]:
         lines.append(f'<link rel="alternate" hreflang="{code}" href="{origin}{target}">')
     return '\n'.join(lines)
 
@@ -133,10 +135,34 @@ markup = markup.replace('</html>', '<script src="/install.js"></script>\n</html>
 
 install_copy = json.loads((source / 'install.json').read_text())
 
+guides = json.loads((source / 'guides.json').read_text())
+family = json.loads((source / 'family.json').read_text())
+
+def faq_groups(lang):
+    copy = family[lang]
+    groups = []
+    for title, start in [(copy[3], 5), (copy[4], 9)]:
+        questions = ''.join(
+            f'<details class="install-option"><summary>{copy[i]}</summary><p>{copy[i + 1]}</p></details>'
+            for i in (start, start + 2)
+        )
+        groups.append(f'<section><h3>{title}</h3>{questions}</section>')
+    return ''.join(groups)
+
+def field_notes(lang):
+    blog, tips, faq = family[lang][:3]
+    entries = ''.join(
+        f'<li><a href="/{lang}/guides/{g["slug"]}/">{html.escape(g[lang][0])}</a>'
+        f'<p>{html.escape(g[lang][1])}</p></li>' for g in guides
+    )
+    return (f'<section class="field-notes"><h2>{tips}</h2>'
+            f'<p><a href="/{lang}/guides/">{blog}</a></p><ul>{entries}</ul></section>'
+            f'<section class="family-faq"><h2>{faq}</h2>{faq_groups(lang)}</section>')
+
 def resource_links(lang):
     copy = install_copy[lang]
     return (f'<div class="resource-links"><a href="/{lang}/guides/">{copy[10]}</a>'
-            f'<a href="/{lang}/install/">{copy[0]}</a></div>')
+            f'<a href="/{lang}/faq/">{family[lang][2]}</a><a href="/{lang}/install/">{copy[0]}</a></div>')
 
 for lang in languages:
     directory = out / lang
@@ -149,6 +175,10 @@ for lang in languages:
     page = localize_html(markup, lang).replace('__LANGUAGES__', '<div class="languages">' + links + '</div>')
     page = page.replace('<button id="roomy"', resource_links(lang) + '<button id="roomy"', 1)
     page = page.replace('href="/manifest.webmanifest"', f'href="/{lang}/manifest.webmanifest"')
+    page = page.replace('</template>', field_notes(lang) + '</template>', 1)
+    hero_install = f'<a class="front-get" href="/{lang}/install/">{install_copy[lang][0]}</a>'
+    page = page.replace('data-go="homework">' + translate('Help me with this homework', lang) + '</button>',
+                        'data-go="homework">' + translate('Help me with this homework', lang) + '</button> ' + hero_install, 1)
     home = re.search(r'<template id="home">([\s\S]*?)</template>', page)[1]
     page = page.replace('<main id="app" tabindex="-1"></main>', '<main id="app" tabindex="-1">' + home + '</main>')
     title = re.search(r'<title>(.*?)</title>', page)[1]
@@ -167,24 +197,23 @@ for lang in languages:
 
 (out / 'index.html').write_text('''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dys Kids | Homework help in three languages</title>__ROOT_META__<link rel="stylesheet" href="/styles.css"><link rel="manifest" href="/manifest.webmanifest">
+<title>Dys Kids | Homework help for kids with dyslexia</title>__ROOT_META__<link rel="stylesheet" href="/styles.css"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/icon-180.png"><body class="front"><a class="skip" href="#welcome">Skip to main content</a>
-<header class="front-header">__WORDMARK__<nav class="languages" aria-label="Choose your language"><a href="/en/" lang="en">English</a><a href="/fr/" lang="fr">Français</a><a href="/nl/" lang="nl">Nederlands</a></nav></header>
+<header class="front-header">__WORDMARK__<nav class="languages" aria-label="Navigation"><a href="/en/guides/">Blog</a><a href="/en/install/">Get the app</a><a href="/en/faq/">FAQ</a><a href="/en/" lang="en">English</a><a href="/fr/" lang="fr">Français</a><a href="/nl/" lang="nl">Nederlands</a><a href="/de/guides/" lang="de">Deutsch</a><a href="/es/guides/" lang="es">Español</a></nav></header>
 <main id="welcome" tabindex="-1"><section class="front-intro">
 <div><h1>Homework help for kids with dyslexia</h1>
 <p>Listen to a question. Break it into steps. Show your thinking with words or numbers.</p>
-<a class="primary start-link" href="/en/#homework">Start homework help</a></div>
+<a class="primary start-link" href="/en/#homework">Start homework help</a> <a class="front-get" href="/en/install/">Install the free app</a></div>
 <section class="front-sheet" aria-labelledby="sample-title"><h2 id="sample-title">Try a homework question</h2>
 <p>You have 16 books. A friend brings 7 more. How many now?</p>
 <details><summary>Show me one step</summary><p>Split 7 into 4 and 3. Add 4 to reach 20. Now add the last 3 books.</p></details></section></section>
-<section class="front-tools" aria-labelledby="more-title"><h2 id="more-title">More from Dys Kids</h2>
-<div><a href="/en/guides/">Read the homework blog</a><p>Try short guides to long words, reading and maths.</p></div>
-<div><a href="/en/install/">Install the free app</a><p>Add Dys Kids to your home screen for homework time.</p></div></section></main>
+__NOTES__<p class="front-install"><a href="/en/install/">Install the free app</a></p></main>
 <footer class="creator">Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</footer><script src="/install.js"></script></body></html>
-'''.replace('__RESOURCES__', resource_links('en')).replace('__WORDMARK__', wordmark).replace('__ROOT_META__', metadata('/', 'Dys Kids | Homework help in three languages', descriptions['en'])))
-guides = json.loads((source / 'guides.json').read_text())
+'''.replace('__NOTES__', field_notes('en')).replace('__WORDMARK__', wordmark).replace('__ROOT_META__', metadata('/', 'Dys Kids | Homework help for kids with dyslexia', descriptions['en'])))
 guide_paths = []
 guide_labels = {
+    'de': ('Hausaufgabenblog', 'Lese- und Rechentipps für Kinder mit Lese-Rechtschreib-Schwierigkeiten.', 'Zurück zum Blog', 'Quelle', 'Weitere Beiträge', 'Zum Hausaufgabenblog'),
+    'es': ('Blog de los deberes', 'Ideas de lectura y matemáticas para niños y niñas con dislexia.', 'Volver al blog', 'Fuente', 'Más artículos', 'Ir al blog'),
     'en': ('Homework guides', 'Reading and math routines you can try with a real homework question.', 'Back to homework guides', 'Source', 'Related guides', 'Open Dys Kids'),
     'fr': ('Guides pour les devoirs', 'Des méthodes de lecture et de maths à essayer sur un vrai devoir.', 'Retour aux guides', 'Source', 'Autres guides', 'Ouvrir Dys Kids'),
     'nl': ('Huiswerkgidsen', 'Lees- en rekenroutines voor een echte huiswerkopgave.', 'Terug naar de gidsen', 'Bron', 'Meer gidsen', 'Open Dys Kids'),
@@ -196,22 +225,32 @@ def write_guide_page(lang, suffix, title, description, contents):
     file = out / path.strip('/') / 'index.html'
     file.parent.mkdir(parents=True, exist_ok=True)
     label = guide_labels[lang][5]
+    home_url = f'/{lang}/' if lang in languages else f'/{lang}/guides/'
+    resources = (resource_links(lang) if lang in languages else
+                 f'<a href="/{lang}/faq/">{family[lang][2]}</a>')
+    manifest = f'/{lang}/manifest.webmanifest' if lang in languages else '/manifest.webmanifest'
+    editions = languages if suffix == 'install/' else reading_languages
     links = ' '.join(
         f'<a href="/{code}/{suffix}" lang="{code}" hreflang="{code}"'
         + (' aria-current="true"' if code == lang else '')
-        + f'>{name}</a>' for code, name in languages.items()
+        + f'>{name}</a>' for code, name in editions.items()
     )
     skip = html.escape(translate('Skip to main content', lang))
     credit = html.escape(translate('Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.', lang))
+    if lang in ('de', 'es'):
+        skip, credit = {
+            'de': ('Zum Inhalt', 'Erstellt von und im Eigentum von Said Amghar. © 2026 Said Amghar. Alle Rechte vorbehalten.'),
+            'es': ('Saltar al contenido', 'Creado por y propiedad de Said Amghar. © 2026 Said Amghar. Todos los derechos reservados.')
+        }[lang]
     heading = html.escape(title + ' | Dys Kids')
     file.write_text(f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{heading}</title>{metadata(path, title + ' | Dys Kids', description, suffix)}
-<link rel="stylesheet" href="/styles.css"><link rel="manifest" href="/{lang}/manifest.webmanifest"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-32.png" sizes="32x32"><script defer src="/install.js"></script></head>
+<link rel="stylesheet" href="/styles.css"><link rel="manifest" href="{manifest}"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-32.png" sizes="32x32"><script defer src="/install.js"></script></head>
 <body><a class="skip" href="#guide">{skip}</a>
-<header><nav><a class="brand" href="/{lang}/">{wordmark}</a><div class="languages">{links}</div></nav></header>
+<header><nav><a class="brand" href="{home_url}">{wordmark}</a><div class="languages">{links}</div></nav></header>
 <main id="guide" tabindex="-1" class="guide">{contents}</main>
-<footer class="creator">{resource_links(lang)}<a href="/{lang}/">{label}</a><p>{credit}</p></footer></body></html>
+<footer class="creator">{resources}<a href="{home_url}">{label}</a><p>{credit}</p></footer></body></html>
 """)
 
 def guide_links(lang, entries):
@@ -220,7 +259,7 @@ def guide_links(lang, entries):
         f'<p>{html.escape(entry[lang][1])}</p></li>' for entry in entries
     ) + '</ul>'
 
-for lang, (heading, intro, back, source_label, related, _) in guide_labels.items():
+for lang in languages:
     title, description, button, installed, *platforms = install_copy[lang]
     instructions = ''.join(
         f'<details class="install-option"><summary>{platforms[i]}</summary><p>{platforms[i+1]}</p></details>'
@@ -231,18 +270,27 @@ for lang, (heading, intro, back, source_label, related, _) in guide_labels.items
                     f'<p role="status" data-installed hidden>{installed}</p>{instructions}'
                     f'<p><a href="/{lang}/">{guide_labels[lang][5]}</a></p>')
     write_guide_page(lang, 'install/', title, description, install_body)
-    heading = install_copy[lang][10]
+for lang, (_, intro, back, source_label, related, _) in guide_labels.items():
+    heading, _, faq = family[lang][:3]
+    faq_body = f'<h1>{faq}</h1>' + faq_groups(lang).replace('<h3>', '<h2>').replace('</h3>', '</h2>')
+    write_guide_page(lang, 'faq/', faq, f'{faq} · Dys Kids', faq_body)
     index = f'<h1>{heading}</h1><p>{intro}</p>' + guide_links(lang, guides)
     write_guide_page(lang, 'guides/', heading, intro, index)
     for guide in guides:
-        title, description, summary, section, steps, example, action = guide[lang]
+        title, description, summary, section, steps, example, *actions = guide[lang]
+        activity = (f'<a class="primary start-link" href="/{lang}/#{guide["route"]}">{html.escape(actions[0])}</a>'
+                    if actions else '')
         reference, url = guide['source']
         steps_html = '<ol>' + ''.join(f'<li>{html.escape(step)}</li>' for step in steps) + '</ol>'
+        if guide.get('checklist'):
+            steps_html = '<ul class="practice-list">' + ''.join(
+                f'<li><label><input type="checkbox"> {html.escape(step)}</label></li>' for step in steps
+            ) + '</ul>'
         body = (
             f'<p><a href="/{lang}/guides/">{back}</a></p><article>'
             f'<h1>{html.escape(title)}</h1><p>{html.escape(summary)}</p>'
             f'<h2>{html.escape(section)}</h2>{steps_html}<p>{html.escape(example)}</p>'
-            f'<a class="primary start-link" href="/{lang}/#{guide["route"]}">{html.escape(action)}</a>'
+            f'{activity}'
             f'<p>{source_label} · <a href="{html.escape(url, quote=True)}" rel="noreferrer">{html.escape(reference)}</a></p>'
             f'</article><h2>{related}</h2>' + guide_links(lang, [entry for entry in guides if entry is not guide])
         )

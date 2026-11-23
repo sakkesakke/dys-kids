@@ -2,25 +2,286 @@
   {
     "slug": "main-idea",
     "route": "school",
-    "source": ["IES What Works Clearinghouse · Reading intervention in grades 4–9", "https://ies.ed.gov/ncee/wwc/PracticeGuide/29"],
-    "en": ["How to find the main idea of a paragraph", "A short reading routine: read or listen, find the topic, and say the main idea in one sentence.", "Start with one short paragraph. Ask who or what it is about, then name the most important thing it says about that topic.", "Try this with a real paragraph", ["Read or listen to one part. Pause before going on.", "Name the topic in a few words.", "Say or write one sentence that captures the most important idea. Check it against the text."], "Example: “The sun warms water in a puddle. Some water becomes vapor and rises into the air.” The topic is water in a puddle. A possible main idea is: The sun warms a puddle and some of its water becomes vapor.", "Open the reader"],
-    "fr": ["Comment trouver l’idée principale d’un paragraphe", "Une routine courte pour lire ou écouter un texte et en dire l’idée principale en une phrase.", "Commence par un petit paragraphe. Demande-toi de qui ou de quoi il parle, puis repère ce qu’il dit de plus important à ce sujet.", "Essaie sur un vrai paragraphe", ["Lis ou écoute une partie. Fais une pause avant de continuer.", "Nomme le sujet en quelques mots.", "Dis ou écris une phrase avec l’idée principale. Vérifie-la avec le texte."], "Exemple : « Le soleil chauffe une flaque. Une partie de l’eau se transforme en vapeur et monte dans l’air. » Le sujet est l’eau de la flaque. Idée principale possible : le soleil chauffe la flaque et une partie de son eau devient de la vapeur.", "Ouvrir le lecteur"],
-    "nl": ["Zo vind je de hoofdgedachte van een alinea", "Een korte leesroutine: lees of luister, vind het onderwerp en zeg de hoofdgedachte in één zin.", "Begin met een korte alinea. Vraag over wie of wat de tekst gaat en wat de tekst daarover vooral zegt.", "Probeer het met een echte alinea", ["Lees of beluister één stukje. Pauzeer voor je verdergaat.", "Noem het onderwerp in een paar woorden.", "Zeg of schrijf één zin met de hoofdgedachte. Controleer die aan de hand van de tekst."], "Voorbeeld: ‘De zon verwarmt het water in een plas. Een deel van het water verandert in waterdamp en stijgt op.’ Het onderwerp is water in een plas. Een mogelijke hoofdgedachte: de zon verwarmt de plas en een deel van het water wordt waterdamp.", "Open de leeshulp"]
+    "source": [
+      "IES What Works Clearinghouse · Reading intervention in grades 4–9",
+      "https://ies.ed.gov/ncee/wwc/PracticeGuide/29"
+    ],
+    "en": [
+      "How to find the main idea of a paragraph",
+      "A short reading routine: read or listen, find the topic, and say the main idea in one sentence.",
+      "Start with one short paragraph. Ask who or what it is about, then name the most important thing it says about that topic.",
+      "Try this with a real paragraph",
+      [
+        "Read or listen to one part. Pause before going on.",
+        "Name the topic in a few words.",
+        "Say or write one sentence that captures the most important idea. Check it against the text."
+      ],
+      "Example: “The sun warms water in a puddle. Some water becomes vapor and rises into the air.” The topic is water in a puddle. A possible main idea is: The sun warms a puddle and some of its water becomes vapor.",
+      "Open the reader"
+    ],
+    "fr": [
+      "Comment trouver l’idée principale d’un paragraphe",
+      "Une routine courte pour lire ou écouter un texte et en dire l’idée principale en une phrase.",
+      "Commence par un petit paragraphe. Demande-toi de qui ou de quoi il parle, puis repère ce qu’il dit de plus important à ce sujet.",
+      "Essaie sur un vrai paragraphe",
+      [
+        "Lis ou écoute une partie. Fais une pause avant de continuer.",
+        "Nomme le sujet en quelques mots.",
+        "Dis ou écris une phrase avec l’idée principale. Vérifie-la avec le texte."
+      ],
+      "Exemple : « Le soleil chauffe une flaque. Une partie de l’eau se transforme en vapeur et monte dans l’air. » Le sujet est l’eau de la flaque. Idée principale possible : le soleil chauffe la flaque et une partie de son eau devient de la vapeur.",
+      "Ouvrir le lecteur"
+    ],
+    "nl": [
+      "Zo vind je de hoofdgedachte van een alinea",
+      "Een korte leesroutine: lees of luister, vind het onderwerp en zeg de hoofdgedachte in één zin.",
+      "Begin met een korte alinea. Vraag over wie of wat de tekst gaat en wat de tekst daarover vooral zegt.",
+      "Probeer het met een echte alinea",
+      [
+        "Lees of beluister één stukje. Pauzeer voor je verdergaat.",
+        "Noem het onderwerp in een paar woorden.",
+        "Zeg of schrijf één zin met de hoofdgedachte. Controleer die aan de hand van de tekst."
+      ],
+      "Voorbeeld: ‘De zon verwarmt het water in een plas. Een deel van het water verandert in waterdamp en stijgt op.’ Het onderwerp is water in een plas. Een mogelijke hoofdgedachte: de zon verwarmt de plas en een deel van het water wordt waterdamp.",
+      "Open de leeshulp"
+    ],
+    "de": [
+      "Den Hauptgedanken finden",
+      "Fasse einen Absatz in einem Satz zusammen.",
+      "Lies einen kurzen Absatz. Worum geht es? Was ist die wichtigste Aussage dazu?",
+      "Probiere es aus",
+      [
+        "Lies: Die Sonne erwärmt eine Pfütze. Ein Teil des Wassers verdunstet.",
+        "Benenne das Thema: Wasser in einer Pfütze.",
+        "Sage mit eigenen Worten, was mit dem Wasser passiert."
+      ],
+      "Eine mögliche Antwort: Die Sonne erwärmt das Wasser, sodass ein Teil verdunstet."
+    ],
+    "es": [
+      "Encuentra la idea principal",
+      "Resume un párrafo en una sola frase.",
+      "Lee un párrafo corto. ¿De qué habla? ¿Qué es lo más importante que dice sobre ese tema?",
+      "Prueba con este texto",
+      [
+        "Lee: El sol calienta un charco. Parte del agua se evapora.",
+        "Di el tema: el agua del charco.",
+        "Explica con tus palabras qué le ocurre al agua."
+      ],
+      "Una respuesta posible: El sol calienta el agua del charco y parte de ella se evapora."
+    ]
   },
   {
     "slug": "long-words",
     "route": "practice",
-    "source": ["International Dyslexia Association · Structured Literacy", "https://dyslexiaida.org/effective-reading-instruction-for-students-with-dyslexia/"],
-    "en": ["How to read a long word in parts", "Practice joining meaningful word parts with a worked example and a word-building tool.", "When a long word slows you down, look for a part you’ve already learned. Say each part and put them together. Ask your teacher about a split you’re unsure of.", "Try a familiar word", ["Write replay. Mark re / play.", "Say each part, then say replay.", "Check the meaning: re- can mean again, so replay can mean play again."], "Try the same routine with help / ful. The split in the tool is the one you type, so check unfamiliar words with your teacher.", "Open word practice"],
-    "fr": ["Comment lire un mot long par parties", "Rassemble les parties d’un mot avec un exemple et un outil pour les afficher séparément.", "Quand un mot long te ralentit, cherche une partie que tu connais. Lis les parties, puis rassemble-les. Demande conseil à ton enseignant si tu hésites sur le découpage.", "Essaie avec un mot familier", ["Écris relire. Marque re / lire.", "Lis chaque partie, puis lis relire.", "Vérifie le sens : relire, c’est lire à nouveau."], "Essaie aussi avec re / jouer. L’outil affiche le découpage que tu saisis. Vérifie les mots inconnus avec ton enseignant.", "Ouvrir les jeux de mots"],
-    "nl": ["Zo lees je een lang woord in stukjes", "Voeg betekenisvolle woordstukjes samen met een voorbeeld en een hulpmiddel om de stukjes te tonen.", "Loop je vast bij een lang woord? Zoek een stukje dat je al kent. Lees de delen en voeg ze samen. Vraag je leerkracht om hulp als je twijfelt over de verdeling.", "Probeer een bekend woord", ["Schrijf voetbal. Zet een streep tussen voet / bal.", "Lees de stukjes en lees dan voetbal.", "Controleer de betekenis: bij voetbal trap je met je voet tegen een bal."], "Probeer het ook met zon / licht. Het hulpmiddel toont de verdeling die jij typt. Bekijk onbekende woorden samen met je leerkracht.", "Open de woordoefeningen"]
+    "source": [
+      "International Dyslexia Association · Structured Literacy",
+      "https://dyslexiaida.org/effective-reading-instruction-for-students-with-dyslexia/"
+    ],
+    "en": [
+      "How to read a long word in parts",
+      "Practice joining meaningful word parts with a worked example and a word-building tool.",
+      "When a long word slows you down, look for a part you’ve already learned. Say each part and put them together. Ask your teacher about a split you’re unsure of.",
+      "Try a familiar word",
+      [
+        "Write replay. Mark re / play.",
+        "Say each part, then say replay.",
+        "Check the meaning: re- can mean again, so replay can mean play again."
+      ],
+      "Try the same routine with help / ful. The split in the tool is the one you type, so check unfamiliar words with your teacher.",
+      "Open word practice"
+    ],
+    "fr": [
+      "Comment lire un mot long par parties",
+      "Rassemble les parties d’un mot avec un exemple et un outil pour les afficher séparément.",
+      "Quand un mot long te ralentit, cherche une partie que tu connais. Lis les parties, puis rassemble-les. Demande conseil à ton enseignant si tu hésites sur le découpage.",
+      "Essaie avec un mot familier",
+      [
+        "Écris relire. Marque re / lire.",
+        "Lis chaque partie, puis lis relire.",
+        "Vérifie le sens : relire, c’est lire à nouveau."
+      ],
+      "Essaie aussi avec re / jouer. L’outil affiche le découpage que tu saisis. Vérifie les mots inconnus avec ton enseignant.",
+      "Ouvrir les jeux de mots"
+    ],
+    "nl": [
+      "Zo lees je een lang woord in stukjes",
+      "Voeg betekenisvolle woordstukjes samen met een voorbeeld en een hulpmiddel om de stukjes te tonen.",
+      "Loop je vast bij een lang woord? Zoek een stukje dat je al kent. Lees de delen en voeg ze samen. Vraag je leerkracht om hulp als je twijfelt over de verdeling.",
+      "Probeer een bekend woord",
+      [
+        "Schrijf voetbal. Zet een streep tussen voet / bal.",
+        "Lees de stukjes en lees dan voetbal.",
+        "Controleer de betekenis: bij voetbal trap je met je voet tegen een bal."
+      ],
+      "Probeer het ook met zon / licht. Het hulpmiddel toont de verdeling die jij typt. Bekijk onbekende woorden samen met je leerkracht.",
+      "Open de woordoefeningen"
+    ],
+    "de": [
+      "Ein langes Wort in Teilen lesen",
+      "Nutze Wörter, die du schon kennst.",
+      "In manchen langen Wörtern stecken zwei bekannte Wörter.",
+      "Lies das Wort Haustür",
+      [
+        "Decke den zweiten Teil ab und lies Haus.",
+        "Lies den zweiten Teil: Tür.",
+        "Verbinde beide Teile. Was bedeutet Haustür?"
+      ],
+      "Versuche es mit Sonnenlicht. Entdeckst du Sonne und Licht?"
+    ],
+    "es": [
+      "Lee una palabra larga por partes",
+      "Busca partes que ya sabes leer.",
+      "Algunas palabras largas contienen otras palabras conocidas.",
+      "Prueba con girasol",
+      [
+        "Tapa el final y lee gira.",
+        "Destapa y lee sol.",
+        "Junta las partes y lee girasol. ¿Qué planta es?"
+      ],
+      "Ahora prueba con paraguas. Lee para y luego aguas. Vuelve a leer la palabra completa."
+    ]
   },
   {
     "slug": "word-problems",
     "route": "homework",
-    "source": ["IES What Works Clearinghouse · Math intervention in elementary grades", "https://ies.ed.gov/ncee/wwc/PracticeGuide/26"],
-    "en": ["How to start a math word problem", "Turn a reading-heavy math question into known facts, a question to answer, and a number-line step.", "Read the story once to understand what happens. Decide what amount you start with and what changes before choosing an operation.", "From words to a number line", ["Name what you know and what you’re trying to find.", "Draw a number line and place the starting amount on it.", "Decide whether the amount grows or shrinks. Make the jump and check that your answer fits the story."], "Example: There are 16 books. Someone adds 7. Start at 16 and jump 7 to the right to get 23. Use the action in the whole story to decide which way to go.", "Open homework help"],
-    "fr": ["Comment commencer un problème de maths écrit", "Repère les informations, reformule la question et représente le calcul sur une droite numérique.", "Lis l’énoncé pour comprendre ce qui se passe. Repère la quantité de départ et ce qui change avant de choisir une opération.", "De l’énoncé à la droite numérique", ["Dis ce que tu sais et ce que tu cherches.", "Trace une droite numérique et place la quantité de départ.", "Décide si la quantité augmente ou diminue. Fais le saut et vérifie que ta réponse correspond à l’histoire."], "Exemple : il y a 16 livres. On en ajoute 7. Pars de 16 et saute de 7 vers la droite pour arriver à 23. C’est le sens de l’histoire qui t’indique la direction.", "Ouvrir l’aide aux devoirs"],
-    "nl": ["Zo begin je aan een verhaalsom", "Haal de feiten en de vraag uit een verhaalsom en kies een eerste stap op de getallenlijn.", "Lees het verhaal om te begrijpen wat er gebeurt. Bepaal met welk aantal je begint en wat er verandert voor je een bewerking kiest.", "Van verhaal naar getallenlijn", ["Benoem wat je weet en wat je wilt uitzoeken.", "Teken een getallenlijn en zet het beginaantal erop.", "Bepaal of het aantal groter of kleiner wordt. Maak de sprong en controleer of het antwoord bij het verhaal past."], "Voorbeeld: er staan 16 boeken. Iemand zet er 7 bij. Begin bij 16 en spring 7 naar rechts. Je komt op 23. Wat er in het verhaal gebeurt, bepaalt de richting.", "Open de huiswerkhulp"]
+    "source": [
+      "IES What Works Clearinghouse · Math intervention in elementary grades",
+      "https://ies.ed.gov/ncee/wwc/PracticeGuide/26"
+    ],
+    "en": [
+      "How to start a math word problem",
+      "Turn a reading-heavy math question into known facts, a question to answer, and a number-line step.",
+      "Read the story once to understand what happens. Decide what amount you start with and what changes before choosing an operation.",
+      "From words to a number line",
+      [
+        "Name what you know and what you’re trying to find.",
+        "Draw a number line and place the starting amount on it.",
+        "Decide whether the amount grows or shrinks. Make the jump and check that your answer fits the story."
+      ],
+      "Example: There are 16 books. Someone adds 7. Start at 16 and jump 7 to the right to get 23. Use the action in the whole story to decide which way to go.",
+      "Open homework help"
+    ],
+    "fr": [
+      "Comment commencer un problème de maths écrit",
+      "Repère les informations, reformule la question et représente le calcul sur une droite numérique.",
+      "Lis l’énoncé pour comprendre ce qui se passe. Repère la quantité de départ et ce qui change avant de choisir une opération.",
+      "De l’énoncé à la droite numérique",
+      [
+        "Dis ce que tu sais et ce que tu cherches.",
+        "Trace une droite numérique et place la quantité de départ.",
+        "Décide si la quantité augmente ou diminue. Fais le saut et vérifie que ta réponse correspond à l’histoire."
+      ],
+      "Exemple : il y a 16 livres. On en ajoute 7. Pars de 16 et saute de 7 vers la droite pour arriver à 23. C’est le sens de l’histoire qui t’indique la direction.",
+      "Ouvrir l’aide aux devoirs"
+    ],
+    "nl": [
+      "Zo begin je aan een verhaalsom",
+      "Haal de feiten en de vraag uit een verhaalsom en kies een eerste stap op de getallenlijn.",
+      "Lees het verhaal om te begrijpen wat er gebeurt. Bepaal met welk aantal je begint en wat er verandert voor je een bewerking kiest.",
+      "Van verhaal naar getallenlijn",
+      [
+        "Benoem wat je weet en wat je wilt uitzoeken.",
+        "Teken een getallenlijn en zet het beginaantal erop.",
+        "Bepaal of het aantal groter of kleiner wordt. Maak de sprong en controleer of het antwoord bij het verhaal past."
+      ],
+      "Voorbeeld: er staan 16 boeken. Iemand zet er 7 bij. Begin bij 16 en spring 7 naar rechts. Je komt op 23. Wat er in het verhaal gebeurt, bepaalt de richting.",
+      "Open de huiswerkhulp"
+    ],
+    "de": [
+      "Eine Rechengeschichte verstehen",
+      "Zeichne auf, was sich in der Geschichte verändert.",
+      "Im Regal stehen 16 Bücher. Sam stellt 7 dazu. Wie viele sind es jetzt?",
+      "Rechne am Zahlenstrahl",
+      [
+        "Zeichne einen Zahlenstrahl und markiere 16.",
+        "Zerlege 7 in 4 und 3. Springe zuerst bis 20.",
+        "Springe noch 3 weiter. Passt die Richtung zur Geschichte?"
+      ],
+      "Du landest bei 23. Es sind mehr Bücher als am Anfang."
+    ],
+    "es": [
+      "Entiende un problema de matemáticas",
+      "Dibuja lo que cambia en la historia.",
+      "Hay 16 libros en una estantería. Sam añade 7. ¿Cuántos hay ahora?",
+      "Usa una recta numérica",
+      [
+        "Dibuja una recta y marca el 16.",
+        "Separa 7 en 4 y 3. Da un salto de 4 hasta el 20.",
+        "Avanza 3 más. ¿Tiene sentido avanzar en esta historia?"
+      ],
+      "Llegas al 23. Ahora hay más libros que al principio."
+    ]
+  },
+  {
+    "slug": "one-instruction-at-a-time",
+    "route": "school",
+    "source": [
+      "CAST · Action & Expression",
+      "https://udlguidelines.cast.org/action-expression/"
+    ],
+    "en": [
+      "Turn a long instruction into a checklist",
+      "Find each action word and tick one task at a time.",
+      "Try this instruction: Draw two triangles, label the sides and circle the longest side of each triangle.",
+      "Try each step and tick it off",
+      [
+        "Draw two triangles with unequal sides.",
+        "Label the sides of each triangle with their lengths.",
+        "Circle the longest side of each triangle."
+      ],
+      "Look back at the original instruction. Have you done all three actions?",
+      "Open the planner"
+    ],
+    "fr": [
+      "Transformer une consigne en liste",
+      "Repère les verbes et coche une action à la fois.",
+      "Essaie cette consigne : dessine deux triangles, indique la longueur des côtés et entoure le plus long côté de chaque triangle.",
+      "Coche chaque étape",
+      [
+        "Dessine deux triangles dont les trois côtés sont de longueurs différentes.",
+        "Note la longueur de chaque côté.",
+        "Entoure le plus long côté de chaque triangle."
+      ],
+      "Relis la consigne. As-tu fait les trois actions ?",
+      "Ouvrir le planificateur"
+    ],
+    "nl": [
+      "Maak een lijstje van een lange opdracht",
+      "Zoek de werkwoorden en vink één taak tegelijk af.",
+      "Probeer deze opdracht: teken twee driehoeken, schrijf de lengtes bij de zijden en omcirkel de langste zijde van elke driehoek.",
+      "Vink elke stap af",
+      [
+        "Teken twee driehoeken met zijden van verschillende lengtes.",
+        "Schrijf bij elke zijde hoe lang die is.",
+        "Omcirkel bij elke driehoek de langste zijde."
+      ],
+      "Lees de opdracht opnieuw. Heb je alle drie de acties uitgevoerd?",
+      "Open de planner"
+    ],
+    "de": [
+      "Eine lange Aufgabe in Schritte teilen",
+      "Finde die Verben und hake einen Schritt nach dem anderen ab.",
+      "Zeichne zwei Dreiecke, beschrifte die Seiten mit ihren Längen und kreise bei jedem Dreieck die längste Seite ein.",
+      "Hake jeden Schritt ab",
+      [
+        "Zeichne zwei Dreiecke mit unterschiedlich langen Seiten.",
+        "Schreibe an jede Seite ihre Länge.",
+        "Kreise bei jedem Dreieck die längste Seite ein."
+      ],
+      "Lies die Aufgabe noch einmal. Hast du alle drei Dinge erledigt?"
+    ],
+    "es": [
+      "Divide una instrucción larga en pasos",
+      "Busca los verbos y marca una tarea cada vez.",
+      "Dibuja dos triángulos, escribe las longitudes de sus lados y rodea el lado más largo de cada triángulo.",
+      "Marca cada paso",
+      [
+        "Dibuja dos triángulos con lados de distinta longitud.",
+        "Escribe cuánto mide cada lado.",
+        "Rodea el lado más largo de cada triángulo."
+      ],
+      "Vuelve a leer la instrucción. ¿Has hecho las tres cosas?"
+    ],
+    "checklist": true
   }
 ]
