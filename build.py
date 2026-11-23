@@ -146,6 +146,16 @@ def faq_groups(lang):
             f'<details class="install-option"><summary>{copy[i]}</summary><p>{copy[i + 1]}</p></details>'
             for i in (start, start + 2)
         )
+        if start == 9:
+            related = {
+                'en': 'Practising without AI? MindVeto, another project by Said Amghar, lets families and schools block access to AI tools.',
+                'fr': 'Travailler sans IA ? MindVeto, un autre projet de Said Amghar, permet aux familles et aux écoles de bloquer l’accès aux outils d’IA.',
+                'nl': 'Oefenen zonder AI? Met MindVeto, een ander project van Said Amghar, kunnen gezinnen en scholen de toegang tot AI-tools blokkeren.',
+                'de': 'Ohne KI üben? Mit MindVeto, einem weiteren Projekt von Said Amghar, können Familien und Schulen den Zugriff auf KI-Werkzeuge sperren.',
+                'es': '¿Queréis practicar sin IA? MindVeto, otro proyecto de Said Amghar, permite a las familias y a los centros educativos bloquear el acceso a herramientas de IA.'
+            }[lang]
+            mention = related.replace('MindVeto', '<a href="https://mindveto.app/" rel="external noreferrer">MindVeto</a>')
+            questions += f'<p class="related-project">{mention}</p>'
         groups.append(f'<section><h3>{title}</h3>{questions}</section>')
     return ''.join(groups)
 
