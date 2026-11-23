@@ -1,0 +1,248 @@
+const $ = id => document.getElementById(id);
+const read = (key, fallback) => {try{return JSON.parse(localStorage.getItem('dis-kids-'+key)) ?? fallback}catch{return fallback}};
+function save(key,value){try{localStorage.setItem('dis-kids-'+key,JSON.stringify(value));return true}catch{return false}}
+const tips = {
+ "Dessine":"Choisis un sujet. Dessine trois idées principales. Écris un mot à côté de chaque dessin.",
+ "Explique":"Explique une idée à voix haute comme à un ami. Donne un exemple de ta vie.",
+ "Construis":"Avec du papier ou des objets, montre comment les parties s’assemblent. Explique le rôle de chacune."
+};
+let draft='', parts=[], part=0, language='fr', pace='0.85', focusedReader=false, plan=read('plan',null), notes=read('notes',[]), strategy="Dessine", roomy=read('roomy',false), pendingFocus='', pendingExample=false;
+function applyRoom(){document.body.classList.toggle('roomy',roomy);$('roomy').setAttribute('aria-pressed',roomy)}
+$('roomy').onclick=()=>{roomy=!roomy;applyRoom();save('roomy',roomy)};
+applyRoom();
+$('skip').onclick=event=>{event.preventDefault();$('app').focus()};
+const stopAudio=()=>window.speechSynthesis?.cancel();
+function getLocalVoice(language) {
+ const voices = window.speechSynthesis?.getVoices() || [];
+ const requested = language.toLowerCase();
+ const local = voices.filter(voice => voice.localService === true);
+ return local.find(voice => voice.lang.toLowerCase() === requested)
+  || local.find(voice => voice.lang.toLowerCase().split(/[-_]/)[0] === requested.split(/[-_]/)[0]);
+}
+function render(moveFocus = true){
+ stopAudio();
+ const hash=location.hash.slice(1);
+ const page=['school','strengths','practice','about','math','homework'].includes(hash)?hash:'home';
+ $('app').replaceChildren($(page).content.cloneNode(true));
+ document.querySelectorAll('nav [data-go]').forEach(button=>{if(button.dataset.go===page)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+ if(page==='school')bindSchool();
+ if(page==='strengths')bindStrengths();
+ if(page==='practice')bindPractice();
+ if(page==='math')bindMath();
+ if(page==='homework')bindHomework();
+ if(page==='about')bindLocalData();
+ const heading=pendingFocus?$(pendingFocus)?.querySelector('h2'):document.querySelector('main h1');
+ pendingFocus='';
+ if(moveFocus && heading){heading.tabIndex=-1;heading.focus()}
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-go]');
+ if(!button)return;
+ if(button.hasAttribute('data-homework-example')) loadHomeworkExample();
+ pendingExample=button.dataset.example==='true';
+ pendingFocus=pendingExample?'reader':button.dataset.focus||'';
+ if(location.hash==='#'+button.dataset.go&&pendingFocus){
+  $(pendingFocus)?.querySelector('h2')?.focus();
+  pendingFocus='';
+ }else if(location.hash==='#'+button.dataset.go)render();
+ else location.hash=button.dataset.go;
+});
+window.addEventListener('hashchange',render);
+function bindLocalData() {
+ const status = $('localDataStatus');
+ $('exportLocal').onclick = () => {
+  const data = {planner: plan, strengthsNotes: notes, readingSpace: roomy};
+  const file = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'dys-kids-saved-data.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status.textContent = "Le téléchargement a commencé.";
+ };
+ $('clearLocal').onclick = () => {
+  try {
+   for (const key of ['plan','notes','roomy']) localStorage.removeItem('dis-kids-' + key);
+  } catch {
+   status.textContent = "Efface les données de ce site dans les paramètres du navigateur.";
+   return;
+  }
+  plan = null;
+  notes = [];
+  roomy = false;
+  applyRoom();
+  status.textContent = "Tes données enregistrées ont été effacées.";
+ };
+}
+function bindSchool(){
+ $('text').value=draft;
+ $('language').value=language;
+ $('pace').value=pace;
+ $('text').oninput=()=>{draft=$('text').value;parts=[];stopAudio();showPiece()};
+ function prepare(){
+  draft=$('text').value;
+  const locale=language=$('language').value;
+  const sentences=typeof Intl.Segmenter==='function'
+   ? Array.from(new Intl.Segmenter(locale,{granularity:'sentence'}).segment(draft.trim()), item=>item.segment)
+   : draft.trim().split(/(?<=[.!?؟])\s+|\n+/);
+  parts=sentences.flatMap(sentence=>{
+   const words=sentence.trim().split(/\s+/);
+   const chunks=[];
+   for(let i=0;i<words.length;i+=20)chunks.push(words.slice(i,i+20).join(' '));
+   return chunks;
+  }).filter(Boolean);
+  part=0;stopAudio();showPiece();
+  if(!parts.length){$('readingStatus').textContent="Ajoute d’abord du texte.";$('text').focus()}
+ }
+ function showPiece(){
+  $('readerOutput').hidden=!parts.length;
+  $('piece').textContent=parts[part]||'';
+  $('piece').dir='auto';
+  $('piece').lang=$('language').value;
+  $('prev').disabled=part===0;
+  $('next').disabled=part>=parts.length-1;
+  $('readingStatus').textContent=parts.length?"Partie "+(part+1)+" sur "+parts.length:'';
+ }
+ $('prepare').onclick=prepare;
+ $('example').onclick=()=>{$('language').value='fr';$('text').value="Le soleil chauffe l’eau. Une partie s’élève sous forme de vapeur. La vapeur refroidit et forme des nuages. L’eau retombe en pluie.";prepare()};
+ if(pendingExample){pendingExample=false;$('example').click()}
+ $('language').onchange=()=>{language=$('language').value;if(parts.length)prepare()};
+ $('pace').onchange=()=>{pace=$('pace').value;stopAudio()};
+ function applyReaderFocus(){
+  $('reader').classList.toggle('focus-reader',focusedReader);
+  $('focusMode').setAttribute('aria-pressed',focusedReader);
+ }
+ $('focusMode').onclick=()=>{focusedReader=!focusedReader;applyReaderFocus()};
+ applyReaderFocus();
+ $('prev').onclick=()=>{stopAudio();part--;showPiece()};
+ $('next').onclick=()=>{stopAudio();part++;showPiece()};
+ $('stop').onclick=stopAudio;
+ $('speak').onclick=()=>{
+  const voice = getLocalVoice($('language').value);
+  if (!voice || !window.SpeechSynthesisUtterance) {
+   $('readingStatus').textContent = "Aucune voix hors ligne n’est disponible dans cette langue. Tu peux toujours lire le texte.";
+   return;
+  }
+  stopAudio();
+  const speech = new SpeechSynthesisUtterance(parts[part]);
+  speech.rate = Number($('pace').value);
+  speech.lang = voice.lang;
+  speech.voice = voice;
+  speech.onerror=event=>{if(!['interrupted','canceled'].includes(event.error)&&$('readingStatus'))$('readingStatus').textContent="Vérifie les réglages de synthèse vocale du navigateur."};
+  window.speechSynthesis.speak(speech);
+ };
+ $('assignment').value=plan?.title||'';
+ $('planForm').onsubmit=event=>{
+  event.preventDefault();
+  const title=$('assignment').value.trim();
+  if(!title){$('assignment').focus();return}
+  if(title===plan?.title)return;
+  plan={title,steps:["Lis ou écoute la consigne","Choisis une petite partie pour commencer","Fais cette partie, puis prends une courte pause","Relis ton travail en suivant la consigne"].map(text=>({text,done:false}))};
+  save('plan',plan);showPlan();
+ };
+ $('stepForm').onsubmit=event=>{
+  event.preventDefault();
+  const text=$('step').value.trim();
+  if(!text||!plan)return;
+  plan.steps.push({text,done:false});save('plan',plan);$('step').value='';showPlan();$('step').focus();
+ };
+ showPiece();showPlan();
+}
+function showPlan(){
+ $('stepForm').hidden=!plan;
+ if(!plan)return;
+ const title=document.createElement('h3');title.textContent=plan.title;
+ const progress=document.createElement('p');progress.setAttribute('role','status');
+ function count(){progress.textContent=plan.steps.filter(s=>s.done).length+" sur "+plan.steps.length+" étapes terminées"}
+ $('plan').replaceChildren(title,progress);
+ plan.steps.forEach(step=>{
+  const label=document.createElement('label');label.className='check';
+  const input=document.createElement('input');input.type='checkbox';input.checked=step.done;
+  input.onchange=()=>{step.done=input.checked;save('plan',plan);count()};
+  label.append(input,step.text);$('plan').append(label);
+ });
+ count();
+}
+function bindStrengths(){
+ function choose(){
+  $('tip').textContent=tips[strategy];
+  $('strategies').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',button.dataset.strategy===strategy));
+ }
+ $('strategies').onclick=event=>{const button=event.target.closest('button');if(button){strategy=button.dataset.strategy;choose()}};
+ $('reflection').onsubmit=event=>{
+  event.preventDefault();
+  const text=$('note').value.trim();
+  if(!text){$('noteStatus').textContent="Écris d’abord une petite note.";$('note').focus();return}
+  notes.unshift({strategy,text});
+  $('noteStatus').textContent=save('notes',notes)?"Note ajoutée à « Ce qui m’aide ».":"Note ajoutée pour cette visite. Le stockage du navigateur est indisponible.";
+  $('note').value='';showNotes();
+ };
+ choose();showNotes();
+}
+function showNotes(){
+ $('notes').replaceChildren();
+ if(!notes.length){$('notes').textContent="Tes méthodes enregistrées apparaîtront ici.";return}
+ notes.forEach((note,index)=>{
+  const entry=document.createElement('div');entry.className='entry';
+  const title=document.createElement('strong');title.textContent=note.strategy;
+  const body=document.createElement('p');body.textContent=note.text;
+  const remove=document.createElement('button');remove.textContent="Supprimer la note";
+  remove.onclick=()=>{notes.splice(index,1);save('notes',notes);showNotes();$('noteStatus').textContent="Note supprimée.";$('note').focus()};
+  entry.append(title,body,remove);$('notes').append(entry);
+ });
+}
+const practiceWords=[{"parts": ["re", "faire"], "hint": "Faire quelque chose une deuxième fois."}, {"parts": ["dé", "faire"], "hint": "Ouvrir un nœud ou démonter quelque chose."}, {"parts": ["pré", "chauffer"], "hint": "Chauffer le four avant de cuisiner."}, {"parts": ["im", "possible"], "hint": "Quelque chose qu’on ne peut pas faire."}, {"parts": ["re", "jouer"], "hint": "Jouer une deuxième fois."}];
+let wordIndex=0;
+function bindWordParts() {
+ const input = $('word-parts-input');
+ const status = $('word-parts-status');
+ const display = $('word-parts-display');
+ const clear = () => {
+  status.textContent = '';
+  display.hidden = true;
+  display.replaceChildren();
+ };
+ input.oninput = clear;
+ $('word-parts-form').onsubmit = event => {
+  event.preventDefault();
+  clear();
+  const parts = input.value.split('/').map(part => part.trim());
+  if (parts.length < 2 || parts.length > 8 || parts.some(part => !/^\p{L}[\p{L}\p{M}]*$/u.test(part))) {
+   status.textContent = "Écris de 2 à 8 parties avec des lettres. Sépare-les par une barre oblique.";
+   input.focus();
+   return;
+  }
+  for (const part of parts) {
+   const item = document.createElement('li');
+   item.textContent = part;
+   display.append(item);
+  }
+  display.hidden = false;
+  status.textContent = "Lis chaque partie, puis essaie de lire le mot entier.";
+ };
+}
+function bindPractice(){
+ bindWordParts();
+ const answer=$('practiceAnswer');
+ const status=$('practiceStatus');
+ const current=()=>practiceWords[wordIndex];
+ const solution=()=>current().parts.join('');
+ function show(){
+  $('practiceParts').textContent=current().parts.join('  ·  ');
+  $('practiceHint').textContent=current().hint;
+  answer.value='';
+  status.textContent='';
+ }
+ $('practiceForm').onsubmit=event=>{
+  event.preventDefault();
+  const attempt=answer.value.trim().toLowerCase();
+  status.textContent=!attempt?"Écris d’abord le mot entier.":attempt===solution()
+   ?"Tu as réuni les morceaux. Le mot est "+solution()+'.'
+   :"Lis chaque morceau lentement, puis essaie de les rassembler.";
+ };
+ $('showWord').onclick=()=>{status.textContent="Le mot est "+solution()+'.'};
+ $('nextWord').onclick=()=>{wordIndex=(wordIndex+1)%practiceWords.length;show();answer.focus()};
+ show();
+}
+render(Boolean(location.hash));

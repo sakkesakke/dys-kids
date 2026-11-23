@@ -1,0 +1,60 @@
+{
+  "scope": "Top-level shipped OCR inputs and the Python image build dependency. Embedded transitives and the exact English model release are pending.",
+  "components": [
+    {
+      "name": "tesseract.js",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "app/ocr/tesseract.min.js",
+          "sha256": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e"
+        },
+        {
+          "path": "app/ocr/worker.min.js",
+          "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"
+        },
+        {
+          "path": "app/ocr/tesseract.min.js.LICENSE.txt",
+          "sha256": "cdf963ced7d25a0f98901a547647b4d6e2dbe0197fd78c87a059a87b0e542fe2"
+        },
+        {
+          "path": "app/ocr/worker.min.js.LICENSE.txt",
+          "sha256": "45f54171aeaa1d10c0c1a66f374b7bba1f02472b1487fbe892eec04f840002ac"
+        }
+      ]
+    },
+    {
+      "name": "tesseract.js-core",
+      "version": "7.0.0",
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "app/ocr/tesseract-core-lstm.wasm.js",
+          "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680"
+        }
+      ]
+    },
+    {
+      "name": "tessdata_fast English model",
+      "version": null,
+      "license": "Apache-2.0",
+      "files": [
+        {
+          "path": "app/ocr/eng.traineddata.gz",
+          "sha256": "84de494ff6a152cdb23ca401ed862edd3da77e4f8cb5b854a6e1de0d77c83903"
+        },
+        {
+          "path": "app/ocr/English-model-copyright.txt",
+          "sha256": "33fb8161898e34fcf5c6b8585d6be97642d7e8f34a922e783c6c5c970d0b09ad"
+        }
+      ]
+    },
+    {
+      "name": "Pillow",
+      "version": "13.0.0",
+      "license": "MIT-CMU",
+      "scope": "build-only"
+    }
+  ]
+}

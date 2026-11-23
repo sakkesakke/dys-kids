@@ -1,0 +1,248 @@
+const $ = id => document.getElementById(id);
+const read = (key, fallback) => {try{return JSON.parse(localStorage.getItem('dis-kids-'+key)) ?? fallback}catch{return fallback}};
+function save(key,value){try{localStorage.setItem('dis-kids-'+key,JSON.stringify(value));return true}catch{return false}}
+const tips = {
+ "Teken het":"Kies een onderwerp. Teken drie hoofdideeën. Schrijf een woord naast elke tekening.",
+ "Vertel het":"Leg één idee hardop uit alsof je het aan een vriend vertelt. Gebruik een voorbeeld uit je leven.",
+ "Bouw het":"Toon met papier of voorwerpen hoe de delen bij elkaar passen. Zeg wat elk deel doet."
+};
+let draft='', parts=[], part=0, language='nl', pace='0.85', focusedReader=false, plan=read('plan',null), notes=read('notes',[]), strategy="Teken het", roomy=read('roomy',false), pendingFocus='', pendingExample=false;
+function applyRoom(){document.body.classList.toggle('roomy',roomy);$('roomy').setAttribute('aria-pressed',roomy)}
+$('roomy').onclick=()=>{roomy=!roomy;applyRoom();save('roomy',roomy)};
+applyRoom();
+$('skip').onclick=event=>{event.preventDefault();$('app').focus()};
+const stopAudio=()=>window.speechSynthesis?.cancel();
+function getLocalVoice(language) {
+ const voices = window.speechSynthesis?.getVoices() || [];
+ const requested = language.toLowerCase();
+ const local = voices.filter(voice => voice.localService === true);
+ return local.find(voice => voice.lang.toLowerCase() === requested)
+  || local.find(voice => voice.lang.toLowerCase().split(/[-_]/)[0] === requested.split(/[-_]/)[0]);
+}
+function render(moveFocus = true){
+ stopAudio();
+ const hash=location.hash.slice(1);
+ const page=['school','strengths','practice','about','math','homework'].includes(hash)?hash:'home';
+ $('app').replaceChildren($(page).content.cloneNode(true));
+ document.querySelectorAll('nav [data-go]').forEach(button=>{if(button.dataset.go===page)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+ if(page==='school')bindSchool();
+ if(page==='strengths')bindStrengths();
+ if(page==='practice')bindPractice();
+ if(page==='math')bindMath();
+ if(page==='homework')bindHomework();
+ if(page==='about')bindLocalData();
+ const heading=pendingFocus?$(pendingFocus)?.querySelector('h2'):document.querySelector('main h1');
+ pendingFocus='';
+ if(moveFocus && heading){heading.tabIndex=-1;heading.focus()}
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-go]');
+ if(!button)return;
+ if(button.hasAttribute('data-homework-example')) loadHomeworkExample();
+ pendingExample=button.dataset.example==='true';
+ pendingFocus=pendingExample?'reader':button.dataset.focus||'';
+ if(location.hash==='#'+button.dataset.go&&pendingFocus){
+  $(pendingFocus)?.querySelector('h2')?.focus();
+  pendingFocus='';
+ }else if(location.hash==='#'+button.dataset.go)render();
+ else location.hash=button.dataset.go;
+});
+window.addEventListener('hashchange',render);
+function bindLocalData() {
+ const status = $('localDataStatus');
+ $('exportLocal').onclick = () => {
+  const data = {planner: plan, strengthsNotes: notes, readingSpace: roomy};
+  const file = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'dys-kids-saved-data.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status.textContent = "Je download is gestart.";
+ };
+ $('clearLocal').onclick = () => {
+  try {
+   for (const key of ['plan','notes','roomy']) localStorage.removeItem('dis-kids-' + key);
+  } catch {
+   status.textContent = "Wis de gegevens van deze site via je browserinstellingen.";
+   return;
+  }
+  plan = null;
+  notes = [];
+  roomy = false;
+  applyRoom();
+  status.textContent = "Je bewaarde Dys Kids-gegevens zijn gewist.";
+ };
+}
+function bindSchool(){
+ $('text').value=draft;
+ $('language').value=language;
+ $('pace').value=pace;
+ $('text').oninput=()=>{draft=$('text').value;parts=[];stopAudio();showPiece()};
+ function prepare(){
+  draft=$('text').value;
+  const locale=language=$('language').value;
+  const sentences=typeof Intl.Segmenter==='function'
+   ? Array.from(new Intl.Segmenter(locale,{granularity:'sentence'}).segment(draft.trim()), item=>item.segment)
+   : draft.trim().split(/(?<=[.!?؟])\s+|\n+/);
+  parts=sentences.flatMap(sentence=>{
+   const words=sentence.trim().split(/\s+/);
+   const chunks=[];
+   for(let i=0;i<words.length;i+=20)chunks.push(words.slice(i,i+20).join(' '));
+   return chunks;
+  }).filter(Boolean);
+  part=0;stopAudio();showPiece();
+  if(!parts.length){$('readingStatus').textContent="Voeg eerst wat tekst toe.";$('text').focus()}
+ }
+ function showPiece(){
+  $('readerOutput').hidden=!parts.length;
+  $('piece').textContent=parts[part]||'';
+  $('piece').dir='auto';
+  $('piece').lang=$('language').value;
+  $('prev').disabled=part===0;
+  $('next').disabled=part>=parts.length-1;
+  $('readingStatus').textContent=parts.length?"Stukje "+(part+1)+" van "+parts.length:'';
+ }
+ $('prepare').onclick=prepare;
+ $('example').onclick=()=>{$('language').value='nl';$('text').value="De zon verwarmt het water. Een deel stijgt op als waterdamp. De damp koelt af en vormt wolken. Het water valt terug als regen.";prepare()};
+ if(pendingExample){pendingExample=false;$('example').click()}
+ $('language').onchange=()=>{language=$('language').value;if(parts.length)prepare()};
+ $('pace').onchange=()=>{pace=$('pace').value;stopAudio()};
+ function applyReaderFocus(){
+  $('reader').classList.toggle('focus-reader',focusedReader);
+  $('focusMode').setAttribute('aria-pressed',focusedReader);
+ }
+ $('focusMode').onclick=()=>{focusedReader=!focusedReader;applyReaderFocus()};
+ applyReaderFocus();
+ $('prev').onclick=()=>{stopAudio();part--;showPiece()};
+ $('next').onclick=()=>{stopAudio();part++;showPiece()};
+ $('stop').onclick=stopAudio;
+ $('speak').onclick=()=>{
+  const voice = getLocalVoice($('language').value);
+  if (!voice || !window.SpeechSynthesisUtterance) {
+   $('readingStatus').textContent = "Voor deze taal is er geen stem op dit apparaat. Je kunt de tekst wel lezen.";
+   return;
+  }
+  stopAudio();
+  const speech = new SpeechSynthesisUtterance(parts[part]);
+  speech.rate = Number($('pace').value);
+  speech.lang = voice.lang;
+  speech.voice = voice;
+  speech.onerror=event=>{if(!['interrupted','canceled'].includes(event.error)&&$('readingStatus'))$('readingStatus').textContent="Controleer de voorleesinstellingen van je browser."};
+  window.speechSynthesis.speak(speech);
+ };
+ $('assignment').value=plan?.title||'';
+ $('planForm').onsubmit=event=>{
+  event.preventDefault();
+  const title=$('assignment').value.trim();
+  if(!title){$('assignment').focus();return}
+  if(title===plan?.title)return;
+  plan={title,steps:["Lees of beluister de instructies","Kies een klein deel om mee te beginnen","Werk aan dat deel en neem een korte pauze","Controleer je werk aan de hand van de instructies"].map(text=>({text,done:false}))};
+  save('plan',plan);showPlan();
+ };
+ $('stepForm').onsubmit=event=>{
+  event.preventDefault();
+  const text=$('step').value.trim();
+  if(!text||!plan)return;
+  plan.steps.push({text,done:false});save('plan',plan);$('step').value='';showPlan();$('step').focus();
+ };
+ showPiece();showPlan();
+}
+function showPlan(){
+ $('stepForm').hidden=!plan;
+ if(!plan)return;
+ const title=document.createElement('h3');title.textContent=plan.title;
+ const progress=document.createElement('p');progress.setAttribute('role','status');
+ function count(){progress.textContent=plan.steps.filter(s=>s.done).length+" van "+plan.steps.length+" stappen klaar"}
+ $('plan').replaceChildren(title,progress);
+ plan.steps.forEach(step=>{
+  const label=document.createElement('label');label.className='check';
+  const input=document.createElement('input');input.type='checkbox';input.checked=step.done;
+  input.onchange=()=>{step.done=input.checked;save('plan',plan);count()};
+  label.append(input,step.text);$('plan').append(label);
+ });
+ count();
+}
+function bindStrengths(){
+ function choose(){
+  $('tip').textContent=tips[strategy];
+  $('strategies').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',button.dataset.strategy===strategy));
+ }
+ $('strategies').onclick=event=>{const button=event.target.closest('button');if(button){strategy=button.dataset.strategy;choose()}};
+ $('reflection').onsubmit=event=>{
+  event.preventDefault();
+  const text=$('note').value.trim();
+  if(!text){$('noteStatus').textContent="Schrijf eerst een korte notitie.";$('note').focus();return}
+  notes.unshift({strategy,text});
+  $('noteStatus').textContent=save('notes',notes)?"Bewaard bij ‘Wat voor mij werkt’.":"Toegevoegd voor dit bezoek. Browseropslag is niet beschikbaar.";
+  $('note').value='';showNotes();
+ };
+ choose();showNotes();
+}
+function showNotes(){
+ $('notes').replaceChildren();
+ if(!notes.length){$('notes').textContent="Je bewaarde manieren verschijnen hier.";return}
+ notes.forEach((note,index)=>{
+  const entry=document.createElement('div');entry.className='entry';
+  const title=document.createElement('strong');title.textContent=note.strategy;
+  const body=document.createElement('p');body.textContent=note.text;
+  const remove=document.createElement('button');remove.textContent="Verwijder notitie";
+  remove.onclick=()=>{notes.splice(index,1);save('notes',notes);showNotes();$('noteStatus').textContent="Notitie verwijderd.";$('note').focus()};
+  entry.append(title,body,remove);$('notes').append(entry);
+ });
+}
+const practiceWords=[{"parts": ["zon", "licht"], "hint": "Licht dat van de zon komt."}, {"parts": ["regen", "boog"], "hint": "Een boog met kleuren aan de hemel."}, {"parts": ["voet", "bal"], "hint": "Een sport waarbij je tegen een bal schopt."}, {"parts": ["on", "eerlijk"], "hint": "Wat iemand doet als diegene vals speelt."}, {"parts": ["her", "lezen"], "hint": "Een tekst nog een keer lezen."}];
+let wordIndex=0;
+function bindWordParts() {
+ const input = $('word-parts-input');
+ const status = $('word-parts-status');
+ const display = $('word-parts-display');
+ const clear = () => {
+  status.textContent = '';
+  display.hidden = true;
+  display.replaceChildren();
+ };
+ input.oninput = clear;
+ $('word-parts-form').onsubmit = event => {
+  event.preventDefault();
+  clear();
+  const parts = input.value.split('/').map(part => part.trim());
+  if (parts.length < 2 || parts.length > 8 || parts.some(part => !/^\p{L}[\p{L}\p{M}]*$/u.test(part))) {
+   status.textContent = "Typ 2 tot 8 stukjes met letters. Zet er een schuine streep tussen.";
+   input.focus();
+   return;
+  }
+  for (const part of parts) {
+   const item = document.createElement('li');
+   item.textContent = part;
+   display.append(item);
+  }
+  display.hidden = false;
+  status.textContent = "Lees elk stukje en probeer daarna het hele woord.";
+ };
+}
+function bindPractice(){
+ bindWordParts();
+ const answer=$('practiceAnswer');
+ const status=$('practiceStatus');
+ const current=()=>practiceWords[wordIndex];
+ const solution=()=>current().parts.join('');
+ function show(){
+  $('practiceParts').textContent=current().parts.join('  ·  ');
+  $('practiceHint').textContent=current().hint;
+  answer.value='';
+  status.textContent='';
+ }
+ $('practiceForm').onsubmit=event=>{
+  event.preventDefault();
+  const attempt=answer.value.trim().toLowerCase();
+  status.textContent=!attempt?"Typ eerst het hele woord.":attempt===solution()
+   ?"Je hebt de stukjes samengevoegd. Het woord is "+solution()+'.'
+   :"Lees elk stukje rustig en probeer ze opnieuw samen te voegen.";
+ };
+ $('showWord').onclick=()=>{status.textContent="Het woord is "+solution()+'.'};
+ $('nextWord').onclick=()=>{wordIndex=(wordIndex+1)%practiceWords.length;show();answer.focus()};
+ show();
+}
+render(Boolean(location.hash));

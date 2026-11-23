@@ -1,0 +1,331 @@
+const homeworkExample = 'There are 16 books on a shelf. A friend adds 7 more. How many books are on the shelf now?';
+
+const homework = {
+  text: '', stage: 0, part: 0, editing: true,
+  language: 'en', speed: '0.85', known: '', goal: '', notes: '', reflection: '',
+  tool: 'notes', start: '', size: '1', positions: [], digits: {},
+  hint: 0, message: ''
+};
+
+const homeworkHints = {
+  notes: [
+    'Look at the question word. Does it ask you to name, describe, compare, or explain something?',
+    'Choose one fact from “What do I know?” Write or draw how it helps answer the question.',
+    'Read your answer next to the question. Did you answer every part?'
+  ],
+  line: [
+    'Find the starting amount. Put it in “Start number” and choose a jump size. Use 1 for one-by-one jumps.',
+    'If the amount grows, jump right. If it gets smaller, jump left. Count how many jumps you make.',
+    'Read the number you landed on. Check that your answer is bigger or smaller in the way the story describes.'
+  ],
+  grid: [
+    'Write one number on each row. Put the last digit in Ones, then move left to Tens and Hundreds.',
+    'For addition, begin in the Ones column. If you make ten ones, trade them for one ten and note it in Regroup.',
+    'Work left through the columns. Read your result aloud and check whether it makes sense for the question.'
+  ]
+};
+
+function loadHomeworkExample() {
+  if (homework.text.trim()) {
+    homework.message = 'Your question is already here. Keep going, or edit it to try another one.';
+    return;
+  }
+  homework.text = homeworkExample;
+  homework.language = 'en';
+  homework.editing = false;
+  homework.stage = 1;
+  homework.part = 0;
+}
+
+function splitHomework(text, language) {
+  const clean = text.trim();
+  if (!clean) return [];
+  const sentences = typeof Intl.Segmenter === 'function'
+    ? Array.from(new Intl.Segmenter(language, {granularity: 'sentence'}).segment(clean), item => item.segment)
+    : clean.split(/(?<=[.!?؟])\s+|\n+/);
+  return sentences.flatMap(sentence => {
+    const words = sentence.trim().split(/\s+/);
+    const chunks = [];
+    for (let offset = 0; offset < words.length; offset += 20) {
+      const chunk = words.slice(offset, offset + 20).join(' ');
+      if (chunk) chunks.push(chunk);
+    }
+    return chunks;
+  });
+}
+
+function bindHomework() {
+  const state = homework;
+  const textarea = $('homework-text');
+  let pieces = [];
+  let originalText = state.text;
+
+  function showPart() {
+    $('homework-piece').textContent = pieces[state.part] || '';
+    $('homework-piece').lang = state.language;
+    $('homework-count').textContent = 'Part ' + (state.part + 1) + ' of ' + pieces.length;
+    $('homework-back-part').disabled = state.part === 0;
+    $('homework-next-part').disabled = state.part >= pieces.length - 1;
+  }
+
+  function showStage() {
+    $('homework-start').hidden = !state.editing;
+    $('homework-reader').hidden = state.editing;
+    $('homework-understanding').hidden = state.editing || state.stage < 2;
+    $('homework-working').hidden = state.editing || state.stage < 3;
+    document.querySelectorAll('.homework-steps li').forEach((item, index) => {
+      if (index === Math.max(0, state.stage - 1)) item.setAttribute('aria-current', 'step');
+      else item.removeAttribute('aria-current');
+    });
+    if (!state.editing) {
+      pieces = splitHomework(state.text, state.language);
+      state.part = Math.min(state.part, pieces.length - 1);
+      showPart();
+    }
+    $('homework-start-status').textContent = state.message;
+  }
+
+  function focusPanel(id) {
+    $(id).querySelector('h2').focus();
+  }
+
+  textarea.value = state.text;
+  textarea.oninput = () => { state.text = textarea.value; };
+  $('homework-start').onsubmit = event => {
+    event.preventDefault();
+    const text = textarea.value.trim();
+    if (!text) {
+      state.message = 'Paste or type the question you want help with.';
+      showStage();
+      textarea.focus();
+      return;
+    }
+    state.text = text;
+    if (text !== originalText.trim()) {
+      state.part = 0;
+      state.stage = 1;
+    }
+    state.editing = false;
+    state.stage = Math.max(1, state.stage);
+    state.message = '';
+    showStage();
+    $('homework-speak').focus();
+  };
+  $('homework-example').onclick = () => {
+    loadHomeworkExample();
+    textarea.value = state.text;
+    showStage();
+    if (!state.editing) $('homework-speak').focus();
+  };
+  $('homework-edit').onclick = () => {
+    stopAudio();
+    originalText = state.text;
+    state.editing = true;
+    state.message = '';
+    showStage();
+    textarea.focus();
+  };
+  $('homework-understand').onclick = () => {
+    state.stage = Math.max(2, state.stage);
+    showStage();
+    focusPanel('homework-understanding');
+  };
+  $('homework-work-next').onclick = () => {
+    state.stage = 3;
+    showStage();
+    focusPanel('homework-working');
+  };
+
+  function changePart(by) {
+    stopAudio();
+    $('homework-audio-status').textContent = '';
+    state.part += by;
+    showPart();
+    const button = $(by > 0 ? 'homework-next-part' : 'homework-back-part');
+    if (button.disabled) $('homework-speak').focus();
+  }
+  $('homework-back-part').onclick = () => changePart(-1);
+  $('homework-next-part').onclick = () => changePart(1);
+  $('homework-stop').onclick = stopAudio;
+  $('homework-language').value = state.language;
+  $('homework-language').onchange = event => {
+    stopAudio();
+    state.language = event.target.value;
+    state.part = 0;
+    showStage();
+  };
+  $('homework-speed').value = state.speed;
+  $('homework-speed').onchange = event => {
+    stopAudio();
+    state.speed = event.target.value;
+  };
+  $('homework-speak').onclick = () => {
+    const status = $('homework-audio-status');
+    const voice = getLocalVoice(state.language);
+    if (!voice || !window.SpeechSynthesisUtterance) {
+      status.textContent = 'No on-device voice is available for this language. You can still read the text.';
+      return;
+    }
+    stopAudio();
+    status.textContent = '';
+    const speech = new SpeechSynthesisUtterance(pieces[state.part]);
+    speech.lang = voice.lang;
+    speech.voice = voice;
+    speech.rate = Number(state.speed);
+    speech.onerror = event => {
+      if (status.isConnected && !['interrupted', 'canceled'].includes(event.error)) {
+        status.textContent = 'Audio could not start. Try another voice language or use the text above.';
+      }
+    };
+    window.speechSynthesis.speak(speech);
+  };
+
+  for (const field of ['known', 'goal', 'notes', 'reflection']) {
+    const input = $('homework-' + field);
+    input.value = state[field];
+    input.oninput = () => { state[field] = input.value; };
+  }
+
+  function showTool() {
+    $('homework-line').hidden = state.tool !== 'line';
+    $('homework-grid').hidden = state.tool !== 'grid';
+    $('homework-hint-text').hidden = state.hint === 0;
+    $('homework-hint-text').textContent = homeworkHints[state.tool][state.hint - 1] || '';
+    $('homework-hint').textContent = state.hint === 0 ? 'Give me a hint' : state.hint === 3 ? 'Show first hint again' : 'Next hint';
+  }
+  $('homework-tool').value = state.tool;
+  $('homework-tool').onchange = event => {
+    state.tool = event.target.value;
+    state.hint = 0;
+    showTool();
+  };
+  $('homework-hint').onclick = () => {
+    state.hint = state.hint % 3 + 1;
+    showTool();
+  };
+  $('homework-print').onclick = () => {
+    const sheet = document.createElement('section');
+    sheet.className = 'homework-print-sheet';
+    const title = document.createElement('h1');
+    title.textContent = 'My homework · Dys Kids';
+    sheet.append(title);
+    for (const [label, value] of [
+      ['Question', state.text], ['What I know', state.known],
+      ['What I need to find', state.goal], ['My working', state.notes], ['What helped me?', state.reflection]
+    ]) {
+      if (!value.trim()) continue;
+      const heading = document.createElement('h2');
+      heading.textContent = label;
+      const text = document.createElement('p');
+      text.dir = 'auto';
+      text.textContent = value;
+      sheet.append(heading, text);
+    }
+    if (Object.values(state.digits).some(Boolean)) {
+      const grid = $('homework-grid').querySelector('table').cloneNode(true);
+      grid.querySelectorAll('input').forEach(input => input.replaceWith(input.value));
+      sheet.append(grid);
+    }
+    if (state.positions.length) {
+      const trail = document.createElement('p');
+      trail.textContent = 'Number line: ' + state.positions.join(' → ');
+      sheet.append(trail);
+    }
+    document.querySelector('.homework-print-sheet')?.remove();
+    const credit = document.createElement('p');
+    credit.textContent = 'Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.';
+    sheet.append(credit);
+    document.body.append(sheet);
+    window.addEventListener('afterprint', () => sheet.remove(), {once: true});
+    window.print();
+  };
+
+  bindHomeworkCoach();
+  bindSnapQuestion();
+  bindWorkedPractice();
+  bindHomeworkLine();
+  bindHomeworkGrid();
+  showTool();
+  showStage();
+}
+
+function bindHomeworkLine() {
+  const state = homework;
+  const start = $('jump-start');
+  const size = $('jump-size');
+  start.value = state.start;
+  size.value = state.size;
+  start.oninput = () => { state.start = start.value; };
+  size.oninput = () => { state.size = size.value; renderLine(); };
+
+  function renderLine() {
+    const positions = state.positions;
+    const position = positions.at(-1);
+    const step = size.validity.valid ? size.valueAsNumber : 1;
+    const ticks = position === undefined ? [] : Array.from({length: 5}, (_, index) => {
+      const number = position + (index - 2) * step;
+      const tick = document.createElement('li');
+      tick.textContent = number;
+      if (index === 2) tick.setAttribute('aria-current', 'step');
+      return tick;
+    });
+    $('homework-ticks').replaceChildren(...ticks);
+    $('homework-ticks').hidden = !ticks.length;
+    $('jump-left').disabled = !positions.length;
+    $('jump-right').disabled = !positions.length;
+    $('jump-undo').disabled = positions.length < 2;
+    $('homework-position').textContent = positions.length
+      ? 'At ' + position + '. Jumps made: ' + (positions.length - 1) + '.'
+      : 'Set a start number to begin.';
+  }
+  $('homework-line-form').onsubmit = event => {
+    event.preventDefault();
+    state.positions = [start.valueAsNumber];
+    renderLine();
+    $('jump-right').focus();
+  };
+  function jump(direction) {
+    if (!size.reportValidity()) return;
+    if (state.positions.length >= 101) {
+      $('homework-position').textContent = 'You’ve made 100 jumps. Set a new start or undo a jump.';
+      return;
+    }
+    state.positions.push(state.positions.at(-1) + direction * size.valueAsNumber);
+    renderLine();
+  }
+  $('jump-left').onclick = () => jump(-1);
+  $('jump-right').onclick = () => jump(1);
+  $('jump-undo').onclick = () => {
+    state.positions.pop();
+    renderLine();
+    if ($('jump-undo').disabled) $('jump-right').focus();
+  };
+  renderLine();
+}
+
+function bindHomeworkGrid() {
+  const columns = ['Hundreds', 'Tens', 'Ones'];
+  for (const row of ['Regroup', 'First number', 'Second number', 'Result']) {
+    const tr = document.createElement('tr');
+    const heading = document.createElement('th');
+    heading.scope = 'row';
+    heading.textContent = row;
+    tr.append(heading);
+    for (const column of columns) {
+      const cell = document.createElement('td');
+      const input = document.createElement('input');
+      const key = row + ' ' + column;
+      input.setAttribute('aria-label', row + ', ' + column);
+      input.inputMode = 'numeric';
+      input.maxLength = 1;
+      input.value = homework.digits[key] || '';
+      input.oninput = () => {
+        input.value = input.value.replace(/[^0-9]/g, '').slice(0, 1);
+        homework.digits[key] = input.value;
+      };
+      cell.append(input);
+      tr.append(cell);
+    }
+    $('homework-grid-rows').append(tr);
+  }
+}

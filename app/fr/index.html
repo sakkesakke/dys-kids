@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="fr"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Dys Kids | Your learning space</title>
+<meta name="description" content="Écoute les consignes, avance étape par étape et utilise une droite numérique ou un tableau de numération. Aide aux devoirs pour les enfants dyslexiques.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Dys Kids | Your learning space">
+<meta property="og:description" content="Écoute les consignes, avance étape par étape et utilise une droite numérique ou un tableau de numération. Aide aux devoirs pour les enfants dyslexiques.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Dys Kids | Your learning space">
+<meta name="twitter:description" content="Écoute les consignes, avance étape par étape et utilise une droite numérique ou un tableau de numération. Aide aux devoirs pour les enfants dyslexiques.">
+<meta name="robots" content="noindex">
+
+<link rel="stylesheet" href="/styles.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<meta name="theme-color" content="#174936">
+<a class="skip" href="#app" id="skip">Aller au contenu</a><header><nav aria-label="Navigation principale"><a class="brand" href="#home"><img class="wordmark" src="/dys-kids-logo.png" alt="Dys Kids" width="2172" height="724"></a><button data-go="homework">Aide aux devoirs</button><button data-go="school">Lecture et planning</button><button data-go="math">Coin maths</button><button data-go="strengths">Mes points forts</button><button data-go="practice">Jeux de mots</button><div class="resource-links"><a href="/fr/guides/">Blog des devoirs</a><a href="/fr/install/">Installer Dys Kids</a></div><button id="roomy" aria-pressed="false">Aa Lecture aérée</button><div class="languages"><a href="/en/" lang="en" hreflang="en">English</a> <a href="/fr/" lang="fr" hreflang="fr" aria-current="true">Français</a> <a href="/nl/" lang="nl" hreflang="nl">Nederlands</a></div></nav></header>
+<main id="app" tabindex="-1">
+<section class="hero homework-hero">
+  <div>
+    <h1>Aide aux devoirs pour les enfants dyslexiques.</h1>
+    <p>Écoute la question, trouve par où commencer et avance à ton rythme en lecture ou en maths.</p>
+    <button class="primary" data-go="homework">Aide-moi avec mes devoirs</button>
+  </div>
+  <section class="sample homework-sample" aria-label="Exemple de devoir">
+    <strong>Essaie une question</strong>
+    <p>Il y a <mark>16 livres</mark> sur une étagère. Un ami en ajoute <mark>7</mark>.</p>
+    <p>Combien de livres y a-t-il maintenant sur l’étagère ?</p>
+    <button data-go="homework" data-homework-example>Essayer cet exemple</button>
+  </section>
+</section>
+<h2>De quoi as-tu besoin aujourd’hui ?</h2><div class="cards">
+<article class="card"><span class="icon" aria-hidden="true">◉</span><h3>Écouter mon texte</h3><p>Colle ton texte et écoute-le morceau par morceau.</p><button data-go="school" data-focus="reader">Ouvrir le lecteur</button></article>
+<article class="card"><span class="icon" aria-hidden="true">☑</span><h3>Préparer mes devoirs</h3><p>Découpe ton devoir en petites étapes à cocher.</p><button data-go="school" data-focus="planner">Ouvrir la liste</button></article>
+<article class="card"><span class="icon" aria-hidden="true">✧</span><h3>Découvrir mes points forts</h3><p>Dessine, explique ou construis pour apprendre quelque chose de nouveau.</p><button data-go="strengths">Essayer une méthode</button></article>
+<article class="card"><span class="icon" aria-hidden="true">Aa</span><h3>S’entraîner avec un mot</h3><p>Sépare un mot long en morceaux, puis rassemble-les.</p><button data-go="practice">Commencer à jouer avec les mots</button></article></div>
+
+</main>
+<footer class="creator"><a href="guides/">Guides pour les devoirs</a> · <a href="#about">Pour les familles et les enseignants</a><p>Créé par Said Amghar, propriétaire de Dys Kids. © 2026 Said Amghar. Tous droits réservés.</p></footer>
+<template id="home">
+<section class="hero homework-hero">
+  <div>
+    <h1>Aide aux devoirs pour les enfants dyslexiques.</h1>
+    <p>Écoute la question, trouve par où commencer et avance à ton rythme en lecture ou en maths.</p>
+    <button class="primary" data-go="homework">Aide-moi avec mes devoirs</button>
+  </div>
+  <section class="sample homework-sample" aria-label="Exemple de devoir">
+    <strong>Essaie une question</strong>
+    <p>Il y a <mark>16 livres</mark> sur une étagère. Un ami en ajoute <mark>7</mark>.</p>
+    <p>Combien de livres y a-t-il maintenant sur l’étagère ?</p>
+    <button data-go="homework" data-homework-example>Essayer cet exemple</button>
+  </section>
+</section>
+<h2>De quoi as-tu besoin aujourd’hui ?</h2><div class="cards">
+<article class="card"><span class="icon" aria-hidden="true">◉</span><h3>Écouter mon texte</h3><p>Colle ton texte et écoute-le morceau par morceau.</p><button data-go="school" data-focus="reader">Ouvrir le lecteur</button></article>
+<article class="card"><span class="icon" aria-hidden="true">☑</span><h3>Préparer mes devoirs</h3><p>Découpe ton devoir en petites étapes à cocher.</p><button data-go="school" data-focus="planner">Ouvrir la liste</button></article>
+<article class="card"><span class="icon" aria-hidden="true">✧</span><h3>Découvrir mes points forts</h3><p>Dessine, explique ou construis pour apprendre quelque chose de nouveau.</p><button data-go="strengths">Essayer une méthode</button></article>
+<article class="card"><span class="icon" aria-hidden="true">Aa</span><h3>S’entraîner avec un mot</h3><p>Sépare un mot long en morceaux, puis rassemble-les.</p><button data-go="practice">Commencer à jouer avec les mots</button></article></div>
+
+</template>
+<template id="school">
+<h1>Outils pour l’école</h1>
+<section class="panel" id="reader"><h2 tabindex="-1">Écouter mon texte</h2><label for="text">Colle ou écris un texte scolaire</label><textarea dir="auto" id="text" placeholder="Écris ton texte ici"></textarea>
+<div class="actions"><button id="prepare" class="primary">Découper le texte</button><button id="example">Essayer un exemple</button></div>
+<div id="readerOutput" hidden><div id="piece" class="reader-text" aria-live="polite"></div><div class="actions"><button id="prev">Précédent</button><button id="speak">Lire à voix haute</button><button id="stop">Arrêter la lecture</button><button id="next">Suivant</button></div><div class="actions"><div><label for="pace">Vitesse de lecture</label><select id="pace"><option value="0.7">Lente</option><option value="0.85" selected>Modérée</option><option value="1">Normale</option></select></div><div><label for="language">Langue du texte</label><select id="language"><option value="en">Anglais</option><option value="fr">Français</option><option value="ar">Arabe</option><option value="nl">Néerlandais</option></select></div></div><button id="focusMode" aria-pressed="false">Agrandir la ligne de lecture</button></div><p id="readingStatus" role="status" class="muted"></p>
+<details class="reading-tool"><summary>Trouver l’idée principale</summary>
+<p>Lis ou écoute une partie. Pose-toi ces deux questions.</p>
+<label for="gist-topic">De qui ou de quoi parle le texte ?</label><input id="gist-topic" type="text" maxlength="240" autocomplete="off">
+<label for="gist-detail">Quelle est l’information la plus importante ?</label><textarea id="gist-detail" rows="2" maxlength="500"></textarea>
+<label for="gist-sentence">Dis l’idée principale en une phrase.</label><textarea id="gist-sentence" rows="2" maxlength="500"></textarea>
+<p class="muted">Ces notes restent sur cet écran jusqu’à ce que tu le quittes.</p></details></section>
+<section class="panel" id="planner"><h2 tabindex="-1">Préparer mes devoirs</h2><form id="planForm"><label for="assignment">Quel est ton devoir ?</label><input id="assignment" type="text" autocomplete="off" required maxlength="180" placeholder="Exemple : Décrire le cycle de l’eau"><div class="actions"><button class="primary">Créer ma liste</button></div></form><div id="plan"></div><form id="stepForm" hidden><label for="step">Ajoute une étape</label><input id="step" type="text" autocomplete="off" required maxlength="180"><div class="actions"><button>Ajouter l’étape</button></div></form><p class="muted">Ta liste reste dans ce navigateur.</p></section>
+</template>
+<template id="strengths">
+<h1>Mes points forts</h1><p>Choisis une activité qui te plaît et essaie-la sur un sujet étudié à l’école.</p>
+<section class="panel"><h2>Essayer une façon d’apprendre</h2><div class="actions" id="strategies"><button data-strategy="Dessine">Dessine</button><button data-strategy="Explique">Explique</button><button data-strategy="Construis">Construis</button></div><p id="tip" aria-live="polite"></p><form id="reflection"><label for="note">Qu’est-ce qui t’a aidé à apprendre ?</label><textarea id="note" required maxlength="450" placeholder="Exemple : Dessiner le cycle de l’eau m’a aidé à retenir les étapes."></textarea><div class="actions"><button class="primary">Garder ce qui m’a aidé</button></div></form><p id="noteStatus" role="status" class="muted"></p></section>
+<section class="panel"><h2>Ce qui m’aide</h2><div id="notes"></div><p class="muted">Tes notes restent dans ce navigateur.</p></section>
+</template>
+<template id="practice">
+<h1>Jeux de mots</h1><section class="panel"><h2>Lis les morceaux</h2><p>Rassemble les morceaux pour former un mot. Par exemple, re · lire donne relire.</p><p id="practiceParts" class="reader-text"></p><p id="practiceHint"></p>
+<form id="practiceForm"><label for="practiceAnswer">Écris le mot entier</label><input id="practiceAnswer" type="text" autocomplete="off" spellcheck="false" autocapitalize="none"><div class="actions"><button class="primary">Vérifier mon mot</button><button id="showWord" type="button">Afficher le mot</button><button id="nextWord" type="button">Mot suivant</button></div></form><p id="practiceStatus" role="status"></p></section>
+<section class="panel">
+<h2>Former un mot avec ses parties</h2>
+<p>Utilise les parties que ton enseignant t’a montrées. Sépare-les par des barres obliques, puis lis-les ensemble.</p>
+<form id="word-parts-form">
+<label for="word-parts-input">Parties du mot</label>
+<input id="word-parts-input" type="text" maxlength="100" autocomplete="off" dir="auto" required>
+<div class="actions"><button>Afficher les parties</button></div>
+</form>
+<p id="word-parts-status" role="status"></p>
+<ul id="word-parts-display" class="word-parts" aria-label="Les parties de ton mot" hidden></ul>
+</section>
+</template>
+<template id="about">
+<h1>Pour les familles et les enseignants</h1><section class="panel"><h2>Utiliser Dys Kids</h2><p>Partez d’un devoir de votre enfant. Laissez-le choisir une aide : écouter la consigne, suivre une liste ou expliquer une idée à voix haute.</p><p>Le lecteur facilite l’accès aux textes scolaires. Les jeux de mots complètent l’enseignement et le soutien de l’école.</p><h2>Confidentialité sur cet appareil</h2>
+<p>Le navigateur traite le texte et les photos des devoirs. Il enregistre la liste de tâches, les notes sur les points forts et le réglage de l’espacement du texte. Tu peux les effacer dans les paramètres du site de ton navigateur.</p>
+<p>La lecture utilise les voix de l’appareil quand elles sont disponibles. L’application utilise les polices de ton appareil et ne contient ni publicité ni outil de suivi. L’hébergeur peut recevoir ton adresse IP en affichant ces pages.</p>
+<h2>Enregistré dans ce navigateur</h2>
+<p>Ces options concernent ta liste, tes notes sur les points forts et ton réglage d’espacement. Elles ne modifient pas les fichiers téléchargés ni les données conservées par l’hébergeur.</p>
+<div class="actions"><button id="exportLocal">Télécharger les données enregistrées</button></div>
+<details><summary>Effacer les données enregistrées</summary>
+<p>Ta liste, tes notes et ton réglage d’espacement seront effacés de ce navigateur.</p>
+<button id="clearLocal">Effacer ces éléments</button></details>
+<p id="localDataStatus" role="status"></p></section>
+</template>
+<template id="math">
+<h1>Coin maths</h1>
+<p>Suis les étapes à ton rythme.</p>
+<nav class="math-nav" aria-label="Activités de maths">
+  <button data-go="math" data-focus="math-story">Problèmes écrits</button>
+  <button data-go="math" data-focus="math-columns">Additions en colonnes</button>
+</nav>
+<section class="panel math-panel" id="math-story">
+  <h2 tabindex="-1">Comprendre un problème écrit</h2>
+  <div class="math-paper"><p id="story-text"></p><p id="story-question"></p></div>
+  <div class="actions">
+    <button id="story-listen">Écouter le problème</button>
+    <button id="story-stop">Arrêter la lecture</button>
+    <button id="story-next">Essayer un autre problème</button>
+  </div>
+  <p id="story-audio-status" role="status"></p>
+  <fieldset id="story-options">
+    <legend>Que devient la quantité ?</legend>
+    <button data-operation="add">Elle augmente</button>
+    <button data-operation="subtract">Elle diminue</button>
+  </fieldset>
+  <p id="story-feedback" role="status"></p>
+  <div id="story-model" hidden>
+    <h3>Suis la droite numérique</h3>
+    <ol id="number-line" class="number-line" aria-label="Droite numérique"></ol>
+    <div class="actions"><button id="story-step">Montrer le prochain saut</button></div>
+    <p id="line-status" role="status"></p>
+    <form id="story-answer">
+      <label for="story-result">Ta réponse</label>
+      <input class="math-input" id="story-result" inputmode="numeric" maxlength="3" required>
+      <button class="primary">Vérifier la réponse</button>
+    </form>
+    <p id="answer-feedback" role="status"></p>
+  </div>
+</section>
+<section class="panel math-panel" id="math-columns">
+  <h2 tabindex="-1">Poser une addition à deux chiffres</h2>
+  <p>Choisis tes nombres. Dix unités deviennent une dizaine.</p>
+  <form id="column-form" class="column-form">
+    <div><label for="first-number">Premier nombre</label><input class="math-input" id="first-number" type="number" min="0" max="99" value="27" required></div>
+    <div><label for="second-number">Deuxième nombre</label><input class="math-input" id="second-number" type="number" min="0" max="99" value="18" required></div>
+    <button class="primary">Poser l’addition</button>
+  </form>
+  <table class="place-grid">
+    <caption>Addition avec unités, dizaines et centaines</caption>
+    <thead><tr><td></td><th scope="col">Centaines</th><th scope="col">Dizaines</th><th scope="col">Unités</th></tr></thead>
+    <tbody id="place-rows"></tbody>
+  </table>
+  <p id="column-status" role="status"></p>
+  <button id="column-step">Additionner les unités</button>
+</section>
+</template>
+<template id="homework">
+<h1>Aide-moi avec mes devoirs</h1>
+<ol class="homework-steps" aria-label="Étapes du devoir">
+  <li>Lire</li><li>Comprendre</li><li>Résoudre</li>
+</ol>
+<div class="homework-page">
+  <section class="panel homework-question">
+    <h2 id="assignment-heading">Ta question</h2>
+    <form id="homework-start">
+      <label for="homework-text">Colle ou écris une question</label>
+      <textarea id="homework-text" dir="auto" placeholder="Exemple : Il y a 16 livres sur une étagère. Un ami en ajoute 7. Combien y en a-t-il maintenant ?" maxlength="3000" rows="4" required></textarea>
+      <div class="actions"><button class="primary">Utiliser cette question</button><button id="homework-example" type="button">Utiliser un exemple</button></div>
+    </form>
+    <details id="snap-panel">
+      <summary>Photographier une question</summary>
+      <p>Prends une photo nette du texte imprimé. Vérifie les nombres et les symboles avant de continuer.</p>
+      <label for="snap-image">Photo de la question</label>
+      <input id="snap-image" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
+      <div class="actions"><button id="snap-read">Lire la photo</button></div>
+      <p id="snap-status" role="status"></p>
+      <div id="snap-review" hidden>
+        <label for="snap-text">Vérifie et corrige le texte reconnu</label>
+        <textarea id="snap-text" dir="auto" maxlength="3000" rows="4"></textarea>
+        <button id="snap-use">Ajouter le texte à ma question</button>
+      </div>
+    </details>
+    <div id="homework-reader" hidden>
+      <p id="homework-piece" class="reader-text" dir="auto" aria-live="polite"></p>
+      <p id="homework-count" class="muted"></p>
+      <div class="actions">
+        <button id="homework-back-part">Partie précédente</button><button id="homework-next-part">Partie suivante</button>
+      </div>
+      <div class="actions">
+        <div><label for="homework-language">Langue du texte</label><select id="homework-language"><option value="en">Anglais</option><option value="fr">Français</option><option value="ar">Arabe</option><option value="nl">Néerlandais</option></select></div>
+        <div><label for="homework-speed">Vitesse de lecture</label><select id="homework-speed"><option value="0.70">Lente</option><option value="0.85">Modérée</option><option value="1">Normale</option></select></div>
+      </div>
+      <div class="actions"><button id="homework-speak">Écouter cette partie</button><button id="homework-stop">Arrêter la lecture</button></div>
+      <p id="homework-audio-status" role="status"></p>
+      <div class="actions"><button id="homework-edit">Modifier la question</button><button id="homework-understand" class="primary">Décomposer la question</button></div>
+    </div>
+    <details id="coach-panel">
+      <summary>Je bloque</summary>
+      <div class="coach-heading"><img src="/icon-192.png" alt="" width="40" height="40"><h3>Coach Dys Kids</h3></div>
+      <div class="actions"><button id="coach-start">Aide-moi à commencer</button><button id="coach-hint">Donne-moi un indice</button><button id="coach-check">Vérifier mon étape</button></div>
+      <p id="coach-message" class="homework-hint" role="status" hidden></p>
+      <div class="actions" id="coach-voice" hidden><button id="coach-listen">Écouter l’indice du coach</button><button id="coach-stop">Arrêter la lecture</button></div>
+      <p id="coach-audio-status" role="status"></p>
+    </details>
+    <p id="homework-start-status" class="muted" role="status"></p>
+  </section>
+  <section class="panel homework-work" id="homework-understanding" hidden>
+    <h2 tabindex="-1">Que demande la question ?</h2>
+    <label for="homework-known">Qu’est-ce que je sais ?</label>
+    <textarea id="homework-known" dir="auto" rows="2" placeholder="Note les informations ou les nombres utiles." maxlength="1500"></textarea>
+    <label for="homework-goal">Qu’est-ce que je dois trouver ?</label>
+    <textarea id="homework-goal" dir="auto" rows="2" placeholder="Réécris la question avec tes mots." maxlength="1500"></textarea>
+    <div class="actions"><button id="homework-work-next" class="primary">Résoudre</button></div>
+  </section>
+  <section class="panel homework-work" id="homework-working" hidden>
+    <h2 tabindex="-1">Résoudre</h2>
+    <label for="homework-tool">Choisis un outil</label>
+    <select id="homework-tool"><option value="notes">Écrire mes étapes</option><option value="line">Droite numérique</option><option value="grid">Tableau de numération</option></select>
+    <div id="homework-line" class="homework-model" hidden>
+      <form id="homework-line-form" class="column-form">
+        <div><label for="jump-start">Nombre de départ</label><input class="math-input" id="jump-start" type="number" min="-999" max="999" required></div>
+        <div><label for="jump-size">Taille de chaque saut</label><input class="math-input" id="jump-size" type="number" min="1" max="100" value="1" required></div>
+        <button>Placer le départ</button>
+      </form>
+      <ol id="homework-ticks" class="homework-ticks" aria-label="Droite numérique autour de ta position"></ol>
+      <div class="actions"><button id="jump-left">Saut à gauche</button><button id="jump-right">Saut à droite</button><button id="jump-undo">Annuler le saut</button></div>
+      <p id="homework-position" role="status"></p>
+    </div>
+    <div id="homework-grid" class="homework-model" hidden>
+      <table class="place-grid homework-grid"><caption>Aligne tes chiffres</caption><thead><tr><th scope="col">Ligne</th><th scope="col">Centaines</th><th scope="col">Dizaines</th><th scope="col">Unités</th></tr></thead><tbody id="homework-grid-rows"></tbody></table>
+    </div>
+    <label for="homework-notes">Mon raisonnement ou ma réponse</label>
+    <textarea id="homework-notes" dir="auto" rows="4" maxlength="3500"></textarea>
+    <label for="homework-reflection">Qu’est-ce qui m’a aidé ?</label>
+    <textarea id="homework-reflection" dir="auto" rows="2" maxlength="1500"></textarea>
+    <div class="actions"><button id="homework-hint">Donne-moi un indice</button><button id="homework-print">Imprimer ou enregistrer mon raisonnement</button></div>
+    <p id="homework-hint-text" class="homework-hint" role="status" hidden></p>
+    <details id="practice-coach">
+      <summary>Montre-moi, puis j’essaie</summary>
+      <label for="coach-operation">Choisis une opération</label>
+      <select id="coach-operation"><option value="add">Addition</option><option value="subtract">Soustraction</option></select>
+      <p id="practice-example"></p>
+      <div class="actions"><button id="practice-model">Montrer une étape</button><button id="practice-try">Essayer un nouveau problème</button></div>
+      <ol id="practice-ticks" class="homework-ticks practice-ticks" aria-label="Droite numérique" hidden></ol>
+      <p id="practice-model-step" role="status"></p>
+      <form id="practice-transfer" hidden>
+        <p id="practice-question"></p>
+        <label for="practice-response">Ta réponse</label>
+        <input class="math-input" id="practice-response" type="number" min="0" max="999" required aria-describedby="practice-question">
+        <button>Vérifier la réponse</button>
+      </form>
+      <p id="practice-result" role="status"></p>
+    </details>
+  </section>
+</div>
+<p class="muted homework-session">Ton devoir reste ouvert dans cet onglet. Imprime-le pour en garder une copie.</p>
+</template>
+<script src="/ocr-models.js"></script>
+<script src="coach.js"></script>
+<script src="homework.js"></script>
+<script src="math.js"></script>
+<script src="app.js"></script>
+<script src="/install.js"></script>
+</html>

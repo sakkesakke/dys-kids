@@ -1,0 +1,254 @@
+const $ = id => document.getElementById(id);
+const read = (key, fallback) => {try{return JSON.parse(localStorage.getItem('dis-kids-'+key)) ?? fallback}catch{return fallback}};
+function save(key,value){try{localStorage.setItem('dis-kids-'+key,JSON.stringify(value));return true}catch{return false}}
+const tips = {
+ 'Draw it':'Pick one topic. Draw three pictures to show the main ideas. Add a word beside each picture.',
+ 'Say it':'Explain one idea out loud as if you were teaching a friend. Use an example from your life.',
+ 'Build it':'Use paper or objects to show how the parts fit together. Point to each part and say what it does.'
+};
+let draft='', parts=[], part=0, language='en', pace='0.85', focusedReader=false, plan=read('plan',null), notes=read('notes',[]), strategy='Draw it', roomy=read('roomy',false), pendingFocus='', pendingExample=false;
+function applyRoom(){document.body.classList.toggle('roomy',roomy);$('roomy').setAttribute('aria-pressed',roomy)}
+$('roomy').onclick=()=>{roomy=!roomy;applyRoom();save('roomy',roomy)};
+applyRoom();
+$('skip').onclick=event=>{event.preventDefault();$('app').focus()};
+const stopAudio=()=>window.speechSynthesis?.cancel();
+function getLocalVoice(language) {
+ const voices = window.speechSynthesis?.getVoices() || [];
+ const requested = language.toLowerCase();
+ const local = voices.filter(voice => voice.localService === true);
+ return local.find(voice => voice.lang.toLowerCase() === requested)
+  || local.find(voice => voice.lang.toLowerCase().split(/[-_]/)[0] === requested.split(/[-_]/)[0]);
+}
+function render(moveFocus = true){
+ stopAudio();
+ const hash=location.hash.slice(1);
+ const page=['school','strengths','practice','about','math','homework'].includes(hash)?hash:'home';
+ $('app').replaceChildren($(page).content.cloneNode(true));
+ document.querySelectorAll('nav [data-go]').forEach(button=>{if(button.dataset.go===page)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+ if(page==='school')bindSchool();
+ if(page==='strengths')bindStrengths();
+ if(page==='practice')bindPractice();
+ if(page==='math')bindMath();
+ if(page==='homework')bindHomework();
+ if(page==='about')bindLocalData();
+ const heading=pendingFocus?$(pendingFocus)?.querySelector('h2'):document.querySelector('main h1');
+ pendingFocus='';
+ if(moveFocus && heading){heading.tabIndex=-1;heading.focus()}
+}
+document.addEventListener('click',event=>{
+ const button=event.target.closest('[data-go]');
+ if(!button)return;
+ if(button.hasAttribute('data-homework-example')) loadHomeworkExample();
+ pendingExample=button.dataset.example==='true';
+ pendingFocus=pendingExample?'reader':button.dataset.focus||'';
+ if(location.hash==='#'+button.dataset.go&&pendingFocus){
+  $(pendingFocus)?.querySelector('h2')?.focus();
+  pendingFocus='';
+ }else if(location.hash==='#'+button.dataset.go)render();
+ else location.hash=button.dataset.go;
+});
+window.addEventListener('hashchange',render);
+function bindLocalData() {
+ const status = $('localDataStatus');
+ $('exportLocal').onclick = () => {
+  const data = {planner: plan, strengthsNotes: notes, readingSpace: roomy};
+  const file = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+  const url = URL.createObjectURL(file);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'dys-kids-saved-data.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  status.textContent = 'Your download has started.';
+ };
+ $('clearLocal').onclick = () => {
+  try {
+   for (const key of ['plan','notes','roomy']) localStorage.removeItem('dis-kids-' + key);
+  } catch {
+   status.textContent = 'Clear this site’s data in your browser settings.';
+   return;
+  }
+  plan = null;
+  notes = [];
+  roomy = false;
+  applyRoom();
+  status.textContent = 'Your saved Dys Kids items were cleared.';
+ };
+}
+function bindSchool(){
+ $('text').value=draft;
+ $('language').value=language;
+ $('pace').value=pace;
+ $('text').oninput=()=>{draft=$('text').value;parts=[];stopAudio();showPiece()};
+ function prepare(){
+  draft=$('text').value;
+  const locale=language=$('language').value;
+  const sentences=typeof Intl.Segmenter==='function'
+   ? Array.from(new Intl.Segmenter(locale,{granularity:'sentence'}).segment(draft.trim()), item=>item.segment)
+   : draft.trim().split(/(?<=[.!?؟])\s+|\n+/);
+  parts=sentences.flatMap(sentence=>{
+   const words=sentence.trim().split(/\s+/);
+   const chunks=[];
+   for(let i=0;i<words.length;i+=20)chunks.push(words.slice(i,i+20).join(' '));
+   return chunks;
+  }).filter(Boolean);
+  part=0;stopAudio();showPiece();
+  if(!parts.length){$('readingStatus').textContent='Add some text first.';$('text').focus()}
+ }
+ function showPiece(){
+  $('readerOutput').hidden=!parts.length;
+  $('piece').textContent=parts[part]||'';
+  $('piece').dir='auto';
+  $('piece').lang=$('language').value;
+  $('prev').disabled=part===0;
+  $('next').disabled=part>=parts.length-1;
+  $('readingStatus').textContent=parts.length?'Part '+(part+1)+' of '+parts.length:'';
+ }
+ $('prepare').onclick=prepare;
+ $('example').onclick=()=>{$('language').value='en';$('text').value='The sun warms water. Some water rises into the air as vapor. The vapor cools and forms clouds. Water falls back to Earth as rain.';prepare()};
+ if(pendingExample){pendingExample=false;$('example').click()}
+ $('language').onchange=()=>{language=$('language').value;if(parts.length)prepare()};
+ $('pace').onchange=()=>{pace=$('pace').value;stopAudio()};
+ function applyReaderFocus(){
+  $('reader').classList.toggle('focus-reader',focusedReader);
+  $('focusMode').setAttribute('aria-pressed',focusedReader);
+ }
+ $('focusMode').onclick=()=>{focusedReader=!focusedReader;applyReaderFocus()};
+ applyReaderFocus();
+ $('prev').onclick=()=>{stopAudio();part--;showPiece()};
+ $('next').onclick=()=>{stopAudio();part++;showPiece()};
+ $('stop').onclick=stopAudio;
+ $('speak').onclick=()=>{
+  const voice = getLocalVoice($('language').value);
+  if (!voice || !window.SpeechSynthesisUtterance) {
+   $('readingStatus').textContent = 'No on-device voice is available for this language. You can still read the text.';
+   return;
+  }
+  stopAudio();
+  const speech = new SpeechSynthesisUtterance(parts[part]);
+  speech.rate = Number($('pace').value);
+  speech.lang = voice.lang;
+  speech.voice = voice;
+  speech.onerror=event=>{if(!['interrupted','canceled'].includes(event.error)&&$('readingStatus'))$('readingStatus').textContent='Read aloud could not start. Check your browser’s voice settings.'};
+  window.speechSynthesis.speak(speech);
+ };
+ $('assignment').value=plan?.title||'';
+ $('planForm').onsubmit=event=>{
+  event.preventDefault();
+  const title=$('assignment').value.trim();
+  if(!title){$('assignment').focus();return}
+  if(title===plan?.title)return;
+  plan={title,steps:['Read or listen to the instructions','Pick one small part to start','Work on that part and take a short break','Check your work against the instructions'].map(text=>({text,done:false}))};
+  save('plan',plan);showPlan();
+ };
+ $('stepForm').onsubmit=event=>{
+  event.preventDefault();
+  const text=$('step').value.trim();
+  if(!text||!plan)return;
+  plan.steps.push({text,done:false});save('plan',plan);$('step').value='';showPlan();$('step').focus();
+ };
+ showPiece();showPlan();
+}
+function showPlan(){
+ $('stepForm').hidden=!plan;
+ if(!plan)return;
+ const title=document.createElement('h3');title.textContent=plan.title;
+ const progress=document.createElement('p');progress.setAttribute('role','status');
+ function count(){progress.textContent=plan.steps.filter(s=>s.done).length+' of '+plan.steps.length+' steps done'}
+ $('plan').replaceChildren(title,progress);
+ plan.steps.forEach(step=>{
+  const label=document.createElement('label');label.className='check';
+  const input=document.createElement('input');input.type='checkbox';input.checked=step.done;
+  input.onchange=()=>{step.done=input.checked;save('plan',plan);count()};
+  label.append(input,step.text);$('plan').append(label);
+ });
+ count();
+}
+function bindStrengths(){
+ function choose(){
+  $('tip').textContent=tips[strategy];
+  $('strategies').querySelectorAll('button').forEach(button=>button.setAttribute('aria-pressed',button.dataset.strategy===strategy));
+ }
+ $('strategies').onclick=event=>{const button=event.target.closest('button');if(button){strategy=button.dataset.strategy;choose()}};
+ $('reflection').onsubmit=event=>{
+  event.preventDefault();
+  const text=$('note').value.trim();
+  if(!text){$('noteStatus').textContent='Write a short note first.';$('note').focus();return}
+  notes.unshift({strategy,text});
+  $('noteStatus').textContent=save('notes',notes)?'Saved to What works for me.':'Added for this visit. Browser storage is unavailable.';
+  $('note').value='';showNotes();
+ };
+ choose();showNotes();
+}
+function showNotes(){
+ $('notes').replaceChildren();
+ if(!notes.length){$('notes').textContent='Your saved strategies will appear here.';return}
+ notes.forEach((note,index)=>{
+  const entry=document.createElement('div');entry.className='entry';
+  const title=document.createElement('strong');title.textContent=note.strategy;
+  const body=document.createElement('p');body.textContent=note.text;
+  const remove=document.createElement('button');remove.textContent='Remove note';
+  remove.onclick=()=>{notes.splice(index,1);save('notes',notes);showNotes();$('noteStatus').textContent='Note removed.';$('note').focus()};
+  entry.append(title,body,remove);$('notes').append(entry);
+ });
+}
+const practiceWords=[
+ {parts:['sun','light'],hint:'Light that comes from the sun.'},
+ {parts:['re','play'],hint:'To play something again.'},
+ {parts:['help','ful'],hint:'Something or someone that helps.'},
+ {parts:['rain','bow'],hint:'A band of colors you can see in the sky.'},
+ {parts:['un','kind'],hint:'Someone who is being mean.'}
+];
+let wordIndex=0;
+function bindWordParts() {
+ const input = $('word-parts-input');
+ const status = $('word-parts-status');
+ const display = $('word-parts-display');
+ const clear = () => {
+  status.textContent = '';
+  display.hidden = true;
+  display.replaceChildren();
+ };
+ input.oninput = clear;
+ $('word-parts-form').onsubmit = event => {
+  event.preventDefault();
+  clear();
+  const parts = input.value.split('/').map(part => part.trim());
+  if (parts.length < 2 || parts.length > 8 || parts.some(part => !/^\p{L}[\p{L}\p{M}]*$/u.test(part))) {
+   status.textContent = 'Enter 2 to 8 parts using letters. Put a slash between parts.';
+   input.focus();
+   return;
+  }
+  for (const part of parts) {
+   const item = document.createElement('li');
+   item.textContent = part;
+   display.append(item);
+  }
+  display.hidden = false;
+  status.textContent = 'Read each part, then try the whole word.';
+ };
+}
+function bindPractice(){
+ bindWordParts();
+ const answer=$('practiceAnswer');
+ const status=$('practiceStatus');
+ const current=()=>practiceWords[wordIndex];
+ const solution=()=>current().parts.join('');
+ function show(){
+  $('practiceParts').textContent=current().parts.join('  ·  ');
+  $('practiceHint').textContent=current().hint;
+  answer.value='';
+  status.textContent='';
+ }
+ $('practiceForm').onsubmit=event=>{
+  event.preventDefault();
+  const attempt=answer.value.trim().toLowerCase();
+  status.textContent=!attempt?'Type the whole word first.':attempt===solution()
+   ?'You put the parts together. The word is '+solution()+'.'
+   :'Read each part slowly, then try putting them together again.';
+ };
+ $('showWord').onclick=()=>{status.textContent='The word is '+solution()+'.'};
+ $('nextWord').onclick=()=>{wordIndex=(wordIndex+1)%practiceWords.length;show();answer.focus()};
+ show();
+}
+render(Boolean(location.hash));
