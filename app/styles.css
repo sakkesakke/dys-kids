@@ -29,6 +29,9 @@ button:disabled{opacity:.55;cursor:default}
 }
 .hero-secondary:hover { background: #20624e }
 .math-nav { margin: 0 0 1rem; padding: 0; min-height: unset }
+.counter-dots { display: grid; grid-template-columns: repeat(5, 2.2rem); gap: .45rem; margin: 1rem 0; }
+.counter-dot { display: block; width: 2.2rem; height: 2.2rem; border: 2px solid #617465; border-radius: 50%; background: white; }
+.counter-dot.filled { background: #20624e; border-color: #174936; box-shadow: inset 0 0 0 .3rem white; }
 .math-panel h2 { scroll-margin-top: 1rem }
 .math-paper {
   background: #eaf2dd;

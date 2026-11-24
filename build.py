@@ -219,7 +219,7 @@ for lang in languages:
 <p>You have 16 books. A friend brings 7 more. How many now?</p>
 <details><summary>Show me one step</summary><p>Split 7 into 4 and 3. Add 4 to reach 20. Now add the last 3 books.</p></details></section></section>
 __NOTES__<p class="front-install"><a href="/en/install/">Install the free web app</a></p></main>
-<footer class="creator"><a href="/en/faq/">Family and privacy information</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer><script src="/install.js"></script></body></html>
+<footer class="creator"><a href="/en/faq/">Family and privacy information</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer><script src="/install.js"></script></body></html>
 '''.replace('__NOTES__', field_notes('en')).replace('__WORDMARK__', wordmark).replace('__ROOT_META__', metadata('/', 'Dys Kids | Homework help for kids with dyslexia', descriptions['en'])))
 guide_paths = []
 guide_labels = {
@@ -261,7 +261,7 @@ def write_guide_page(lang, suffix, title, description, contents):
 <body><a class="skip" href="#guide">{skip}</a>
 <header><nav><a class="brand" href="{home_url}">{wordmark}</a><div class="languages">{links}</div></nav></header>
 <main id="guide" tabindex="-1" class="guide">{contents}</main>
-<footer class="creator">{resources}<a href="{home_url}">{label}</a><p>{credit}</p></footer></body></html>
+<footer class="creator">{resources}<a href="{home_url}">{label}</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>{credit}</p></footer></body></html>
 """)
 
 def guide_links(lang, entries):
@@ -277,10 +277,16 @@ for lang in languages:
         f'<details class="install-option"><summary>{platforms[i]}</summary><p>{platforms[i+1]}</p></details>'
         for i in (0, 2, 4)
     )
+    feature_note = {
+        'en': ('Languages and features', 'The app, word practice, and printed-text photo scanning are available in English, French, and Dutch. German and Spanish currently have guides and FAQs only. Photo scanning needs internet to load its language model. Read-aloud depends on a compatible on-device voice.'),
+        'fr': ('Langues et fonctionnalités', 'L’application, les jeux de mots et la lecture de photos de texte imprimé sont disponibles en anglais, en français et en néerlandais. En allemand et en espagnol, seuls les guides et les questions fréquentes sont disponibles. La lecture de photos nécessite Internet pour charger le modèle de langue. La lecture à voix haute dépend des voix compatibles disponibles sur l’appareil.'),
+        'nl': ('Talen en functies', 'De app, woordoefeningen en het scannen van gedrukte tekst zijn beschikbaar in het Engels, Frans en Nederlands. In het Duits en Spaans zijn er voorlopig alleen gidsen en veelgestelde vragen. Foto’s scannen heeft internet nodig om het taalmodel te laden. Voorlezen hangt af van een geschikte stem op het apparaat.')
+    }[lang]
     install_body = (f'<h1 id="install-heading" tabindex="-1">{title}</h1><p>{description}</p>'
                     f'<button class="primary" type="button" data-install hidden>{button}</button>'
                     f'<p role="status" data-installed hidden>{installed}</p>'
                     f'<p role="status" data-install-dismissed tabindex="-1" hidden>{dismissed}</p>{instructions}'
+                    f'<section><h2>{html.escape(feature_note[0])}</h2><p>{html.escape(feature_note[1])}</p></section>'
                     f'<p><a href="/{lang}/">{guide_labels[lang][5]}</a></p>')
     write_guide_page(lang, 'install/', title, description, install_body)
 for lang, (_, intro, back, source_label, related, _) in guide_labels.items():

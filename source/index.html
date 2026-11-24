@@ -3,7 +3,7 @@
 <link rel="stylesheet" href="styles.css">
 <a class="skip" href="#app" id="skip">Skip to main content</a><header><nav aria-label="Main navigation"><a class="brand" href="#home"><span aria-hidden="true">d</span> DIS KIDS</a><button id="menu-toggle" aria-controls="app-menu" aria-expanded="true" hidden>Tools and language</button><div id="app-menu"><button data-go="homework">Homework help</button><button data-go="school">Read and plan</button><button data-go="math">Math practice</button><button data-go="strengths">How I learn</button><button data-go="practice">Word practice</button><button id="roomy" aria-pressed="false">Aa Reading space</button></div></nav></header>
 <main id="app" tabindex="-1"></main>
-<footer class="creator"><a href="guides/">Homework guides</a> · <a href="#about">For families and teachers</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer>
+<footer class="creator"><a href="guides/">Homework guides</a> · <a href="#about">For families and teachers</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer>
 <template id="home">
 <section class="hero homework-hero">
   <div>
@@ -77,7 +77,16 @@
 <nav class="math-nav" aria-label="Math activities">
   <button data-go="math" data-focus="math-story">Word problems</button>
   <button data-go="math" data-focus="math-columns">Addition columns</button>
+  <button data-go="math" data-focus="math-counters">Count with dots</button>
 </nav>
+<section class="panel math-panel" id="math-counters">
+  <h2 tabindex="-1">Count with dots</h2>
+  <p>Add or take away dots. Use them to show a number from 0 to 20.</p>
+  <div id="counter-dots" class="counter-dots" aria-hidden="true"></div>
+  <p id="counter-status" role="status" aria-live="polite"></p>
+  <div class="actions"><button id="counter-add">Add one</button><button id="counter-remove">Take one away</button><button id="counter-reset">Start again</button></div>
+  <p class="muted">Try making ten first, then count the extra dots.</p>
+</section>
 <section class="panel math-panel" id="math-story">
   <h2 tabindex="-1">Make sense of a word problem</h2>
   <div class="math-paper"><p id="story-text"></p><p id="story-question"></p></div>
@@ -139,6 +148,7 @@
     <details id="snap-panel">
       <summary>Snap a homework question</summary>
       <p>Use a clear photo of printed text. Check numbers and symbols before using the result.</p>
+      <p class="muted">The photo is processed in this browser. Avoid names and personal details in the picture.</p>
       <label for="snap-image">Photo of the question</label>
       <input id="snap-image" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
       <div class="actions"><button id="snap-read">Read photo</button></div>
