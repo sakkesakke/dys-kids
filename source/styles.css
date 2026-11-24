@@ -104,6 +104,9 @@ button:disabled{opacity:.55;cursor:default}
   grid-row: span 2;
 }
 .homework-page .panel { margin: 0; min-width: 0 }
+.homework-page .panel { max-width: 56rem }
+.homework-page:has(#homework-understanding:not([hidden])) .panel,
+.homework-page:has(#homework-working:not([hidden])) .panel { max-width: none }
 .homework-page textarea { min-height: 4rem; margin-bottom: .65rem }
 #homework-text, #homework-notes { min-height: 7rem }
 .homework-page .reader-text { overflow-wrap: anywhere }
