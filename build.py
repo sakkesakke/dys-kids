@@ -315,7 +315,7 @@ if origin:
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + '</urlset>')
 else:
     (out / 'sitemap.xml').unlink(missing_ok=True)
-(out / 'styles.css').write_text((source / 'styles.css').read_text() + '''
+style_content = (source / 'styles.css').read_text() + '''
 .brand { display: inline-flex; align-items: center; gap: .45rem }
 .brand img { border-radius: .45rem }
 .languages { display: flex; flex-wrap: wrap; gap: .35rem .65rem }
@@ -327,7 +327,12 @@ else:
 .start-link { display: inline-flex; align-items: center; min-height: 46px; padding: .45rem .9rem; border-radius: .5rem; font-weight: 700; }
 .language-home .languages { margin-top: .75rem; padding: 0; min-height: 0; }
 .creator p { margin: .3rem 0 0; }
-''')
+'''
+style_asset = 'styles-' + hashlib.sha256(style_content.encode('utf-8')).hexdigest()[:12] + '.css'
+(out / 'styles.css').write_text(style_content)
+(out / style_asset).write_text(style_content)
+for page in out.rglob('*.html'):
+    page.write_text(page.read_text().replace('href="/styles.css"', f'href="/{style_asset}"'))
 manifest = {
     'id': '/', 'name': 'Dys Kids', 'short_name': 'Dys Kids', 'start_url': '/', 'scope': '/',
     'display': 'standalone', 'background_color': '#f6f3eb', 'theme_color': '#174936',
@@ -339,7 +344,7 @@ for lang in languages:
     localized = {**manifest, 'start_url': f'/{lang}/', 'lang': lang, 'description': descriptions[lang]}
     (out / lang / 'manifest.webmanifest').write_text(json.dumps(localized, ensure_ascii=False, indent=2))
 copyfile(source / 'install.js', out / 'install.js')
-assets = ['/', '/dys-kids-logo.png', '/ocr-models.js', '/styles.css', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
+assets = ['/', '/dys-kids-logo.png', '/ocr-models.js', '/styles.css', f'/{style_asset}', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
 for lang in languages:
     assets.extend([f'/{lang}/', f'/{lang}/manifest.webmanifest', *(f'/{lang}/{name}' for name in ('app.js', 'math.js', 'homework.js', 'coach.js'))])
 assets.extend(guide_paths)
