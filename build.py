@@ -356,6 +356,10 @@ for lang, (_, intro, back, source_label, related, _) in guide_labels.items():
         write_guide_page(lang, f'guides/{guide["slug"]}/', title, description, body)
 
 (out / 'robots.txt').write_text('User-agent: *\nDisallow:\n' + (f'Sitemap: {origin}/sitemap.xml\n' if origin else ''))
+indexnow_key = (source / 'indexnow-key.txt').read_text().strip()
+if not re.fullmatch(r'[A-Za-z0-9-]{8,128}', indexnow_key):
+    raise ValueError('Invalid IndexNow ownership key')
+(out / f'{indexnow_key}.txt').write_text(indexnow_key)
 if origin:
     urls = ['/', *(f'/{code}/' for code in languages), *guide_paths]
     entries = ''.join(f'<url><loc>{origin}{url}</loc></url>' for url in urls)
