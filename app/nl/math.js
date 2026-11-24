@@ -7,8 +7,28 @@ const mathStories = [
 
 function bindMath() {
   bindMathCounters();
+  bindCompareNumbers();
   bindMathStory();
   bindMathColumns();
+}
+
+function bindCompareNumbers() {
+  const form = $('compare-form');
+  const first = $('compare-first');
+  const second = $('compare-second');
+  const result = $('compare-result');
+  function clearResult() { result.textContent = ''; }
+  first.oninput = clearResult;
+  second.oninput = clearResult;
+  form.onsubmit = event => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const a = first.valueAsNumber;
+    const b = second.valueAsNumber;
+    if (!Number.isInteger(a) || !Number.isInteger(b) || a < 0 || a > 99 || b < 0 || b > 99) return;
+    if (a === b) result.textContent = a + ' = ' + b + '. ' + "De getallen zijn even groot.";
+    else result.textContent = Math.max(a, b) + ' > ' + Math.min(a, b) + '. ' + "Het eerst getoonde getal is groter.";
+  };
 }
 
 function bindMathCounters() {

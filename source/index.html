@@ -78,6 +78,7 @@
   <button data-go="math" data-focus="math-story">Word problems</button>
   <button data-go="math" data-focus="math-columns">Addition columns</button>
   <button data-go="math" data-focus="math-counters">Count with dots</button>
+  <button data-go="math" data-focus="math-compare">Compare numbers</button>
 </nav>
 <section class="panel math-panel" id="math-counters">
   <h2 tabindex="-1">Count with dots</h2>
@@ -86,6 +87,16 @@
   <p id="counter-status" role="status" aria-live="polite"></p>
   <div class="actions"><button id="counter-add">Add one</button><button id="counter-remove">Take one away</button><button id="counter-reset">Start again</button></div>
   <p class="muted">Try making ten first, then count the extra dots.</p>
+</section>
+<section class="panel math-panel" id="math-compare">
+  <h2 tabindex="-1">Compare numbers</h2>
+  <p>Enter two whole numbers from 0 to 99. See which is larger.</p>
+  <form id="compare-form" class="column-form">
+    <div><label for="compare-first">First number</label><input class="math-input" id="compare-first" type="number" min="0" max="99" step="1" inputmode="numeric" required></div>
+    <div><label for="compare-second">Second number</label><input class="math-input" id="compare-second" type="number" min="0" max="99" step="1" inputmode="numeric" required></div>
+    <button class="primary">Compare</button>
+  </form>
+  <p id="compare-result" role="status"></p>
 </section>
 <section class="panel math-panel" id="math-story">
   <h2 tabindex="-1">Make sense of a word problem</h2>

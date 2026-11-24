@@ -118,6 +118,7 @@
   <button data-go="math" data-focus="math-story">Problèmes écrits</button>
   <button data-go="math" data-focus="math-columns">Additions en colonnes</button>
   <button data-go="math" data-focus="math-counters">Compter avec des points</button>
+  <button data-go="math" data-focus="math-compare">Comparer des nombres</button>
 </nav>
 <section class="panel math-panel" id="math-counters">
   <h2 tabindex="-1">Compter avec des points</h2>
@@ -126,6 +127,16 @@
   <p id="counter-status" role="status" aria-live="polite"></p>
   <div class="actions"><button id="counter-add">Ajouter un point</button><button id="counter-remove">Enlever un point</button><button id="counter-reset">Recommencer</button></div>
   <p class="muted">Essaie d’abord de faire dix, puis compte les points en plus.</p>
+</section>
+<section class="panel math-panel" id="math-compare">
+  <h2 tabindex="-1">Comparer des nombres</h2>
+  <p>Saisis deux nombres entiers de 0 à 99 pour voir lequel est le plus grand.</p>
+  <form id="compare-form" class="column-form">
+    <div><label for="compare-first">Premier nombre</label><input class="math-input" id="compare-first" type="number" min="0" max="99" step="1" inputmode="numeric" required></div>
+    <div><label for="compare-second">Deuxième nombre</label><input class="math-input" id="compare-second" type="number" min="0" max="99" step="1" inputmode="numeric" required></div>
+    <button class="primary">Comparer</button>
+  </form>
+  <p id="compare-result" role="status"></p>
 </section>
 <section class="panel math-panel" id="math-story">
   <h2 tabindex="-1">Comprendre un problème écrit</h2>

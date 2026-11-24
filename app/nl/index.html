@@ -118,6 +118,7 @@
   <button data-go="math" data-focus="math-story">Verhaalsommen</button>
   <button data-go="math" data-focus="math-columns">Optellen onder elkaar</button>
   <button data-go="math" data-focus="math-counters">Tel met stippen</button>
+  <button data-go="math" data-focus="math-compare">Vergelijk getallen</button>
 </nav>
 <section class="panel math-panel" id="math-counters">
   <h2 tabindex="-1">Tel met stippen</h2>
@@ -126,6 +127,16 @@
   <p id="counter-status" role="status" aria-live="polite"></p>
   <div class="actions"><button id="counter-add">Eén erbij</button><button id="counter-remove">Eén eraf</button><button id="counter-reset">Begin opnieuw</button></div>
   <p class="muted">Maak eerst tien en tel dan de extra stippen.</p>
+</section>
+<section class="panel math-panel" id="math-compare">
+  <h2 tabindex="-1">Vergelijk getallen</h2>
+  <p>Vul twee hele getallen van 0 tot 99 in. Kijk welk getal groter is.</p>
+  <form id="compare-form" class="column-form">
+    <div><label for="compare-first">Eerste getal</label><input class="math-input" id="compare-first" type="number" min="0" max="99" step="1" inputmode="numeric" required></div>
+    <div><label for="compare-second">Tweede getal</label><input class="math-input" id="compare-second" type="number" min="0" max="99" step="1" inputmode="numeric" required></div>
+    <button class="primary">Vergelijk</button>
+  </form>
+  <p id="compare-result" role="status"></p>
 </section>
 <section class="panel math-panel" id="math-story">
   <h2 tabindex="-1">Begrijp een verhaalsom</h2>
