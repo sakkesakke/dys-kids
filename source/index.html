@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Homework help for kids with dyslexia · Dys Kids</title>
 <link rel="stylesheet" href="styles.css">
-<a class="skip" href="#app" id="skip">Skip to main content</a><header><nav aria-label="Main navigation"><a class="brand" href="#home"><span aria-hidden="true">d</span> DIS KIDS</a><button id="menu-toggle" aria-controls="app-menu" aria-expanded="true" hidden>Tools and language</button><div id="app-menu"><button data-go="homework">Homework help</button><button data-go="school">Reader & planner</button><button data-go="math">Math desk</button><button data-go="strengths">My strengths</button><button data-go="practice">Word practice</button><button id="roomy" aria-pressed="false">Aa Reading space</button></div></nav></header>
+<a class="skip" href="#app" id="skip">Skip to main content</a><header><nav aria-label="Main navigation"><a class="brand" href="#home"><span aria-hidden="true">d</span> DIS KIDS</a><button id="menu-toggle" aria-controls="app-menu" aria-expanded="true" hidden>Tools and language</button><div id="app-menu"><button data-go="homework">Homework help</button><button data-go="school">Read and plan</button><button data-go="math">Math practice</button><button data-go="strengths">How I learn</button><button data-go="practice">Word practice</button><button id="roomy" aria-pressed="false">Aa Reading space</button></div></nav></header>
 <main id="app" tabindex="-1"></main>
 <footer class="creator"><a href="guides/">Homework guides</a> · <a href="#about">For families and teachers</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer>
 <template id="home">
@@ -44,7 +44,7 @@
 <section class="panel"><h2>What works for me</h2><div id="notes"></div><p class="muted">Your notes stay in this browser.</p></section>
 </template>
 <template id="practice">
-<h1>Word practice</h1><section class="panel"><h2>Read the parts</h2><p>Join the parts to make a word. For example, foot · ball makes football.</p><p id="practiceParts" class="reader-text"></p><p id="practiceHint"></p>
+<h1>Word practice</h1><section class="panel"><h2>Read the parts</h2><p>Join the parts to make a word. For example, foot · ball makes football.</p><p class="muted">A short word-building activity—not a full reading lesson. Ask your teacher about word breaks you are unsure of.</p><p id="practiceParts" class="reader-text"></p><p id="practiceHint"></p>
 <form id="practiceForm"><label for="practiceAnswer">Type the whole word</label><input id="practiceAnswer" type="text" autocomplete="off" spellcheck="false" autocapitalize="none"><div class="actions"><button class="primary">Check my word</button><button id="showWord" type="button">Show the word</button><button id="nextWord" type="button">Next word</button></div></form><p id="practiceStatus" role="status"></p></section>
 <section class="panel">
 <h2>Build a word from parts</h2>
@@ -59,7 +59,7 @@
 </section>
 </template>
 <template id="about">
-<h1>For families and teachers</h1><section class="panel"><h2>Using Dys Kids</h2><p>Start with a task your child already needs to do. Let them choose what helps, such as hearing instructions, using a checklist, or explaining an idea aloud.</p><p>The reader supports access to school text. Word Practice offers a short English activity to try alongside teaching and support from school.</p><h2>Choose a page color</h2><label for="page-color">Choose the page color</label><select id="page-color"><option value="cream">Warm cream</option><option value="blue">Soft blue</option><option value="white">White</option></select><p>Try each color and keep the one that feels easiest to read. This preference is saved on this browser.</p><h2>Privacy on this device</h2>
+<h1>For families and teachers</h1><section class="panel"><h2>Using Dys Kids</h2><p>Start with a task your child already needs to do. Let them choose what helps, such as hearing instructions, using a checklist, or explaining an idea aloud.</p><p>The reader supports access to school text. Word Practice offers a short English activity to try alongside teaching and support from school.</p><h2>What the coach does</h2><p>The coach gives written prompts to help a learner choose a next step. It is not an AI tutor and does not grade homework. Some separate practice activities check answers to their own questions. Dys Kids does not diagnose or treat dyslexia or dyscalculia.</p><h2>Choose a page color</h2><label for="page-color">Choose the page color</label><select id="page-color"><option value="cream">Warm cream</option><option value="blue">Soft blue</option><option value="white">White</option></select><p>Try each color and keep the one that feels easiest to read. This preference is saved on this browser.</p><h2>Privacy on this device</h2>
 <p>Homework text and photos are processed in the browser. The planner, strengths notes, reading-space setting, and page-color choice are stored in this browser. You can remove them in your browser’s site settings.</p>
 <p>Read-aloud uses on-device voices when available. The app uses your device’s fonts and includes no ads or tracking scripts. The host may receive your IP address when it serves these pages.</p>
 <h2>Saved on this browser</h2>
@@ -71,8 +71,9 @@
 <p id="localDataStatus" role="status"></p></section>
 </template>
 <template id="math">
-<h1>Math desk</h1>
+<h1>Math practice</h1>
 <p>See the steps. Work at your own pace.</p>
+<p class="muted scope-note">Starter activities for basic addition and subtraction, including number-line stories and two-digit addition. This is not a complete maths course or a dyscalculia assessment.</p>
 <nav class="math-nav" aria-label="Math activities">
   <button data-go="math" data-focus="math-story">Word problems</button>
   <button data-go="math" data-focus="math-columns">Addition columns</button>
@@ -115,7 +116,7 @@
   </form>
   <table class="place-grid">
     <caption>Addition by place value</caption>
-    <thead><tr><td></td><th scope="col">Hundreds</th><th scope="col">Tens</th><th scope="col">Ones</th></tr></thead>
+    <thead><tr><th scope="col">Step</th><th scope="col">Hundreds</th><th scope="col">Tens</th><th scope="col">Ones</th></tr></thead>
     <tbody id="place-rows"></tbody>
   </table>
   <p id="column-status" role="status"></p>
@@ -165,6 +166,7 @@
     <details id="coach-panel">
       <summary>I’m stuck</summary>
       <div class="coach-heading"><img src="/icon-192.png" alt="" width="40" height="40"><h3>Dys Kids Coach</h3></div>
+      <p class="muted">A prompt guide, not an AI tutor. It helps you think of a next step; it does not grade your homework.</p>
       <div class="actions"><button id="coach-start">Help me start</button><button id="coach-hint">Give me one hint</button><button id="coach-check">Check my step</button></div>
       <p id="coach-message" class="homework-hint" role="status" hidden></p>
       <div class="actions" id="coach-voice" hidden><button id="coach-listen">Read the coach hint aloud</button><button id="coach-stop">Stop audio</button></div>
@@ -174,6 +176,7 @@
   </section>
   <section class="panel homework-work" id="homework-understanding" hidden>
     <h2 tabindex="-1">What is the question asking?</h2>
+    <p class="muted">Say it aloud, draw on paper, or write a few words. You can skip a box.</p>
     <label for="homework-known">What do I know?</label>
     <textarea id="homework-known" dir="auto" rows="2" placeholder="Write down the facts or numbers you need." maxlength="1500"></textarea>
     <label for="homework-goal">What do I need to find?</label>
