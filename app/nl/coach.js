@@ -38,9 +38,9 @@ function bindHomeworkCoach() {
     show({line: prompts.checkLine, grid: prompts.checkGrid, notes: prompts.checkNotes}[homework.tool]);
   };
   $('coach-stop').onclick = stopAudio;
-  $('coach-listen').onclick = () => {
+  $('coach-listen').onclick = async () => {
     const status = $('coach-audio-status');
-    const voice = getLocalVoice(document.documentElement.lang);
+    const voice = await getLocalVoice(document.documentElement.lang);
     if (!voice || !window.SpeechSynthesisUtterance) {
       status.textContent = "Voor deze taal is er geen stem op dit apparaat. Je kunt de tekst wel lezen.";
       return;

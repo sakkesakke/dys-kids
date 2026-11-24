@@ -7,7 +7,7 @@ Created by Said Amghar. This is a deployment checklist and notice draft. Complet
 - System fonts. No font downloads, analytics, ad tags, external embeds, or runtime CDN fallback.
 - Homework text and images are handled by the browser. Photo recognition uses the same-origin worker, engine and language model. English is bundled. To enable French or Dutch, obtain compatible Apache-licensed LSTM Tesseract language data from the official upstream project, retain the applicable license and provenance, put gzip-compressed files named `fra.traineddata.gz` and `nld.traineddata.gz` in `app/ocr/`, then run `python3 build.py`. Test printed examples in both languages.
 - Read-aloud explicitly selects a voice reported by the browser as local. If a matching voice is unavailable, the text remains visible.
-- Homework workspace state is held in page memory. The planner, strengths notes and reading-space setting are saved in browser local storage. Delete the site's data in browser settings to clear those records and offline assets. A printed or saved file stays wherever the user chose to put it.
+- Homework workspace state is held in page memory. The planner, strengths notes, reading-space setting and selected page color are saved in browser local storage. Delete the site's data in browser settings to clear those records and offline assets. A printed or saved file stays wherever the user chose to put it.
 - Cloudflare Pages security headers are in `app/_headers`. The policy restricts scripts, styles, workers and connections to the app origin, allows the WebAssembly needed by OCR, restricts microphone, payment and location access, and blocks embedding. If you change hosts, apply equivalent response headers in the host configuration.
 
 ## Verify on the final domain
@@ -40,3 +40,13 @@ Created by Said Amghar. This is a deployment checklist and notice draft. Complet
 The English, French and Dutch **For families and teachers** pages offer a local JSON download and a clear button. The clear action targets only the planner, strengths notes and reading-space setting. These controls have no access to downloaded or printed copies, browser HTTP caches or host logs. OCR model caching through IndexedDB is disabled in this build. The service worker still caches allowlisted public app assets, including device-use pages, for offline operation. Verify that access controls exclude sensitive content from any offline cache on the selected host.
 
 Before public launch, finish the controller notice above, document separate retention rules for requests and host logs, add a verified privacy contact and rights-request process, confirm the actual host subprocessor and transfer configuration, and review any hosting-level cookies. For software supply chain review, `DEPENDENCY-INVENTORY.json` records the verified top-level bundle identities and checksums. Obtain the complete transitive SBOM, map license notices, and verify patch status before approving the release.
+
+## November 2026 review follow-up
+
+- Homework progress now clears when the learner submits a different question. Re-entering the same question keeps their existing work.
+- The addition grid shows the regrouped ten as soon as the ones step is complete.
+- Read-aloud waits briefly for the browser's local voice list before showing the text-only fallback.
+- Learners can choose warm cream, soft blue or white page surfaces. The choice is stored locally and included in the local data export and clear action.
+- The install prompt now identifies Dys Kids as a web app and gives a clear message if the browser prompt is dismissed.
+- `app/_headers` now contains active Cloudflare Pages rules. Recheck actual response headers after deployment because a host/CDN can override static header configuration.
+- The public privacy contact and final hosting log retention/transfer details are still required before calling the notice complete.

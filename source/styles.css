@@ -221,3 +221,11 @@ button:disabled{opacity:.55;cursor:default}
 .practice-list label { display:flex; align-items:baseline; gap:.65rem; padding:.55rem 0; cursor:pointer; font-weight:500; }
 .practice-list input { width:1.2rem; height:1.2rem; flex:none; accent-color:#174936; }
 .front-get { display:inline-flex; min-height:46px; align-items:center; margin:.25rem .35rem; padding:.35rem .5rem; color:white; font-weight:700; text-underline-offset:.2em; }
+body.tint-blue { background:#f1f6ff; color:#172e27; }
+body.tint-blue header, body.tint-blue .card, body.tint-blue .panel, body.tint-blue .sample { background:#fff; color:#172e27; }
+body.tint-blue .reader-text, body.tint-blue .math-paper, body.tint-blue .word-parts li { background:#e8f1ff; }
+body.tint-white { background:#fff; color:#172e27; }
+body.tint-white header, body.tint-white .card, body.tint-white .panel, body.tint-white .sample { background:#fff; color:#172e27; }
+body.tint-white .reader-text, body.tint-white .math-paper, body.tint-white .word-parts li { background:#f2f2f2; }
+body.tint-blue .hero, body.tint-white .hero, body.tint-blue .front-intro, body.tint-white .front-intro { background:#174936; color:#fff; }
+body.tint-blue .front-sheet, body.tint-white .front-sheet { background:#fffdf5; color:#173c2d; }

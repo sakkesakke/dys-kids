@@ -4,6 +4,7 @@ if ('serviceWorker' in navigator) {
 
 const installButton = document.querySelector('[data-install]');
 const installState = document.querySelector('[data-installed]');
+const installDismissed = document.querySelector('[data-install-dismissed]');
 if (installButton && installState) {
   let invitation;
   function showInstalled() {
@@ -24,7 +25,11 @@ if (installButton && installState) {
     installButton.disabled = true;
     try {
       await prompt.prompt();
-      await prompt.userChoice;
+      const choice = await prompt.userChoice;
+      if (choice.outcome === 'dismissed' && installDismissed) {
+        installDismissed.hidden = false;
+        installDismissed.focus?.();
+      }
     } finally {
       installButton.disabled = false;
       installButton.hidden = true;

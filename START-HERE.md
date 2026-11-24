@@ -6,9 +6,9 @@ This release is an English, French, and Dutch installable static web app. It inc
 
 Deploy **only the app folder**. It contains the compiled release. Keep **source**, **build.py**, **brand**, and these notes in your private project repo or project folder.
 
-## Day 1 · Test the pilot
+## Day 1 · Check the pilot
 
-1. Open a terminal in this folder and run `python3 -m http.server 8000 --directory app`. Open http://localhost:8000. Starting from the homepage, choose each of the three languages and try the example.
+1. Open a terminal in this folder and run `python3 -m http.server 8000 --directory app`. Open http://localhost:8000. Starting from the homepage, choose each of the three app languages and try the example.
 2. Test on Android Chrome and iPhone Safari. Add Dys Kids to the home screen, open it online once, then turn off the network and reopen it. Check that the activities load. Read-aloud requires a voice that the browser reports as local. The app shows a text fallback if there is no matching local voice.
 3. Walk one learner through the pilot by observing only. Ask what the product does after three seconds on the localized homepage. Then hand them a homework question and see whether they can begin, try a hint, and explain their answer independently.
 4. Have fluent French and Dutch speakers review the copy, particularly math vocabulary and read-aloud pronunciation. Check keyboard navigation, screen-reader announcements, large text, and printing.
@@ -33,7 +33,7 @@ Deploy **only the app folder**. It contains the compiled release. Keep **source*
 
 Edit `source/index.html`, `source/styles.css`, the scripts, and `source/translations.tsv`. The translations file has English, French, and Dutch columns separated by vertical bars. Language-specific spelling exercises are defined in `build.py`. Rebuild with `python3 build.py` after installing Pillow. Upload the rebuilt `app` folder. The build generates a fresh offline cache version when the app files change.
 
-Homework currently stays in the open page. Before refreshing or switching site languages, use **Print my work** if you want to keep a copy. Notes and the planner use browser storage. The domains, public hosting, contact address, device pilot, and store publication still need to be completed.
+Homework currently stays in the open page. Before refreshing or switching site languages, use **Print my work** if you want to keep a copy. Notes, the planner, reading-space and page-color preferences use browser storage. The privacy contact and hosting log details, device pilot, and store publication still need to be completed.
 
 ## Coach and scan release
 

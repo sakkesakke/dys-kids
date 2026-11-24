@@ -47,9 +47,9 @@ function bindMathStory() {
     $('story-text').focus();
   };
 
-  $('story-listen').onclick = () => {
+  $('story-listen').onclick = async () => {
     const status = $('story-audio-status');
-    const voice = getLocalVoice(document.documentElement.lang);
+    const voice = await getLocalVoice(document.documentElement.lang);
     if (!voice || !window.SpeechSynthesisUtterance) {
       status.textContent = "Aucune voix hors ligne n’est disponible dans cette langue. Tu peux toujours lire le texte.";
       return;
@@ -118,7 +118,7 @@ function bindMathColumns() {
     const ones = first % 10 + second % 10;
     const carry = Math.floor(ones / 10);
     const rows = [["Premier", ...group(first)], ["Deuxième", ...group(second)]];
-    if (stage === 2 && carry) rows.unshift(["Retenue", '', carry, '']);
+    if (stage >= 1 && carry) rows.unshift(["Retenue", '', carry, '']);
     if (stage === 2) rows.push(["Total", ...group(first + second)]);
     else if (stage === 1) rows.push(["Total", '', '', ones % 10]);
     $('place-rows').replaceChildren(...rows.map(([label, ...values]) => {

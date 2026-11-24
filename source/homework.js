@@ -101,9 +101,36 @@ function bindHomework() {
       return;
     }
     state.text = text;
-    if (text !== originalText.trim()) {
+    const questionChanged = text !== originalText.trim();
+    if (questionChanged) {
       state.part = 0;
       state.stage = 1;
+      state.known = '';
+      state.goal = '';
+      state.notes = '';
+      state.reflection = '';
+      state.tool = 'notes';
+      state.start = '';
+      state.size = '1';
+      state.positions = [];
+      state.digits = {};
+      state.hint = 0;
+      for (const field of ['known', 'goal', 'notes', 'reflection']) {
+        $('homework-' + field).value = '';
+      }
+      $('homework-tool').value = state.tool;
+      $('jump-start').value = '';
+      $('jump-size').value = state.size;
+      $('homework-ticks').replaceChildren();
+      $('homework-ticks').hidden = true;
+      $('homework-position').textContent = 'Set a start number to begin.';
+      $('jump-left').disabled = true;
+      $('jump-right').disabled = true;
+      $('jump-undo').disabled = true;
+      $('homework-grid-rows').querySelectorAll('input').forEach(input => { input.value = ''; });
+      $('homework-grid').hidden = true;
+      $('homework-line').hidden = true;
+      showTool();
     }
     state.editing = false;
     state.stage = Math.max(1, state.stage);
@@ -159,9 +186,9 @@ function bindHomework() {
     stopAudio();
     state.speed = event.target.value;
   };
-  $('homework-speak').onclick = () => {
+  $('homework-speak').onclick = async () => {
     const status = $('homework-audio-status');
-    const voice = getLocalVoice(state.language);
+    const voice = await getLocalVoice(state.language);
     if (!voice || !window.SpeechSynthesisUtterance) {
       status.textContent = 'No on-device voice is available for this language. You can still read the text.';
       return;
@@ -207,7 +234,7 @@ function bindHomework() {
     const sheet = document.createElement('section');
     sheet.className = 'homework-print-sheet';
     const title = document.createElement('h1');
-    title.textContent = 'My homework · DIS KIDS';
+    title.textContent = 'My homework · Dys Kids';
     sheet.append(title);
     for (const [label, value] of [
       ['Question', state.text], ['What I know', state.known],

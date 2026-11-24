@@ -209,15 +209,15 @@ for lang in languages:
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dys Kids | Homework help for kids with dyslexia</title>__ROOT_META__<link rel="stylesheet" href="/styles.css"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/icon-180.png"><body class="front"><a class="skip" href="#welcome">Skip to main content</a>
-<header class="front-header">__WORDMARK__<nav class="languages" aria-label="Navigation"><a href="/en/guides/">Blog</a><a href="/en/install/">Get the app</a><a href="/en/faq/">FAQ</a><a href="/en/" lang="en">English</a><a href="/fr/" lang="fr">Français</a><a href="/nl/" lang="nl">Nederlands</a><a href="/de/guides/" lang="de">Deutsch</a><a href="/es/guides/" lang="es">Español</a></nav></header>
+<header class="front-header">__WORDMARK__<nav class="languages" aria-label="Navigation"><a href="/en/guides/">Blog</a><a href="/en/install/">Get the web app</a><a href="/en/faq/">FAQ</a><a href="/en/" lang="en">English</a><a href="/fr/" lang="fr">Français</a><a href="/nl/" lang="nl">Nederlands</a><a href="/de/guides/" lang="de">Deutsch · Guides</a><a href="/es/guides/" lang="es">Español · Guías</a></nav></header>
 <main id="welcome" tabindex="-1"><section class="front-intro">
 <div><h1>Homework help for kids with dyslexia</h1>
 <p>Listen to a question. Break it into steps. Show your thinking with words or numbers.</p>
-<a class="primary start-link" href="/en/#homework">Start homework help</a> <a class="front-get" href="/en/install/">Install the free app</a></div>
+<a class="primary start-link" href="/en/#homework">Start homework help</a> <a class="front-get" href="/en/install/">Install the free web app</a></div>
 <section class="front-sheet" aria-labelledby="sample-title"><h2 id="sample-title">Try a homework question</h2>
 <p>You have 16 books. A friend brings 7 more. How many now?</p>
 <details><summary>Show me one step</summary><p>Split 7 into 4 and 3. Add 4 to reach 20. Now add the last 3 books.</p></details></section></section>
-__NOTES__<p class="front-install"><a href="/en/install/">Install the free app</a></p></main>
+__NOTES__<p class="front-install"><a href="/en/install/">Install the free web app</a></p></main>
 <footer class="creator">Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</footer><script src="/install.js"></script></body></html>
 '''.replace('__NOTES__', field_notes('en')).replace('__WORDMARK__', wordmark).replace('__ROOT_META__', metadata('/', 'Dys Kids | Homework help for kids with dyslexia', descriptions['en'])))
 guide_paths = []
@@ -271,13 +271,15 @@ def guide_links(lang, entries):
 
 for lang in languages:
     title, description, button, installed, *platforms = install_copy[lang]
+    dismissed = platforms.pop()
     instructions = ''.join(
         f'<details class="install-option"><summary>{platforms[i]}</summary><p>{platforms[i+1]}</p></details>'
         for i in (0, 2, 4)
     )
     install_body = (f'<h1 id="install-heading" tabindex="-1">{title}</h1><p>{description}</p>'
                     f'<button class="primary" type="button" data-install hidden>{button}</button>'
-                    f'<p role="status" data-installed hidden>{installed}</p>{instructions}'
+                    f'<p role="status" data-installed hidden>{installed}</p>'
+                    f'<p role="status" data-install-dismissed tabindex="-1" hidden>{dismissed}</p>{instructions}'
                     f'<p><a href="/{lang}/">{guide_labels[lang][5]}</a></p>')
     write_guide_page(lang, 'install/', title, description, install_body)
 for lang, (_, intro, back, source_label, related, _) in guide_labels.items():

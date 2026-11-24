@@ -6,10 +6,12 @@ const tips = {
  "Explique":"Explique une idée à voix haute comme à un ami. Donne un exemple de ta vie.",
  "Construis":"Avec du papier ou des objets, montre comment les parties s’assemblent. Explique le rôle de chacune."
 };
-let draft='', parts=[], part=0, language='fr', pace='0.85', focusedReader=false, plan=read('plan',null), notes=read('notes',[]), strategy="Dessine", roomy=read('roomy',false), pendingFocus='', pendingExample=false;
+let draft='', parts=[], part=0, language='fr', pace='0.85', focusedReader=false, plan=read('plan',null), notes=read('notes',[]), strategy="Dessine", roomy=read('roomy',false), pageColor=['cream','blue','white'].includes(read('pageColor','cream'))?read('pageColor','cream'):'cream', pendingFocus='', pendingExample=false;
 function applyRoom(){document.body.classList.toggle('roomy',roomy);$('roomy').setAttribute('aria-pressed',roomy)}
+function applyPageColor(){document.body.classList.remove('tint-cream','tint-blue','tint-white');document.body.classList.add('tint-'+pageColor)}
 $('roomy').onclick=()=>{roomy=!roomy;applyRoom();save('roomy',roomy)};
 applyRoom();
+applyPageColor();
 $('skip').onclick=event=>{event.preventDefault();$('app').focus()};
 const compactMenu = window.matchMedia('(max-width: 50rem)');
 const menuToggle = $('menu-toggle');
@@ -33,8 +35,24 @@ menuToggle.closest('nav').addEventListener('keydown', event => {
  }
 });
 const stopAudio=()=>window.speechSynthesis?.cancel();
-function getLocalVoice(language) {
- const voices = window.speechSynthesis?.getVoices() || [];
+async function getLocalVoice(language) {
+ const speech = window.speechSynthesis;
+ if (!speech) return null;
+ let voices = speech.getVoices();
+ if (!voices.length) {
+  await new Promise(resolve => {
+   let settled = false;
+   const finish = () => {
+    if (settled) return;
+    settled = true;
+    speech.removeEventListener('voiceschanged', finish);
+    resolve();
+   };
+   speech.addEventListener('voiceschanged', finish, {once: true});
+   window.setTimeout(finish, 1200);
+  });
+  voices = speech.getVoices();
+ }
  const requested = language.toLowerCase();
  const local = voices.filter(voice => voice.localService === true);
  return local.find(voice => voice.lang.toLowerCase() === requested)
@@ -72,8 +90,15 @@ document.addEventListener('click',event=>{
 window.addEventListener('hashchange',render);
 function bindLocalData() {
  const status = $('localDataStatus');
+ const color = $('page-color');
+ color.value = pageColor;
+ color.onchange = () => {
+  pageColor = ['cream','blue','white'].includes(color.value) ? color.value : 'cream';
+  applyPageColor();
+  save('pageColor',pageColor);
+ };
  $('exportLocal').onclick = () => {
-  const data = {planner: plan, strengthsNotes: notes, readingSpace: roomy};
+  const data = {planner: plan, strengthsNotes: notes, readingSpace: roomy, pageColor};
   const file = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
   const url = URL.createObjectURL(file);
   const link = document.createElement('a');
@@ -85,7 +110,7 @@ function bindLocalData() {
  };
  $('clearLocal').onclick = () => {
   try {
-   for (const key of ['plan','notes','roomy']) localStorage.removeItem('dis-kids-' + key);
+   for (const key of ['plan','notes','roomy','pageColor']) localStorage.removeItem('dis-kids-' + key);
   } catch {
    status.textContent = "Efface les données de ce site dans les paramètres du navigateur.";
    return;
@@ -93,7 +118,9 @@ function bindLocalData() {
   plan = null;
   notes = [];
   roomy = false;
+  pageColor = 'cream';
   applyRoom();
+  applyPageColor();
   status.textContent = "Tes données enregistrées ont été effacées.";
  };
 }
@@ -140,8 +167,8 @@ function bindSchool(){
  $('prev').onclick=()=>{stopAudio();part--;showPiece()};
  $('next').onclick=()=>{stopAudio();part++;showPiece()};
  $('stop').onclick=stopAudio;
- $('speak').onclick=()=>{
-  const voice = getLocalVoice($('language').value);
+ $('speak').onclick=async()=>{
+  const voice = await getLocalVoice($('language').value);
   if (!voice || !window.SpeechSynthesisUtterance) {
    $('readingStatus').textContent = "Aucune voix hors ligne n’est disponible dans cette langue. Tu peux toujours lire le texte.";
    return;
