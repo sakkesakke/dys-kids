@@ -6,8 +6,30 @@ const mathStories = [
 ];
 
 function bindMath() {
+  bindMathCounters();
   bindMathStory();
   bindMathColumns();
+}
+
+function bindMathCounters() {
+  let count = 0;
+  const add = $('counter-add');
+  const remove = $('counter-remove');
+  function draw() {
+    const dots = Array.from({length: 20}, (_, index) => {
+      const dot = document.createElement('span');
+      dot.className = index < count ? 'counter-dot filled' : 'counter-dot';
+      return dot;
+    });
+    $('counter-dots').replaceChildren(...dots);
+    $('counter-status').textContent = 'Dots: ' + count + ' / 20';
+    add.disabled = count === 20;
+    remove.disabled = count === 0;
+  }
+  add.onclick = () => { if (count < 20) { count++; draw(); } };
+  remove.onclick = () => { if (count > 0) { count--; draw(); } };
+  $('counter-reset').onclick = () => { count = 0; draw(); };
+  draw();
 }
 
 function bindMathStory() {
