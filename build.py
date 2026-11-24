@@ -329,6 +329,9 @@ style_content = (source / 'styles.css').read_text() + '''
 .creator p { margin: .3rem 0 0; }
 '''
 style_asset = 'styles-' + hashlib.sha256(style_content.encode('utf-8')).hexdigest()[:12] + '.css'
+for old_asset in out.glob('styles-*.css'):
+    if old_asset.name != style_asset:
+        old_asset.unlink()
 (out / 'styles.css').write_text(style_content)
 (out / style_asset).write_text(style_content)
 for page in out.rglob('*.html'):

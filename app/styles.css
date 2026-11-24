@@ -136,8 +136,14 @@ button:disabled{opacity:.55;cursor:default}
 .homework-session { margin-top: 1rem }
 .homework-print-sheet { display: none }
 @media(max-width: 800px) {
-  .homework-page { grid-template-columns: 1fr }
-  .homework-question { grid-row: auto }
+  .homework-page,
+  .homework-page:has(#homework-understanding:not([hidden])),
+  .homework-page:has(#homework-working:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .homework-page:has(#homework-understanding:not([hidden])):has(#homework-working:not([hidden])) .homework-question {
+    grid-row: auto;
+  }
 }
 @media print {
   body:has(.homework-print-sheet) > :not(.homework-print-sheet) { display: none }
