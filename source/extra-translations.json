@@ -1,0 +1,1442 @@
+{
+  "Your learning space": {
+    "de": "Dein Lernplatz",
+    "es": "Tu espacio de aprendizaje"
+  },
+  "Skip to main content": {
+    "de": "Zum Inhalt springen",
+    "es": "Ir al contenido principal"
+  },
+  "Main navigation": {
+    "de": "Hauptnavigation",
+    "es": "Navegación principal"
+  },
+  "Homework help": {
+    "de": "Hausaufgabenhilfe",
+    "es": "Ayuda con los deberes"
+  },
+  "Math practice": {
+    "de": "Rechenübungen",
+    "es": "Práctica de matemáticas"
+  },
+  "Read and plan": {
+    "de": "Lesen und planen",
+    "es": "Leer y planificar"
+  },
+  "How I learn": {
+    "de": "So lerne ich",
+    "es": "Cómo aprendo"
+  },
+  "My strengths": {
+    "de": "Meine Stärken",
+    "es": "Mis fortalezas"
+  },
+  "Word practice": {
+    "de": "Wortübungen",
+    "es": "Practicar palabras"
+  },
+  "Aa Reading space": {
+    "de": "Aa Mehr Leseabstand",
+    "es": "Aa Más espacio al leer"
+  },
+  "Homework help for kids with dyslexia.": {
+    "de": "Hausaufgabenhilfe für Kinder mit Legasthenie.",
+    "es": "Ayuda con los deberes para niños con dislexia."
+  },
+  "Hear the question, find your first step, and work through reading or math at your pace.": {
+    "de": "Höre dir die Aufgabe an, finde einen ersten Schritt und übe Lesen oder Rechnen in deinem Tempo.",
+    "es": "Escucha la pregunta, encuentra el primer paso y trabaja la lectura o las matemáticas a tu ritmo."
+  },
+  "Help me with this homework": {
+    "de": "Hilf mir bei dieser Aufgabe",
+    "es": "Ayúdame con estos deberes"
+  },
+  "Example homework question": {
+    "de": "Beispiel einer Hausaufgabe",
+    "es": "Ejemplo de deberes"
+  },
+  "Try a question": {
+    "de": "Probiere eine Aufgabe",
+    "es": "Prueba una pregunta"
+  },
+  "Try this example": {
+    "de": "Dieses Beispiel ausprobieren",
+    "es": "Probar este ejemplo"
+  },
+  "What would help today?": {
+    "de": "Was hilft dir heute?",
+    "es": "¿Qué te ayudaría hoy?"
+  },
+  "Listen to my text": {
+    "de": "Meinen Text anhören",
+    "es": "Escuchar mi texto"
+  },
+  "Paste school text and hear it a little at a time.": {
+    "de": "Füge einen Schultext ein und höre ihn dir Stück für Stück an.",
+    "es": "Pega un texto escolar y escúchalo poco a poco."
+  },
+  "Open reader": {
+    "de": "Lesehilfe öffnen",
+    "es": "Abrir lector"
+  },
+  "Plan my homework": {
+    "de": "Hausaufgaben planen",
+    "es": "Planear mis deberes"
+  },
+  "Break an assignment into small steps you can tick off.": {
+    "de": "Teile eine Aufgabe in kleine Schritte zum Abhaken.",
+    "es": "Divide una tarea en pasos pequeños que puedas marcar."
+  },
+  "Open planner": {
+    "de": "Planer öffnen",
+    "es": "Abrir planificador"
+  },
+  "Find my strengths": {
+    "de": "Meine Stärken entdecken",
+    "es": "Descubrir mis fortalezas"
+  },
+  "Try drawing, explaining, or building to learn something new.": {
+    "de": "Zeichne, erkläre oder baue etwas, um Neues zu lernen.",
+    "es": "Prueba a dibujar, explicar o construir para aprender algo nuevo."
+  },
+  "Try a strategy": {
+    "de": "Eine Lernidee ausprobieren",
+    "es": "Probar una estrategia"
+  },
+  "Practice a word": {
+    "de": "Ein Wort üben",
+    "es": "Practicar una palabra"
+  },
+  "Break a long word into parts and put it back together.": {
+    "de": "Teile ein langes Wort und setze es wieder zusammen.",
+    "es": "Divide una palabra larga en partes y vuelve a unirlas."
+  },
+  "Start word practice": {
+    "de": "Wortübung starten",
+    "es": "Empezar a practicar palabras"
+  },
+  "For families and teachers": {
+    "de": "Für Familien und Lehrkräfte",
+    "es": "Para familias y docentes"
+  },
+  "School tools": {
+    "de": "Lernhilfen",
+    "es": "Herramientas escolares"
+  },
+  "English": {
+    "de": "Englisch",
+    "es": "Inglés"
+  },
+  "French": {
+    "de": "Französisch",
+    "es": "Francés"
+  },
+  "Dutch": {
+    "de": "Niederländisch",
+    "es": "Neerlandés"
+  },
+  "German": {
+    "de": "Deutsch",
+    "es": "Alemán"
+  },
+  "Spanish": {
+    "de": "Spanisch",
+    "es": "Español"
+  },
+  "Arabic": {
+    "de": "Arabisch",
+    "es": "Árabe"
+  },
+  "Count with dots": {
+    "de": "Mit Punkten zählen",
+    "es": "Contar con puntos"
+  },
+  "Add one": {
+    "de": "Einen hinzufügen",
+    "es": "Añadir uno"
+  },
+  "Take one away": {
+    "de": "Einen wegnehmen",
+    "es": "Quitar uno"
+  },
+  "Start again": {
+    "de": "Neu beginnen",
+    "es": "Empezar de nuevo"
+  },
+  "Compare numbers": {
+    "de": "Zahlen vergleichen",
+    "es": "Comparar números"
+  },
+  "Compare": {
+    "de": "Vergleichen",
+    "es": "Comparar"
+  },
+  "Snap a homework question": {
+    "de": "Aufgabe fotografieren",
+    "es": "Fotografiar una pregunta"
+  },
+  "Language in the photo": {
+    "de": "Sprache auf dem Foto",
+    "es": "Idioma de la foto"
+  },
+  "Photo of the question": {
+    "de": "Foto der Aufgabe",
+    "es": "Foto de la pregunta"
+  },
+  "Read photo": {
+    "de": "Foto lesen",
+    "es": "Leer foto"
+  },
+  "I’m stuck": {
+    "de": "Ich komme nicht weiter",
+    "es": "Estoy atascado"
+  },
+  "Dys Kids Coach": {
+    "de": "Dys Kids Coach",
+    "es": "Guía de Dys Kids"
+  },
+  "Help me start": {
+    "de": "Hilf mir anzufangen",
+    "es": "Ayúdame a empezar"
+  },
+  "Give me one hint": {
+    "de": "Gib mir einen Tipp",
+    "es": "Dame una pista"
+  },
+  "Check my step": {
+    "de": "Meinen Schritt überprüfen",
+    "es": "Revisar mi paso"
+  },
+  "Read": {
+    "de": "Lesen",
+    "es": "Leer"
+  },
+  "Understand": {
+    "de": "Verstehen",
+    "es": "Comprender"
+  },
+  "Work it out": {
+    "de": "Lösen",
+    "es": "Resolver"
+  },
+  "Your question": {
+    "de": "Deine Aufgabe",
+    "es": "Tu pregunta"
+  },
+  "Paste or type a question": {
+    "de": "Aufgabe einfügen oder eingeben",
+    "es": "Pega o escribe una pregunta"
+  },
+  "Use this question": {
+    "de": "Diese Aufgabe verwenden",
+    "es": "Usar esta pregunta"
+  },
+  "Use an example": {
+    "de": "Ein Beispiel verwenden",
+    "es": "Usar un ejemplo"
+  },
+  "Read this part aloud": {
+    "de": "Diesen Teil vorlesen",
+    "es": "Leer esta parte en voz alta"
+  },
+  "Stop audio": {
+    "de": "Vorlesen stoppen",
+    "es": "Detener audio"
+  },
+  "Previous part": {
+    "de": "Vorheriger Teil",
+    "es": "Parte anterior"
+  },
+  "Next part": {
+    "de": "Nächster Teil",
+    "es": "Parte siguiente"
+  },
+  "Edit question": {
+    "de": "Aufgabe bearbeiten",
+    "es": "Editar pregunta"
+  },
+  "Break it down": {
+    "de": "In Schritte aufteilen",
+    "es": "Dividir en pasos"
+  },
+  "What is the question asking?": {
+    "de": "Was wird gefragt?",
+    "es": "¿Qué pide la pregunta?"
+  },
+  "What do I know?": {
+    "de": "Was weiß ich?",
+    "es": "¿Qué sé?"
+  },
+  "What do I need to find?": {
+    "de": "Was soll ich herausfinden?",
+    "es": "¿Qué tengo que averiguar?"
+  },
+  "Choose a tool": {
+    "de": "Wähle ein Hilfsmittel",
+    "es": "Elige una herramienta"
+  },
+  "Write my steps": {
+    "de": "Meine Schritte aufschreiben",
+    "es": "Escribir mis pasos"
+  },
+  "Number line": {
+    "de": "Zahlenstrahl",
+    "es": "Recta numérica"
+  },
+  "Place-value grid": {
+    "de": "Stellenwerttafel",
+    "es": "Tabla de valor posicional"
+  },
+  "What helped me?": {
+    "de": "Was hat mir geholfen?",
+    "es": "¿Qué me ayudó?"
+  },
+  "Print or save my thinking": {
+    "de": "Meinen Lösungsweg drucken oder speichern",
+    "es": "Imprimir o guardar mi razonamiento"
+  },
+  "Show me, then I try": {
+    "de": "Zeig es mir, dann versuche ich es",
+    "es": "Muéstramelo y luego lo intento"
+  },
+  "Addition": {
+    "de": "Addition",
+    "es": "Suma"
+  },
+  "Subtraction": {
+    "de": "Subtraktion",
+    "es": "Resta"
+  },
+  "Check answer": {
+    "de": "Antwort prüfen",
+    "es": "Comprobar respuesta"
+  },
+  "Your answer": {
+    "de": "Deine Antwort",
+    "es": "Tu respuesta"
+  },
+  "First number": {
+    "de": "Erste Zahl",
+    "es": "Primer número"
+  },
+  "Second number": {
+    "de": "Zweite Zahl",
+    "es": "Segundo número"
+  },
+  "Choose the page color": {
+    "de": "Seitenfarbe wählen",
+    "es": "Elegir color de página"
+  },
+  "Warm cream": {
+    "de": "Warmes Creme",
+    "es": "Crema cálido"
+  },
+  "Soft blue": {
+    "de": "Helles Blau",
+    "es": "Azul suave"
+  },
+  "White": {
+    "de": "Weiß",
+    "es": "Blanco"
+  },
+  "Privacy on this device": {
+    "de": "Datenschutz auf diesem Gerät",
+    "es": "Privacidad en este dispositivo"
+  },
+  "Saved on this browser": {
+    "de": "In diesem Browser gespeichert",
+    "es": "Guardado en este navegador"
+  },
+  "Download saved data": {
+    "de": "Gespeicherte Daten herunterladen",
+    "es": "Descargar datos guardados"
+  },
+  "Clear saved data": {
+    "de": "Gespeicherte Daten löschen",
+    "es": "Borrar datos guardados"
+  },
+  "Tools and language": {
+    "de": "Hilfsmittel und Sprache",
+    "es": "Herramientas e idioma"
+  },
+  "Homework guides": {
+    "de": "Hausaufgabenratgeber",
+    "es": "Guías para los deberes"
+  },
+  "Reader & planner": {
+    "de": "Lesehilfe und Planer",
+    "es": "Lector y planificador"
+  },
+  "Math desk": {
+    "de": "Rechenecke",
+    "es": "Rincón de matemáticas"
+  },
+  "What the coach does": {
+    "de": "Was der Coach macht",
+    "es": "Qué hace el guía"
+  },
+  "Step": {
+    "de": "Schritt",
+    "es": "Paso"
+  },
+  "Add or take away dots. Use them to show a number from 0 to 20.": {
+    "de": "Füge Punkte hinzu oder nimm sie weg. Zeige eine Zahl von 0 bis 20.",
+    "es": "Añade o quita puntos para mostrar un número del 0 al 20."
+  },
+  "Try making ten first, then count the extra dots.": {
+    "de": "Bilde zuerst zehn und zähle dann die übrigen Punkte.",
+    "es": "Forma primero diez y después cuenta los puntos restantes."
+  },
+  "Dots: ": {
+    "de": "Punkte: ",
+    "es": "Puntos: "
+  },
+  "Enter two whole numbers from 0 to 99. See which is larger.": {
+    "de": "Gib zwei ganze Zahlen von 0 bis 99 ein. Welche ist größer?",
+    "es": "Escribe dos números enteros del 0 al 99. ¿Cuál es mayor?"
+  },
+  "Both numbers are equal.": {
+    "de": "Beide Zahlen sind gleich groß.",
+    "es": "Ambos números son iguales."
+  },
+  "The first number shown is larger.": {
+    "de": "Die zuerst angezeigte Zahl ist größer.",
+    "es": "El primer número mostrado es mayor."
+  },
+  "There are": {
+    "de": "Es gibt",
+    "es": "Hay"
+  },
+  "16 books": {
+    "de": "16 Bücher",
+    "es": "16 libros"
+  },
+  "on a shelf. A friend adds": {
+    "de": "in einem Regal. Ein Freund stellt",
+    "es": "en una estantería. Un amigo añade"
+  },
+  "7 more": {
+    "de": "7 weitere dazu",
+    "es": "7 más"
+  },
+  "How many books are on the shelf now?": {
+    "de": "Wie viele Bücher stehen jetzt im Regal?",
+    "es": "¿Cuántos libros hay ahora en la estantería?"
+  },
+  "Paste or type school text": {
+    "de": "Schultext einfügen oder eingeben",
+    "es": "Pega o escribe un texto escolar"
+  },
+  "Your text goes here": {
+    "de": "Gib hier deinen Text ein",
+    "es": "Escribe tu texto aquí"
+  },
+  "Split into parts": {
+    "de": "In Teile teilen",
+    "es": "Dividir en partes"
+  },
+  "Try an example": {
+    "de": "Ein Beispiel ausprobieren",
+    "es": "Probar un ejemplo"
+  },
+  "Back": {
+    "de": "Zurück",
+    "es": "Anterior"
+  },
+  "Read aloud": {
+    "de": "Vorlesen",
+    "es": "Leer en voz alta"
+  },
+  "Next": {
+    "de": "Weiter",
+    "es": "Siguiente"
+  },
+  "Reading speed": {
+    "de": "Lesegeschwindigkeit",
+    "es": "Velocidad de lectura"
+  },
+  "Slow": {
+    "de": "Langsam",
+    "es": "Lenta"
+  },
+  "Steady": {
+    "de": "Ruhig",
+    "es": "Tranquila"
+  },
+  "Normal": {
+    "de": "Normal",
+    "es": "Normal"
+  },
+  "Text language": {
+    "de": "Sprache des Textes",
+    "es": "Idioma del texto"
+  },
+  "Larger reading line": {
+    "de": "Lesezeile vergrößern",
+    "es": "Ampliar la línea de lectura"
+  },
+  "What is your assignment?": {
+    "de": "Was ist deine Aufgabe?",
+    "es": "¿Cuál es tu tarea?"
+  },
+  "Example: Write about the water cycle": {
+    "de": "Beispiel: Schreibe über den Wasserkreislauf",
+    "es": "Ejemplo: Escribe sobre el ciclo del agua"
+  },
+  "Make my checklist": {
+    "de": "Meine Checkliste erstellen",
+    "es": "Crear mi lista"
+  },
+  "Add your own step": {
+    "de": "Füge einen eigenen Schritt hinzu",
+    "es": "Añade tu propio paso"
+  },
+  "Add step": {
+    "de": "Schritt hinzufügen",
+    "es": "Añadir paso"
+  },
+  "Your checklist stays in this browser.": {
+    "de": "Deine Checkliste bleibt in diesem Browser.",
+    "es": "Tu lista permanece en este navegador."
+  },
+  "Pick something you enjoy. Try using it on a school topic.": {
+    "de": "Wähle etwas, das du gerne machst. Probiere es mit einem Schulthema aus.",
+    "es": "Elige algo que te guste y úsalo con un tema escolar."
+  },
+  "Try a learning strategy": {
+    "de": "Eine Lernstrategie ausprobieren",
+    "es": "Probar una estrategia de aprendizaje"
+  },
+  "Draw it": {
+    "de": "Zeichne es",
+    "es": "Dibújalo"
+  },
+  "Say it": {
+    "de": "Erkläre es",
+    "es": "Explícalo"
+  },
+  "Build it": {
+    "de": "Baue es",
+    "es": "Constrúyelo"
+  },
+  "What helped you learn?": {
+    "de": "Was hat dir beim Lernen geholfen?",
+    "es": "¿Qué te ayudó a aprender?"
+  },
+  "Example: Drawing the water cycle helped me remember the steps.": {
+    "de": "Beispiel: Den Wasserkreislauf zu zeichnen half mir, die Schritte zu behalten.",
+    "es": "Ejemplo: Dibujar el ciclo del agua me ayudó a recordar los pasos."
+  },
+  "Save what worked": {
+    "de": "Speichern, was geholfen hat",
+    "es": "Guardar lo que funcionó"
+  },
+  "What works for me": {
+    "de": "Was mir hilft",
+    "es": "Lo que me ayuda"
+  },
+  "Your notes stay in this browser.": {
+    "de": "Deine Notizen bleiben in diesem Browser.",
+    "es": "Tus notas permanecen en este navegador."
+  },
+  "Read the parts": {
+    "de": "Lies die Teile",
+    "es": "Lee las partes"
+  },
+  "Join the parts to make a word. For example, foot · ball makes football.": {
+    "de": "Setze die Teile zu einem Wort zusammen, zum Beispiel Haus · tür zu Haustür.",
+    "es": "Une las partes para formar una palabra; por ejemplo, gira · sol forma girasol."
+  },
+  "Type the whole word": {
+    "de": "Gib das ganze Wort ein",
+    "es": "Escribe la palabra completa"
+  },
+  "Check my word": {
+    "de": "Mein Wort prüfen",
+    "es": "Comprobar mi palabra"
+  },
+  "Show the word": {
+    "de": "Wort anzeigen",
+    "es": "Mostrar la palabra"
+  },
+  "Next word": {
+    "de": "Nächstes Wort",
+    "es": "Siguiente palabra"
+  },
+  "Using Dys Kids": {
+    "de": "Dys Kids nutzen",
+    "es": "Usar Dys Kids"
+  },
+  "What informed the design": {
+    "de": "Grundlagen der Gestaltung",
+    "es": "En qué se basa el diseño"
+  },
+  "International Dyslexia Association definition and resources": {
+    "de": "Definition und Informationen der International Dyslexia Association",
+    "es": "Definición y recursos de la International Dyslexia Association"
+  },
+  "IES reading practice guide for grades 4–9": {
+    "de": "IES-Leseförderung für Klassen 4 bis 9",
+    "es": "Guía de lectura del IES para cursos 4 a 9"
+  },
+  "British Dyslexia Association style guide": {
+    "de": "Gestaltungsleitfaden der British Dyslexia Association",
+    "es": "Guía de estilo de la British Dyslexia Association"
+  },
+  "IES math intervention guide": {
+    "de": "IES-Leitfaden zur Rechenförderung",
+    "es": "Guía del IES para la intervención en matemáticas"
+  },
+  "British Dyslexia Association guidance on math difficulties": {
+    "de": "Informationen der British Dyslexia Association zu Rechenschwierigkeiten",
+    "es": "Orientaciones de la British Dyslexia Association sobre dificultades matemáticas"
+  },
+  "Research review on text-to-speech and comprehension": {
+    "de": "Forschungsübersicht zu Vorlesen und Textverständnis",
+    "es": "Revisión de estudios sobre lectura en voz alta y comprensión"
+  },
+  "See the steps. Work at your own pace.": {
+    "de": "Sieh dir die Schritte an. Arbeite in deinem Tempo.",
+    "es": "Mira los pasos. Trabaja a tu ritmo."
+  },
+  "Math activities": {
+    "de": "Rechenübungen",
+    "es": "Actividades de matemáticas"
+  },
+  "Word problems": {
+    "de": "Textaufgaben",
+    "es": "Problemas escritos"
+  },
+  "Addition columns": {
+    "de": "Schriftliche Addition",
+    "es": "Sumas en columnas"
+  },
+  "Make sense of a word problem": {
+    "de": "Eine Textaufgabe verstehen",
+    "es": "Comprender un problema escrito"
+  },
+  "Read problem aloud": {
+    "de": "Aufgabe vorlesen",
+    "es": "Leer el problema en voz alta"
+  },
+  "Try another problem": {
+    "de": "Eine andere Aufgabe ausprobieren",
+    "es": "Probar otro problema"
+  },
+  "What happens to the amount?": {
+    "de": "Was passiert mit der Menge?",
+    "es": "¿Qué ocurre con la cantidad?"
+  },
+  "It goes up": {
+    "de": "Sie wird größer",
+    "es": "Aumenta"
+  },
+  "It goes down": {
+    "de": "Sie wird kleiner",
+    "es": "Disminuye"
+  },
+  "Follow the number line": {
+    "de": "Folge dem Zahlenstrahl",
+    "es": "Sigue la recta numérica"
+  },
+  "Show next jump": {
+    "de": "Nächsten Sprung zeigen",
+    "es": "Mostrar el siguiente salto"
+  },
+  "Line up two-digit addition": {
+    "de": "Zweistellige Addition untereinander",
+    "es": "Sumar números de dos cifras en columnas"
+  },
+  "Use your own numbers. Watch ten ones turn into one ten.": {
+    "de": "Wähle eigene Zahlen. Sieh, wie zehn Einer zu einem Zehner werden.",
+    "es": "Usa tus números. Observa cómo diez unidades se convierten en una decena."
+  },
+  "Set up addition": {
+    "de": "Addition aufstellen",
+    "es": "Preparar la suma"
+  },
+  "Addition by place value": {
+    "de": "Addition nach Stellenwert",
+    "es": "Suma por valor posicional"
+  },
+  "Hundreds": {
+    "de": "Hunderter",
+    "es": "Centenas"
+  },
+  "Tens": {
+    "de": "Zehner",
+    "es": "Decenas"
+  },
+  "Ones": {
+    "de": "Einer",
+    "es": "Unidades"
+  },
+  "Add the ones": {
+    "de": "Einer addieren",
+    "es": "Sumar las unidades"
+  },
+  "Homework steps": {
+    "de": "Hausaufgabenschritte",
+    "es": "Pasos de los deberes"
+  },
+  "Write down the facts or numbers you need.": {
+    "de": "Schreibe die Angaben oder Zahlen auf, die du brauchst.",
+    "es": "Escribe los datos o números que necesitas."
+  },
+  "Put the question in your own words.": {
+    "de": "Formuliere die Frage mit deinen eigenen Worten.",
+    "es": "Expresa la pregunta con tus palabras."
+  },
+  "Start number": {
+    "de": "Startzahl",
+    "es": "Número inicial"
+  },
+  "Size of each jump": {
+    "de": "Größe jedes Sprungs",
+    "es": "Tamaño de cada salto"
+  },
+  "Set start": {
+    "de": "Start festlegen",
+    "es": "Fijar inicio"
+  },
+  "Number line around your position": {
+    "de": "Zahlenstrahl um deine Position",
+    "es": "Recta numérica alrededor de tu posición"
+  },
+  "Jump left": {
+    "de": "Nach links springen",
+    "es": "Saltar a la izquierda"
+  },
+  "Jump right": {
+    "de": "Nach rechts springen",
+    "es": "Saltar a la derecha"
+  },
+  "Undo jump": {
+    "de": "Sprung rückgängig machen",
+    "es": "Deshacer salto"
+  },
+  "Line up your digits": {
+    "de": "Ordne deine Ziffern",
+    "es": "Alinea tus cifras"
+  },
+  "Row": {
+    "de": "Zeile",
+    "es": "Fila"
+  },
+  "My working or answer": {
+    "de": "Mein Lösungsweg oder meine Antwort",
+    "es": "Mi procedimiento o respuesta"
+  },
+  "Give me a hint": {
+    "de": "Gib mir einen Tipp",
+    "es": "Dame una pista"
+  },
+  "Print my work": {
+    "de": "Meine Arbeit drucken",
+    "es": "Imprimir mi trabajo"
+  },
+  "Your homework stays open while you use this tab. Print it to keep a copy.": {
+    "de": "Deine Hausaufgabe bleibt in diesem Tab geöffnet. Drucke sie, um eine Kopie zu behalten.",
+    "es": "Tus deberes permanecen abiertos en esta pestaña. Imprímelos para guardar una copia."
+  },
+  "Show first hint again": {
+    "de": "Ersten Tipp erneut zeigen",
+    "es": "Mostrar de nuevo la primera pista"
+  },
+  "Next hint": {
+    "de": "Nächster Tipp",
+    "es": "Siguiente pista"
+  },
+  "My homework · Dys Kids": {
+    "de": "Meine Hausaufgabe · Dys Kids",
+    "es": "Mis deberes · Dys Kids"
+  },
+  "Question": {
+    "de": "Aufgabe",
+    "es": "Pregunta"
+  },
+  "What I know": {
+    "de": "Was ich weiß",
+    "es": "Lo que sé"
+  },
+  "What I need to find": {
+    "de": "Was ich herausfinden muss",
+    "es": "Lo que debo averiguar"
+  },
+  "My working": {
+    "de": "Mein Lösungsweg",
+    "es": "Mi procedimiento"
+  },
+  "Regroup": {
+    "de": "Übertrag",
+    "es": "Llevar"
+  },
+  "Result": {
+    "de": "Ergebnis",
+    "es": "Resultado"
+  },
+  "Add some text first.": {
+    "de": "Füge zuerst einen Text hinzu.",
+    "es": "Añade primero un texto."
+  },
+  "Read or listen to the instructions": {
+    "de": "Lies oder höre die Anleitung",
+    "es": "Lee o escucha las instrucciones"
+  },
+  "Pick one small part to start": {
+    "de": "Wähle einen kleinen Teil zum Anfangen",
+    "es": "Elige una parte pequeña para empezar"
+  },
+  "Work on that part and take a short break": {
+    "de": "Bearbeite diesen Teil und mache eine kurze Pause",
+    "es": "Trabaja en esa parte y haz una breve pausa"
+  },
+  "Check your work against the instructions": {
+    "de": "Prüfe deine Arbeit anhand der Anleitung",
+    "es": "Comprueba tu trabajo con las instrucciones"
+  },
+  "Remove note": {
+    "de": "Notiz entfernen",
+    "es": "Eliminar nota"
+  },
+  "Note removed.": {
+    "de": "Notiz entfernt.",
+    "es": "Nota eliminada."
+  },
+  "Type the whole word first.": {
+    "de": "Gib zuerst das ganze Wort ein.",
+    "es": "Escribe primero la palabra completa."
+  },
+  "First": {
+    "de": "Erste Zahl",
+    "es": "Primero"
+  },
+  "Second": {
+    "de": "Zweite Zahl",
+    "es": "Segundo"
+  },
+  "Total": {
+    "de": "Summe",
+    "es": "Total"
+  },
+  "Add the tens": {
+    "de": "Zehner addieren",
+    "es": "Sumar las decenas"
+  },
+  "Check and edit the scanned text": {
+    "de": "Erkannten Text prüfen und bearbeiten",
+    "es": "Revisar y editar el texto escaneado"
+  },
+  "Put text in my question": {
+    "de": "Text in meine Aufgabe übernehmen",
+    "es": "Añadir texto a mi pregunta"
+  },
+  "Read the coach hint aloud": {
+    "de": "Tipp des Coaches vorlesen",
+    "es": "Leer la pista del guía en voz alta"
+  },
+  "Choose an operation": {
+    "de": "Rechenart wählen",
+    "es": "Elige una operación"
+  },
+  "Show a step": {
+    "de": "Einen Schritt zeigen",
+    "es": "Mostrar un paso"
+  },
+  "Try a new problem": {
+    "de": "Eine neue Aufgabe ausprobieren",
+    "es": "Probar otro problema"
+  },
+  "Show next step": {
+    "de": "Nächsten Schritt zeigen",
+    "es": "Mostrar el siguiente paso"
+  },
+  "Repeat the example": {
+    "de": "Beispiel wiederholen",
+    "es": "Repetir el ejemplo"
+  },
+  "Choose a photo under 12 MB.": {
+    "de": "Wähle ein Foto unter 12 MB.",
+    "es": "Elige una foto de menos de 12 MB."
+  },
+  "Reading the photo on this device…": {
+    "de": "Das Foto wird auf diesem Gerät gelesen…",
+    "es": "Leyendo la foto en este dispositivo…"
+  },
+  "Check the text, especially numbers and symbols.": {
+    "de": "Prüfe den Text, besonders Zahlen und Zeichen.",
+    "es": "Revisa el texto, especialmente números y símbolos."
+  },
+  "Clear these saved items": {
+    "de": "Diese gespeicherten Einträge löschen",
+    "es": "Borrar estos datos guardados"
+  },
+  "Your download has started.": {
+    "de": "Dein Download hat begonnen.",
+    "es": "Ha comenzado la descarga."
+  },
+  "Clear this site’s data in your browser settings.": {
+    "de": "Lösche die Websitedaten in deinen Browsereinstellungen.",
+    "es": "Borra los datos del sitio en la configuración de tu navegador."
+  },
+  "Your saved Dys Kids items were cleared.": {
+    "de": "Deine gespeicherten Dys-Kids-Daten wurden gelöscht.",
+    "es": "Se han borrado tus datos guardados de Dys Kids."
+  },
+  "Find the main idea": {
+    "de": "Die Hauptaussage finden",
+    "es": "Encontrar la idea principal"
+  },
+  "Read or listen to one part. Ask yourself these two questions.": {
+    "de": "Lies oder höre einen Abschnitt. Stelle dir diese zwei Fragen.",
+    "es": "Lee o escucha una parte. Hazte estas dos preguntas."
+  },
+  "Who or what is it about?": {
+    "de": "Um wen oder was geht es?",
+    "es": "¿De quién o de qué trata?"
+  },
+  "What is the most important thing it says?": {
+    "de": "Was ist die wichtigste Aussage?",
+    "es": "¿Qué es lo más importante que dice?"
+  },
+  "Say the main idea in one sentence.": {
+    "de": "Sage die Hauptaussage in einem Satz.",
+    "es": "Di la idea principal en una frase."
+  },
+  "These notes stay on this screen until you leave it.": {
+    "de": "Diese Notizen bleiben auf diesem Bildschirm, bis du ihn verlässt.",
+    "es": "Estas notas permanecen en esta pantalla hasta que salgas."
+  },
+  "Build a word from parts": {
+    "de": "Ein Wort aus Teilen bauen",
+    "es": "Formar una palabra con partes"
+  },
+  "Word parts": {
+    "de": "Wortteile",
+    "es": "Partes de la palabra"
+  },
+  "Show the parts": {
+    "de": "Teile anzeigen",
+    "es": "Mostrar las partes"
+  },
+  "Your word parts": {
+    "de": "Deine Wortteile",
+    "es": "Tus partes de palabras"
+  },
+  "Read each part, then try the whole word.": {
+    "de": "Lies jeden Teil und versuche dann das ganze Wort.",
+    "es": "Lee cada parte y luego prueba a leer la palabra completa."
+  },
+  "Homework help for kids with dyslexia · Dys Kids": {
+    "de": "Hausaufgabenhilfe für Kinder mit Legasthenie · Dys Kids",
+    "es": "Ayuda con los deberes para niños con dislexia · Dys Kids"
+  },
+  "Starter activities for basic addition and subtraction, including number-line stories and two-digit addition. This is not a complete maths course or a dyscalculia assessment.": {
+    "de": "Einstiegsübungen zum Addieren und Subtrahieren, mit Textaufgaben am Zahlenstrahl und zweistelliger Addition. Dies ist kein vollständiger Mathematikkurs und keine Dyskalkulie-Diagnose.",
+    "es": "Actividades iniciales de suma y resta, con problemas en la recta numérica y sumas de dos cifras. No es un curso completo de matemáticas ni una evaluación de discalculia."
+  },
+  "A short word-building activity—not a full reading lesson. Ask your teacher about word breaks you are unsure of.": {
+    "de": "Eine kurze Wortübung, keine vollständige Lesestunde. Frage deine Lehrkraft, wenn du bei einer Wortteilung unsicher bist.",
+    "es": "Una actividad breve para formar palabras, no una lección completa de lectura. Pregunta a tu docente si no sabes cómo dividir una palabra."
+  },
+  "The coach gives written prompts to help a learner choose a next step. It is not an AI tutor and does not grade homework. Some separate practice activities check answers to their own questions. Dys Kids does not diagnose or treat dyslexia or dyscalculia.": {
+    "de": "Der Coach gibt schriftliche Hinweise für den nächsten Schritt. Er ist kein KI-Nachhilfelehrer und bewertet keine Hausaufgaben. Manche Übungen prüfen ihre eigenen Antworten. Dys Kids diagnostiziert oder behandelt weder Legasthenie noch Dyskalkulie.",
+    "es": "El guía ofrece indicaciones escritas para elegir el siguiente paso. No es un tutor de IA ni califica los deberes. Algunas actividades comprueban sus propias respuestas. Dys Kids no diagnostica ni trata la dislexia ni la discalculia."
+  },
+  "A prompt guide, not an AI tutor. It helps you think of a next step; it does not grade your homework.": {
+    "de": "Eine Hilfe mit Hinweisen, kein KI-Nachhilfelehrer. Sie hilft dir beim nächsten Schritt und bewertet deine Hausaufgaben nicht.",
+    "es": "Un guía con pistas, no un tutor de IA. Te ayuda a pensar en el siguiente paso; no califica tus deberes."
+  },
+  "The photo is processed in this browser. Avoid names and personal details in the picture.": {
+    "de": "Das Foto wird in diesem Browser verarbeitet. Vermeide Namen und persönliche Angaben auf dem Bild.",
+    "es": "La foto se procesa en este navegador. Evita nombres y datos personales en la imagen."
+  },
+  "Say it aloud, draw on paper, or write a few words. You can skip a box.": {
+    "de": "Sage es laut, zeichne auf Papier oder schreibe ein paar Wörter. Du kannst ein Feld frei lassen.",
+    "es": "Dilo en voz alta, dibuja en papel o escribe unas palabras. Puedes dejar una casilla vacía."
+  },
+  "Start with a task your child already needs to do. Let them choose what helps, such as hearing instructions, using a checklist, or explaining an idea aloud.": {
+    "de": "Beginnen Sie mit einer Aufgabe Ihres Kindes. Lassen Sie es wählen, was hilft: Anweisungen hören, eine Checkliste nutzen oder einen Gedanken laut erklären.",
+    "es": "Empieza con una tarea que tu hijo ya tenga que hacer. Deja que elija la ayuda: escuchar instrucciones, usar una lista o explicar una idea en voz alta."
+  },
+  "The reader supports access to school text. Word Practice offers a short English activity to try alongside teaching and support from school.": {
+    "de": "Die Lesehilfe erleichtert den Zugang zu Schultexten. Die kurze Wortübung ergänzt den Unterricht und die Unterstützung in der Schule.",
+    "es": "El lector facilita el acceso al texto escolar. La actividad breve de palabras complementa la enseñanza y el apoyo de la escuela."
+  },
+  "Example: There are 16 books on a shelf. A friend adds 7 more. How many books are there now?": {
+    "de": "Beispiel: Im Regal stehen 16 Bücher. Ein Freund stellt 7 dazu. Wie viele sind es jetzt?",
+    "es": "Ejemplo: Hay 16 libros en una estantería. Un amigo añade 7. ¿Cuántos hay ahora?"
+  },
+  "There are 16 books on a shelf. A friend adds 7 more. How many books are on the shelf now?": {
+    "de": "Im Regal stehen 16 Bücher. Ein Freund stellt 7 dazu. Wie viele Bücher stehen jetzt im Regal?",
+    "es": "Hay 16 libros en una estantería. Un amigo añade 7. ¿Cuántos libros hay ahora en la estantería?"
+  },
+  "Your question is already here. Keep going, or edit it to try another one.": {
+    "de": "Deine Aufgabe steht schon hier. Mache weiter oder bearbeite sie für eine neue Aufgabe.",
+    "es": "Tu pregunta ya está aquí. Continúa o edítala para probar otra."
+  },
+  "Look at the question word. Does it ask you to name, describe, compare, or explain something?": {
+    "de": "Sieh dir das Fragewort an. Sollst du etwas nennen, beschreiben, vergleichen oder erklären?",
+    "es": "Mira la palabra de la pregunta. ¿Te pide nombrar, describir, comparar o explicar algo?"
+  },
+  "Choose one fact from “What do I know?” Write or draw how it helps answer the question.": {
+    "de": "Wähle eine Angabe aus „Was weiß ich?“. Schreibe oder zeichne, wie sie bei der Antwort hilft.",
+    "es": "Elige un dato de «¿Qué sé?». Escribe o dibuja cómo ayuda a responder."
+  },
+  "Read your answer next to the question. Did you answer every part?": {
+    "de": "Lies deine Antwort neben der Frage. Hast du alle Teile beantwortet?",
+    "es": "Lee tu respuesta junto a la pregunta. ¿Has respondido a todas las partes?"
+  },
+  "Find the starting amount. Put it in “Start number” and choose a jump size. Use 1 for one-by-one jumps.": {
+    "de": "Finde die Anfangsmenge. Gib sie bei „Startzahl“ ein und wähle eine Sprunggröße. Für Einerschritte wähle 1.",
+    "es": "Busca la cantidad inicial. Escríbela en «Número inicial» y elige el tamaño del salto. Usa 1 para saltar de uno en uno."
+  },
+  "If the amount grows, jump right. If it gets smaller, jump left. Count how many jumps you make.": {
+    "de": "Wird die Menge größer, springe nach rechts; wird sie kleiner, nach links. Zähle deine Sprünge.",
+    "es": "Si la cantidad aumenta, salta a la derecha; si disminuye, a la izquierda. Cuenta los saltos."
+  },
+  "Read the number you landed on. Check that your answer is bigger or smaller in the way the story describes.": {
+    "de": "Lies die Zahl, auf der du gelandet bist. Prüfe, ob sie wie in der Geschichte größer oder kleiner ist.",
+    "es": "Lee el número al que llegaste. Comprueba que sea mayor o menor según la historia."
+  },
+  "Write one number on each row. Put the last digit in Ones, then move left to Tens and Hundreds.": {
+    "de": "Schreibe eine Zahl pro Zeile. Setze die letzte Ziffer zu den Einern, dann links davon Zehner und Hunderter.",
+    "es": "Escribe un número en cada fila. Pon la última cifra en unidades y, a la izquierda, decenas y centenas."
+  },
+  "For addition, begin in the Ones column. If you make ten ones, trade them for one ten and note it in Regroup.": {
+    "de": "Beginne beim Addieren bei den Einern. Tausche zehn Einer gegen einen Zehner und notiere den Übertrag.",
+    "es": "Para sumar, empieza por las unidades. Cambia diez unidades por una decena y anótala al llevar."
+  },
+  "Work left through the columns. Read your result aloud and check whether it makes sense for the question.": {
+    "de": "Arbeite in den Spalten nach links. Lies dein Ergebnis laut und prüfe, ob es zur Aufgabe passt.",
+    "es": "Trabaja hacia la izquierda por las columnas. Lee el resultado en voz alta y comprueba si tiene sentido."
+  },
+  "Paste or type the question you want help with.": {
+    "de": "Füge die Aufgabe ein oder tippe sie ein.",
+    "es": "Pega o escribe la pregunta con la que necesitas ayuda."
+  },
+  "Read-aloud is unavailable on this device.": {
+    "de": "Auf diesem Gerät ist Vorlesen nicht verfügbar.",
+    "es": "La lectura en voz alta no está disponible en este dispositivo."
+  },
+  "Audio could not start. Try another voice language or use the text above.": {
+    "de": "Die Wiedergabe konnte nicht starten. Wähle eine andere Sprache oder lies den Text oben.",
+    "es": "No se pudo iniciar el audio. Prueba otro idioma de voz o lee el texto de arriba."
+  },
+  "Set a start number to begin.": {
+    "de": "Lege zuerst eine Startzahl fest.",
+    "es": "Fija un número inicial para empezar."
+  },
+  "You’ve made 100 jumps. Set a new start or undo a jump.": {
+    "de": "Du hast 100 Sprünge gemacht. Lege einen neuen Start fest oder mache einen Sprung rückgängig.",
+    "es": "Has dado 100 saltos. Fija un nuevo inicio o deshaz un salto."
+  },
+  "Read aloud is unavailable in this browser.": {
+    "de": "Vorlesen ist in diesem Browser nicht verfügbar.",
+    "es": "La lectura en voz alta no está disponible en este navegador."
+  },
+  "Read aloud could not start. Check your browser’s voice settings.": {
+    "de": "Vorlesen konnte nicht starten. Prüfe die Spracheinstellungen deines Browsers.",
+    "es": "No se pudo iniciar la lectura. Revisa las voces de tu navegador."
+  },
+  "Pick one topic. Draw three pictures to show the main ideas. Add a word beside each picture.": {
+    "de": "Wähle ein Thema. Zeichne drei Bilder zu den Hauptideen. Schreibe zu jedem Bild ein Wort.",
+    "es": "Elige un tema. Dibuja tres imágenes para mostrar las ideas principales. Añade una palabra junto a cada una."
+  },
+  "Explain one idea out loud as if you were teaching a friend. Use an example from your life.": {
+    "de": "Erkläre eine Idee laut, als würdest du sie einem Freund beibringen. Nutze ein Beispiel aus deinem Leben.",
+    "es": "Explica una idea en voz alta como si enseñaras a un amigo. Usa un ejemplo de tu vida."
+  },
+  "Use paper or objects to show how the parts fit together. Point to each part and say what it does.": {
+    "de": "Zeige mit Papier oder Gegenständen, wie Teile zusammenpassen. Zeige auf jeden Teil und erkläre ihn.",
+    "es": "Usa papel u objetos para mostrar cómo encajan las partes. Señala cada parte y explica qué hace."
+  },
+  "Write a short note first.": {
+    "de": "Schreibe zuerst eine kurze Notiz.",
+    "es": "Escribe primero una nota breve."
+  },
+  "Saved to What works for me.": {
+    "de": "Unter „Was mir hilft“ gespeichert.",
+    "es": "Guardado en «Lo que me ayuda»."
+  },
+  "Added for this visit. Browser storage is unavailable.": {
+    "de": "Für diesen Besuch hinzugefügt. Der Browserspeicher ist nicht verfügbar.",
+    "es": "Añadido para esta visita. El almacenamiento del navegador no está disponible."
+  },
+  "Your saved strategies will appear here.": {
+    "de": "Deine gespeicherten Strategien erscheinen hier.",
+    "es": "Aquí aparecerán tus estrategias guardadas."
+  },
+  "Read each part slowly, then try putting them together again.": {
+    "de": "Lies jeden Teil langsam und versuche dann, sie zusammenzufügen.",
+    "es": "Lee cada parte despacio y luego intenta unirlas de nuevo."
+  },
+  "Sam has 6 stickers. A friend gives Sam 3 more.": {
+    "de": "Sam hat 6 Sticker. Ein Freund schenkt Sam 3 weitere.",
+    "es": "Sam tiene 6 pegatinas. Un amigo le da 3 más."
+  },
+  "How many stickers does Sam have now?": {
+    "de": "Wie viele Sticker hat Sam jetzt?",
+    "es": "¿Cuántas pegatinas tiene Sam ahora?"
+  },
+  "Mina has 9 pencils. She lends 4 to a friend.": {
+    "de": "Mina hat 9 Stifte. Sie leiht einem Freund 4.",
+    "es": "Mina tiene 9 lápices. Presta 4 a un amigo."
+  },
+  "How many pencils does Mina have left?": {
+    "de": "Wie viele Stifte hat Mina noch?",
+    "es": "¿Cuántos lápices le quedan a Mina?"
+  },
+  "There are 4 books on a shelf. Lee puts 5 more on the shelf.": {
+    "de": "Im Regal stehen 4 Bücher. Lee stellt 5 weitere dazu.",
+    "es": "Hay 4 libros en una estantería. Lee coloca 5 más."
+  },
+  "Omar has 8 beads. He uses 3 to make a bracelet.": {
+    "de": "Omar hat 8 Perlen. Er nimmt 3 für ein Armband.",
+    "es": "Omar tiene 8 cuentas. Usa 3 para hacer una pulsera."
+  },
+  "How many beads does Omar have left?": {
+    "de": "Wie viele Perlen hat Omar noch?",
+    "es": "¿Cuántas cuentas le quedan a Omar?"
+  },
+  "Audio could not start. You can still read the problem above.": {
+    "de": "Die Wiedergabe konnte nicht starten. Du kannst die Aufgabe oben lesen.",
+    "es": "No se pudo iniciar el audio. Puedes leer el problema de arriba."
+  },
+  "Picture the story. Does the person end up with more or fewer items?": {
+    "de": "Stelle dir die Geschichte vor. Hat die Person am Ende mehr oder weniger?",
+    "es": "Imagina la historia. ¿La persona termina con más o menos objetos?"
+  },
+  "The amount grows. Use addition.": {
+    "de": "Die Menge wird größer. Addiere.",
+    "es": "La cantidad aumenta. Usa la suma."
+  },
+  "The amount gets smaller. Use subtraction.": {
+    "de": "Die Menge wird kleiner. Subtrahiere.",
+    "es": "La cantidad disminuye. Usa la resta."
+  },
+  "right": {
+    "de": "rechts",
+    "es": "derecha"
+  },
+  "left": {
+    "de": "links",
+    "es": "izquierda"
+  },
+  "Try the jumps on the line. Where do you land after the last jump?": {
+    "de": "Probiere die Sprünge auf dem Zahlenstrahl. Wo landest du nach dem letzten Sprung?",
+    "es": "Prueba los saltos en la recta. ¿Dónde llegas después del último salto?"
+  },
+  "Start with the ones on the right.": {
+    "de": "Beginne rechts bei den Einern.",
+    "es": "Empieza por las unidades de la derecha."
+  },
+  "The sun warms water. Some water rises into the air as vapor. The vapor cools and forms clouds. Water falls back to Earth as rain.": {
+    "de": "Die Sonne erwärmt Wasser. Ein Teil steigt als Dampf auf. Der Dampf kühlt ab und bildet Wolken. Wasser fällt als Regen zurück zur Erde.",
+    "es": "El sol calienta el agua. Una parte sube al aire como vapor. El vapor se enfría y forma nubes. El agua vuelve a la Tierra como lluvia."
+  },
+  "Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.": {
+    "de": "Erstellt von und im Eigentum von Said Amghar. © 2026 Said Amghar. Alle Rechte vorbehalten.",
+    "es": "Creado por y propiedad de Said Amghar. © 2026 Said Amghar. Todos los derechos reservados."
+  },
+  "Use a clear photo of printed text. Check numbers and symbols before using the result.": {
+    "de": "Nimm ein scharfes Foto von gedrucktem Text. Prüfe Zahlen und Zeichen, bevor du den Text verwendest.",
+    "es": "Usa una foto clara de texto impreso. Comprueba los números y símbolos antes de usar el resultado."
+  },
+  "Add your question above. Then read it one part at a time.": {
+    "de": "Füge oben deine Frage ein. Lies sie dann Stück für Stück.",
+    "es": "Añade tu pregunta arriba. Después léela por partes."
+  },
+  "Find one fact in the question. Write it in “What do I know?”": {
+    "de": "Finde eine Angabe in der Aufgabe. Schreibe sie unter „Was weiß ich?“ auf.",
+    "es": "Busca un dato en la pregunta. Escríbelo en «¿Qué sé?»."
+  },
+  "Look at the last part. Write what you need to find in your own words.": {
+    "de": "Sieh dir den letzten Teil an. Schreibe mit eigenen Worten, was du herausfinden sollst.",
+    "es": "Mira la última parte. Escribe con tus palabras qué tienes que averiguar."
+  },
+  "Choose a starting number on the number line. Which way should you jump?": {
+    "de": "Wähle eine Startzahl auf dem Zahlenstrahl. In welche Richtung springst du?",
+    "es": "Elige un número inicial en la recta. ¿Hacia dónde debes saltar?"
+  },
+  "Put the last digit of each number in the Ones column.": {
+    "de": "Setze die letzte Ziffer jeder Zahl in die Einerspalte.",
+    "es": "Pon la última cifra de cada número en la columna de unidades."
+  },
+  "Write just the first step. You can explain it in a short sentence.": {
+    "de": "Schreibe nur den ersten Schritt. Du kannst ihn in einem kurzen Satz erklären.",
+    "es": "Escribe solo el primer paso. Puedes explicarlo con una frase corta."
+  },
+  "Write one step first so you have something to check.": {
+    "de": "Schreibe zuerst einen Schritt, damit du etwas prüfen kannst.",
+    "es": "Escribe primero un paso para tener algo que revisar."
+  },
+  "Compare your final position with your start. Did you move in the direction the story describes?": {
+    "de": "Vergleiche deine Endposition mit dem Start. Bist du in die beschriebene Richtung gesprungen?",
+    "es": "Compara tu posición final con el inicio. ¿Has saltado en la dirección que indica la historia?"
+  },
+  "Check each column. Are the ones under the ones?": {
+    "de": "Prüfe jede Spalte. Stehen die Einer unter den Einern?",
+    "es": "Revisa cada columna. ¿Están las unidades debajo de las unidades?"
+  },
+  "Does your step use a fact from the question and help you find what was asked?": {
+    "de": "Nutzt dein Schritt eine Angabe und hilft er dir, die Frage zu beantworten?",
+    "es": "¿Tu paso usa un dato de la pregunta y ayuda a encontrar lo que se pide?"
+  },
+  "Audio could not start. Read the hint above.": {
+    "de": "Die Wiedergabe konnte nicht starten. Lies den Tipp oben.",
+    "es": "No se pudo iniciar el audio. Lee la pista de arriba."
+  },
+  "Example: You have 14 pencils and get 5 more. How many do you have now?": {
+    "de": "Beispiel: Du hast 14 Stifte und bekommst 5 dazu. Wie viele hast du jetzt?",
+    "es": "Ejemplo: Tienes 14 lápices y recibes 5 más. ¿Cuántos tienes ahora?"
+  },
+  "Start at 14. You are getting more pencils.": {
+    "de": "Beginne bei 14. Du bekommst mehr Stifte.",
+    "es": "Empieza en 14. Recibes más lápices."
+  },
+  "Jump 5 places to the right.": {
+    "de": "Springe 5 Stellen nach rechts.",
+    "es": "Salta 5 lugares a la derecha."
+  },
+  "You land on 19. So 14 + 5 = 19.": {
+    "de": "Du landest auf 19. Also ist 14 + 5 = 19.",
+    "es": "Llegas al 19. Así, 14 + 5 = 19."
+  },
+  "You have 12 stickers and get 6 more. How many do you have now?": {
+    "de": "Du hast 12 Sticker und bekommst 6 dazu. Wie viele hast du jetzt?",
+    "es": "Tienes 12 pegatinas y recibes 6 más. ¿Cuántas tienes ahora?"
+  },
+  "There are 15 books on a shelf. You add 7. How many books are there now?": {
+    "de": "Im Regal stehen 15 Bücher. Du stellst 7 dazu. Wie viele sind es jetzt?",
+    "es": "Hay 15 libros en una estantería. Añades 7. ¿Cuántos hay ahora?"
+  },
+  "You have 8 cards and get 9 more. How many do you have now?": {
+    "de": "Du hast 8 Karten und bekommst 9 dazu. Wie viele hast du jetzt?",
+    "es": "Tienes 8 cartas y recibes 9 más. ¿Cuántas tienes ahora?"
+  },
+  "Example: You have 17 pencils and give away 4. How many are left?": {
+    "de": "Beispiel: Du hast 17 Stifte und gibst 4 ab. Wie viele bleiben?",
+    "es": "Ejemplo: Tienes 17 lápices y regalas 4. ¿Cuántos quedan?"
+  },
+  "Start at 17. You are giving pencils away.": {
+    "de": "Beginne bei 17. Du gibst Stifte ab.",
+    "es": "Empieza en 17. Estás regalando lápices."
+  },
+  "Jump 4 places to the left.": {
+    "de": "Springe 4 Stellen nach links.",
+    "es": "Salta 4 lugares a la izquierda."
+  },
+  "You land on 13. So 17 − 4 = 13.": {
+    "de": "Du landest auf 13. Also ist 17 − 4 = 13.",
+    "es": "Llegas al 13. Así, 17 − 4 = 13."
+  },
+  "You have 16 stickers and give away 6. How many are left?": {
+    "de": "Du hast 16 Sticker und gibst 6 ab. Wie viele bleiben?",
+    "es": "Tienes 16 pegatinas y regalas 6. ¿Cuántas quedan?"
+  },
+  "There are 20 books on a shelf. You take away 7. How many are left?": {
+    "de": "Im Regal stehen 20 Bücher. Du nimmst 7 weg. Wie viele bleiben?",
+    "es": "Hay 20 libros en una estantería. Quitas 7. ¿Cuántos quedan?"
+  },
+  "You have 14 cards and give away 5. How many are left?": {
+    "de": "Du hast 14 Karten und gibst 5 ab. Wie viele bleiben?",
+    "es": "Tienes 14 cartas y regalas 5. ¿Cuántas quedan?"
+  },
+  "That’s right. How did you choose your first step?": {
+    "de": "Richtig. Wie hast du deinen ersten Schritt gewählt?",
+    "es": "Correcto. ¿Cómo elegiste tu primer paso?"
+  },
+  "Try again. Think about whether the amount goes up or down.": {
+    "de": "Versuche es erneut. Wird die Menge größer oder kleiner?",
+    "es": "Inténtalo de nuevo. Piensa si la cantidad aumenta o disminuye."
+  },
+  "No printed text found. Try a brighter, closer photo or type the question.": {
+    "de": "Kein gedruckter Text gefunden. Versuche ein helleres Foto aus der Nähe oder tippe die Aufgabe ein.",
+    "es": "No se encontró texto impreso. Prueba una foto más clara y cercana o escribe la pregunta."
+  },
+  "The scan did not finish. Try a smaller photo, check your connection, or type the question.": {
+    "de": "Der Scan wurde nicht abgeschlossen. Versuche ein kleineres Foto, prüfe die Verbindung oder tippe die Aufgabe ein.",
+    "es": "El escaneo no terminó. Prueba una foto más pequeña, revisa la conexión o escribe la pregunta."
+  },
+  "Your question already has text. Copy the scan and paste it where you want it.": {
+    "de": "Deine Aufgabe enthält bereits Text. Kopiere den Scan und füge ihn an der gewünschten Stelle ein.",
+    "es": "Tu pregunta ya contiene texto. Copia el escaneo y pégalo donde quieras."
+  },
+  "Photo scanning is unavailable for this language. Paste or type your question above.": {
+    "de": "Für diese Sprache ist der Fotoscan nicht verfügbar. Füge deine Aufgabe oben ein oder tippe sie.",
+    "es": "El escaneo de fotos no está disponible en este idioma. Pega o escribe tu pregunta arriba."
+  },
+  "The scan did not finish. Try a smaller photo or type the question.": {
+    "de": "Der Scan wurde nicht abgeschlossen. Versuche ein kleineres Foto oder tippe die Aufgabe ein.",
+    "es": "El escaneo no terminó. Prueba una foto más pequeña o escribe la pregunta."
+  },
+  "No on-device voice is available for this language. You can still read the text.": {
+    "de": "Auf dem Gerät ist keine Stimme für diese Sprache verfügbar. Du kannst den Text trotzdem lesen.",
+    "es": "No hay una voz disponible en el dispositivo para este idioma. Puedes leer el texto."
+  },
+  "Homework text and photos are processed in the browser. The planner, strengths notes, and reading-space setting are stored in this browser. You can remove them in your browser’s site settings.": {
+    "de": "Hausaufgabentexte und Fotos werden im Browser verarbeitet. Planer, Stärken-Notizen und Leseabstand werden in diesem Browser gespeichert. Du kannst sie in den Website-Einstellungen löschen.",
+    "es": "Los textos y fotos se procesan en el navegador. El planificador, las notas de fortalezas y el espacio de lectura se guardan en este navegador. Puedes borrarlos en los ajustes del sitio."
+  },
+  "Read-aloud uses on-device voices when available. The app uses your device’s fonts and includes no ads or tracking scripts. The host may receive your IP address when it serves these pages.": {
+    "de": "Zum Vorlesen werden verfügbare Stimmen auf dem Gerät genutzt. Die App nutzt Geräteschriften und enthält keine Werbung oder Tracking-Skripte. Der Host kann beim Abruf der Seiten deine IP-Adresse erhalten.",
+    "es": "La lectura usa voces del dispositivo cuando están disponibles. La aplicación usa las fuentes del dispositivo y no incluye anuncios ni scripts de seguimiento. El alojamiento puede recibir tu dirección IP al servir estas páginas."
+  },
+  "These controls cover your saved planner, strengths notes, and reading-space setting. They do not affect downloaded files or records held by the host.": {
+    "de": "Diese Funktionen betreffen deinen gespeicherten Planer, Stärken-Notizen und Leseabstand. Heruntergeladene Dateien oder Daten beim Host bleiben davon unberührt.",
+    "es": "Estos controles abarcan el planificador, las notas y el espacio de lectura guardados. No afectan a archivos descargados ni a registros del alojamiento."
+  },
+  "This removes your saved checklist, strengths notes, and reading-space setting from this browser.": {
+    "de": "Dies entfernt deine gespeicherte Checkliste, Stärken-Notizen und den Leseabstand aus diesem Browser.",
+    "es": "Esto elimina de este navegador la lista, las notas de fortalezas y el espacio de lectura guardados."
+  },
+  "Use parts your teacher has shown you. Separate them with slashes, then try reading them together.": {
+    "de": "Nutze Teile, die deine Lehrkraft dir gezeigt hat. Trenne sie mit Schrägstrichen und lies sie zusammen.",
+    "es": "Usa partes que te haya mostrado tu docente. Sepáralas con barras e intenta leerlas juntas."
+  },
+  "Enter 2 to 8 parts using letters. Put a slash between parts.": {
+    "de": "Gib 2 bis 8 Wortteile aus Buchstaben ein. Setze einen Schrägstrich dazwischen.",
+    "es": "Escribe de 2 a 8 partes con letras. Pon una barra entre ellas."
+  },
+  "Part ": {
+    "de": "Teil ",
+    "es": "Parte "
+  },
+  " of ": {
+    "de": " von ",
+    "es": " de "
+  },
+  "Number line: ": {
+    "de": "Zahlenstrahl: ",
+    "es": "Recta numérica: "
+  },
+  "At ": {
+    "de": "Bei ",
+    "es": "En "
+  },
+  ". Jumps made: ": {
+    "de": ". Sprünge: ",
+    "es": ". Saltos: "
+  },
+  " steps done": {
+    "de": " Schritte erledigt",
+    "es": " pasos completados"
+  },
+  "You put the parts together. The word is ": {
+    "de": "Du hast die Teile verbunden. Das Wort lautet ",
+    "es": "Has unido las partes. La palabra es "
+  },
+  "The word is ": {
+    "de": "Das Wort lautet ",
+    "es": "La palabra es "
+  },
+  "Start at ": {
+    "de": "Beginne bei ",
+    "es": "Empieza en "
+  },
+  ". Move ": {
+    "de": ". Springe ",
+    "es": ". Salta "
+  },
+  " steps ": {
+    "de": " Schritte nach ",
+    "es": " pasos hacia la "
+  },
+  "Now at ": {
+    "de": "Jetzt bei ",
+    "es": "Ahora en "
+  },
+  " jump left to make.": {
+    "de": " Sprung bleibt.",
+    "es": " salto por hacer."
+  },
+  " jumps left to make.": {
+    "de": " Sprünge bleiben.",
+    "es": " saltos por hacer."
+  },
+  "You landed on ": {
+    "de": "Du bist gelandet auf ",
+    "es": "Has llegado a "
+  },
+  ". Use that number to answer the question.": {
+    "de": ". Nutze diese Zahl für deine Antwort.",
+    "es": ". Usa ese número para responder."
+  },
+  "Yes. ": {
+    "de": "Richtig. ",
+    "es": "Sí. "
+  },
+  " plus ": {
+    "de": " plus ",
+    "es": " más "
+  },
+  " minus ": {
+    "de": " minus ",
+    "es": " menos "
+  },
+  " equals ": {
+    "de": " ergibt ",
+    "es": " es igual a "
+  },
+  " Trade 10 ones for 1 ten. Write ": {
+    "de": " Tausche 10 Einer gegen 1 Zehner. Schreibe ",
+    "es": " Cambia 10 unidades por 1 decena. Escribe "
+  },
+  " in the ones column.": {
+    "de": " in die Einerspalte.",
+    "es": " en la columna de unidades."
+  },
+  " Write ": {
+    "de": " Schreibe ",
+    "es": " Escribe "
+  },
+  " makes ": {
+    "de": " ergibt ",
+    "es": " son "
+  },
+  " ones.": {
+    "de": " Einer.",
+    "es": " unidades."
+  },
+  " Trade 10 tens for 1 hundred.": {
+    "de": " Tausche 10 Zehner gegen 1 Hunderter.",
+    "es": " Cambia 10 decenas por 1 centena."
+  },
+  "There are ": {
+    "de": "Es gibt ",
+    "es": "Hay "
+  },
+  " tens": {
+    "de": " Zehner",
+    "es": " decenas"
+  },
+  ", including the regrouped ten.": {
+    "de": ", einschließlich des Übertrags.",
+    "es": ", incluida la decena llevada."
+  },
+  " The total is ": {
+    "de": " Die Summe ist ",
+    "es": " El total es "
+  },
+  "Choose a page color": {
+    "de": "Seitenfarbe wählen",
+    "es": "Elige el color de la página"
+  },
+  "Try each color and keep the one that feels easiest to read. This preference is saved on this browser.": {
+    "de": "Probiere die Farben aus und wähle die, mit der du am besten lesen kannst. Diese Einstellung wird in diesem Browser gespeichert.",
+    "es": "Prueba los colores y elige el que te resulte más fácil de leer. Esta preferencia se guarda en este navegador."
+  },
+  "Homework text and photos are processed in the browser. The planner, strengths notes, reading-space setting, and page-color choice are stored in this browser. You can remove them in your browser’s site settings.": {
+    "de": "Hausaufgabentexte und Fotos werden im Browser verarbeitet. Dein Plan, Stärken-Notizen, Leseabstand und die Seitenfarbe werden in diesem Browser gespeichert. Du kannst sie in den Website-Einstellungen deines Browsers löschen.",
+    "es": "Los textos y las fotos de los deberes se procesan en el navegador. El planificador, las notas sobre fortalezas, el espacio de lectura y el color de la página se guardan en este navegador. Puedes eliminarlos en la configuración del sitio del navegador."
+  },
+  "These controls cover your saved planner, strengths notes, reading-space setting, and page-color choice. They do not affect downloaded files or records held by the host.": {
+    "de": "Diese Einstellungen betreffen deinen gespeicherten Plan, Stärken-Notizen, Leseabstand und die Seitenfarbe. Heruntergeladene Dateien und Daten beim Hosting-Anbieter sind davon nicht betroffen.",
+    "es": "Estos controles incluyen tu planificador, las notas sobre fortalezas, el espacio de lectura y el color guardados. No afectan a los archivos descargados ni a los registros del proveedor de alojamiento."
+  },
+  "This removes your saved checklist, strengths notes, reading-space setting, and page-color choice from this browser.": {
+    "de": "Dadurch werden deine gespeicherte Checkliste, Stärken-Notizen, Leseabstand und Seitenfarbe aus diesem Browser gelöscht.",
+    "es": "Esto elimina de este navegador tu lista guardada, notas sobre fortalezas, espacio de lectura y color de página."
+  }
+}

@@ -160,7 +160,7 @@ function bindSnapQuestion() {
   const review = $('snap-review');
   const draft = $('snap-text');
   const selector = $('snap-language');
-  selector.value = {en: 'eng', fr: 'fra', nl: 'nld'}[document.documentElement.lang] || 'eng';
+  selector.value = {en: 'eng', fr: 'fra', nl: 'nld', de: 'deu', es: 'spa'}[document.documentElement.lang] || 'eng';
   let attempt = 0;
   for (const option of selector.options) option.disabled = !ocrModels.includes(option.value);
   selector.onchange = () => {

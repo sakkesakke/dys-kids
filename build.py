@@ -18,6 +18,16 @@ for line in (source / 'translations.tsv').read_text().splitlines():
     key, french, dutch = line.split('|')
     translations[key] = {'fr': french, 'nl': dutch}
 languages = {'en': 'English', 'fr': 'Français', 'nl': 'Nederlands'}
+extra_locales = os.environ.get('DYS_KIDS_EXTRA_LOCALES') != '0'
+if extra_locales:
+    extra = json.loads((source / 'extra-translations.json').read_text())
+    missing = [(key, locale) for key in translations for locale in ('de', 'es')
+               if not extra.get(key, {}).get(locale)]
+    if missing:
+        raise ValueError(f'German/Spanish translations are incomplete: {len(missing)} entries missing. First: {missing[0]}')
+    for key, values in extra.items():
+        translations.setdefault(key, {}).update(values)
+    languages.update({'de': 'Deutsch', 'es': 'Español'})
 reading_languages = {**languages, 'de': 'Deutsch', 'es': 'Español'}
 word_sets = {
     'fr': [
@@ -33,6 +43,20 @@ word_sets = {
         ('voet', 'bal', 'Een sport waarbij je tegen een bal schopt.'),
         ('on', 'eerlijk', 'Wat iemand doet als diegene vals speelt.'),
         ('her', 'lezen', 'Een tekst nog een keer lezen.')
+    ],
+    'de': [
+        ('Haus', 'tür', 'Eine Tür an einem Haus.'),
+        ('Sonnen', 'licht', 'Licht von der Sonne.'),
+        ('Fuß', 'ball', 'Ein Spiel mit einem Ball.'),
+        ('Regen', 'bogen', 'Ein farbiger Bogen am Himmel.'),
+        ('Schul', 'hof', 'Ein Hof bei der Schule.')
+    ],
+    'es': [
+        ('gira', 'sol', 'Una flor que suele ser amarilla.'),
+        ('para', 'guas', 'Lo usamos cuando llueve.'),
+        ('cumple', 'años', 'El día en que celebras tu nacimiento.'),
+        ('saca', 'puntas', 'Sirve para afilar un lápiz.'),
+        ('rompe', 'cabezas', 'Un juego de piezas que encajan.')
     ]
 }
 
@@ -47,6 +71,11 @@ descriptions = {
     'fr': 'Écoute les consignes, avance étape par étape et utilise une droite numérique ou un tableau de numération. Aide aux devoirs pour les enfants dyslexiques.',
     'nl': 'Beluister schoolvragen, verdeel huiswerk in stappen en gebruik een getallenlijn of plaatswaardetabel. Huiswerkhulp voor kinderen met dyslexie.'
 }
+if extra_locales:
+    descriptions.update({
+        'de': 'Höre Schulaufgaben, teile sie in Schritte und nutze einen Zahlenstrahl. Hausaufgabenhilfe für Kinder mit Legasthenie.',
+        'es': 'Escucha preguntas escolares, divídelas en pasos y usa una recta numérica. Ayuda con los deberes para niños con dislexia.'
+    })
 
 def metadata(path, title, description, guide_suffix=None):
     t = html.escape(title, quote=True)
@@ -221,6 +250,9 @@ for lang in languages:
 __NOTES__<p class="front-install"><a href="/en/install/">Install the free web app</a></p></main>
 <footer class="creator"><a href="/en/faq/">Family and privacy information</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer><script src="/install.js"></script></body></html>
 '''.replace('__NOTES__', field_notes('en')).replace('__WORDMARK__', wordmark).replace('__ROOT_META__', metadata('/', 'Dys Kids | Homework help for kids with dyslexia', descriptions['en'])))
+if extra_locales:
+    root_page = out / 'index.html'
+    root_page.write_text(root_page.read_text().replace('href="/de/guides/" lang="de">Deutsch · Guides', 'href="/de/" lang="de">Deutsch').replace('href="/es/guides/" lang="es">Español · Guías', 'href="/es/" lang="es">Español'))
 guide_paths = []
 guide_labels = {
     'de': ('Hausaufgabenblog', 'Lese- und Rechentipps für Kinder mit Lese-Rechtschreib-Schwierigkeiten.', 'Zurück zum Blog', 'Quelle', 'Weitere Beiträge', 'Zum Hausaufgabenblog'),
@@ -281,7 +313,15 @@ for lang in languages:
         'en': ('Languages and features', 'The app and word practice are in English, French, and Dutch. German and Spanish have guides and FAQs only. Photo scanning supports printed text in all five languages; choose the photo language before scanning. It needs internet to load its language model. Read-aloud depends on an on-device voice.'),
         'fr': ('Langues et fonctionnalités', 'L’application et les jeux de mots sont en anglais, français et néerlandais. En allemand et espagnol, seuls les guides et les questions fréquentes sont disponibles. La lecture de photos prend en charge les textes imprimés dans les cinq langues : choisis la langue avant de scanner. Internet est nécessaire pour charger le modèle. La lecture à voix haute dépend des voix sur l’appareil.'),
         'nl': ('Talen en functies', 'De app en woordoefeningen zijn in het Engels, Frans en Nederlands. In het Duits en Spaans zijn er alleen gidsen en veelgestelde vragen. Foto’s van gedrukte tekst scannen kan in alle vijf talen: kies eerst de taal van de foto. Internet is nodig om het taalmodel te laden. Voorlezen hangt af van een stem op het apparaat.')
-    }[lang]
+    }.get(lang, ('', ''))
+    if extra_locales:
+        feature_note = {
+            'en': ('Languages and features', 'The app and printed-text photo scanning are available in English, French, Dutch, German and Spanish. Choose the photo language before scanning. Internet is needed to load its language model. Read-aloud depends on a compatible on-device voice.'),
+            'fr': ('Langues et fonctionnalités', 'L’application et la lecture de photos de texte imprimé sont disponibles en anglais, français, néerlandais, allemand et espagnol. Choisis la langue de la photo avant de scanner. Internet est nécessaire pour charger le modèle. La lecture à voix haute dépend des voix sur l’appareil.'),
+            'nl': ('Talen en functies', 'De app en het scannen van gedrukte tekst zijn beschikbaar in het Engels, Frans, Nederlands, Duits en Spaans. Kies de taal van de foto vóór het scannen. Internet is nodig om het taalmodel te laden. Voorlezen hangt af van een stem op het apparaat.'),
+            'de': ('Sprachen und Funktionen', 'Die App und das Lesen von gedrucktem Text auf Fotos sind auf Englisch, Französisch, Niederländisch, Deutsch und Spanisch verfügbar. Wähle vor dem Scannen die Sprache des Fotos. Zum Laden des Sprachmodells ist Internet nötig. Die Vorlesefunktion benötigt eine passende Stimme auf dem Gerät.'),
+            'es': ('Idiomas y funciones', 'La aplicación y el escaneo de texto impreso están disponibles en inglés, francés, neerlandés, alemán y español. Elige el idioma de la foto antes de escanear. Se necesita internet para cargar el modelo de idioma. La lectura en voz alta depende de una voz compatible en el dispositivo.')
+        }[lang]
     install_body = (f'<h1 id="install-heading" tabindex="-1">{title}</h1><p>{description}</p>'
                     f'<button class="primary" type="button" data-install hidden>{button}</button>'
                     f'<p role="status" data-installed hidden>{installed}</p>'

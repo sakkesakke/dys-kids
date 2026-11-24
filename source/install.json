@@ -1,5 +1,72 @@
 {
-  "en": ["Install the Dys Kids web app", "Add Dys Kids to your home screen for free. Open it once while online to save the homework tools for offline use.", "Install on this device", "Dys Kids is installed on this device.", "iPhone or iPad", "Open this page in Safari. Tap Share, then Add to Home Screen. If you see Open as Web App, turn it on. Tap Add.", "Android", "In Chrome, open the menu and choose Add to Home screen, then Install if offered.", "Computer", "In Edge or Chrome, look for the install icon in the address bar. You can also keep using Dys Kids in this browser.", "Homework blog", "No problem. Use the device instructions below whenever you’re ready to install."],
-  "fr": ["Installer l’application web Dys Kids", "Ajoute gratuitement Dys Kids à ton écran d’accueil. Ouvre l’appli une première fois avec Internet pour enregistrer les outils de devoirs hors ligne.", "Installer sur cet appareil", "Dys Kids est installé sur cet appareil.", "iPhone ou iPad", "Ouvre cette page dans Safari. Touche Partager, puis Sur l’écran d’accueil. Si l’option Ouvrir comme app web apparaît, active-la. Touche Ajouter.", "Android", "Dans Chrome, ouvre le menu et choisis Ajouter à l’écran d’accueil, puis Installer si cette option apparaît.", "Ordinateur", "Dans Edge ou Chrome, cherche l’icône d’installation dans la barre d’adresse. Tu peux aussi utiliser Dys Kids dans ton navigateur.", "Blog des devoirs", "Pas de souci. Utilise les instructions ci-dessous quand tu voudras installer l’application."],
-  "nl": ["Dys Kids als webapp installeren", "Zet Dys Kids gratis op je beginscherm. Open de app de eerste keer met internet om de huiswerktools ook offline te kunnen gebruiken.", "Op dit apparaat installeren", "Dys Kids is op dit apparaat geïnstalleerd.", "iPhone of iPad", "Open deze pagina in Safari. Tik op Deel en dan op Zet op beginscherm. Zie je de optie Open als webapp? Zet die aan. Tik op Voeg toe.", "Android", "Open het menu in Chrome en kies Toevoegen aan startscherm. Tik op Installeren als die optie verschijnt.", "Computer", "Zoek in Edge of Chrome het installatiepictogram in de adresbalk. Je kunt Dys Kids ook in je browser blijven gebruiken.", "Huiswerkblog", "Geen probleem. Gebruik de instructies hieronder wanneer je wilt installeren."]
+  "en": [
+    "Install the Dys Kids web app",
+    "Add Dys Kids to your home screen for free. Open it once while online to save the homework tools for offline use.",
+    "Install on this device",
+    "Dys Kids is installed on this device.",
+    "iPhone or iPad",
+    "Open this page in Safari. Tap Share, then Add to Home Screen. If you see Open as Web App, turn it on. Tap Add.",
+    "Android",
+    "In Chrome, open the menu and choose Add to Home screen, then Install if offered.",
+    "Computer",
+    "In Edge or Chrome, look for the install icon in the address bar. You can also keep using Dys Kids in this browser.",
+    "Homework blog",
+    "No problem. Use the device instructions below whenever you’re ready to install."
+  ],
+  "fr": [
+    "Installer l’application web Dys Kids",
+    "Ajoute gratuitement Dys Kids à ton écran d’accueil. Ouvre l’appli une première fois avec Internet pour enregistrer les outils de devoirs hors ligne.",
+    "Installer sur cet appareil",
+    "Dys Kids est installé sur cet appareil.",
+    "iPhone ou iPad",
+    "Ouvre cette page dans Safari. Touche Partager, puis Sur l’écran d’accueil. Si l’option Ouvrir comme app web apparaît, active-la. Touche Ajouter.",
+    "Android",
+    "Dans Chrome, ouvre le menu et choisis Ajouter à l’écran d’accueil, puis Installer si cette option apparaît.",
+    "Ordinateur",
+    "Dans Edge ou Chrome, cherche l’icône d’installation dans la barre d’adresse. Tu peux aussi utiliser Dys Kids dans ton navigateur.",
+    "Blog des devoirs",
+    "Pas de souci. Utilise les instructions ci-dessous quand tu voudras installer l’application."
+  ],
+  "nl": [
+    "Dys Kids als webapp installeren",
+    "Zet Dys Kids gratis op je beginscherm. Open de app de eerste keer met internet om de huiswerktools ook offline te kunnen gebruiken.",
+    "Op dit apparaat installeren",
+    "Dys Kids is op dit apparaat geïnstalleerd.",
+    "iPhone of iPad",
+    "Open deze pagina in Safari. Tik op Deel en dan op Zet op beginscherm. Zie je de optie Open als webapp? Zet die aan. Tik op Voeg toe.",
+    "Android",
+    "Open het menu in Chrome en kies Toevoegen aan startscherm. Tik op Installeren als die optie verschijnt.",
+    "Computer",
+    "Zoek in Edge of Chrome het installatiepictogram in de adresbalk. Je kunt Dys Kids ook in je browser blijven gebruiken.",
+    "Huiswerkblog",
+    "Geen probleem. Gebruik de instructies hieronder wanneer je wilt installeren."
+  ],
+  "de": [
+    "Dys Kids als Web-App installieren",
+    "Füge Dys Kids kostenlos zum Startbildschirm hinzu. Öffne die App zuerst mit Internetzugang, um die Hausaufgabenhilfen für später zu speichern.",
+    "Auf diesem Gerät installieren",
+    "Dys Kids ist auf diesem Gerät installiert.",
+    "iPhone oder iPad",
+    "Öffne diese Seite in Safari. Tippe auf Teilen und dann auf Zum Home-Bildschirm. Aktiviere gegebenenfalls Als Web-App öffnen und tippe auf Hinzufügen.",
+    "Android",
+    "Öffne in Chrome das Menü und wähle Zum Startbildschirm hinzufügen und gegebenenfalls Installieren.",
+    "Computer",
+    "Suche in Edge oder Chrome nach dem Installationssymbol in der Adressleiste. Du kannst Dys Kids auch weiter im Browser nutzen.",
+    "Hausaufgabenblog",
+    "Kein Problem. Nutze die Anleitung für dein Gerät, wenn du bereit bist."
+  ],
+  "es": [
+    "Instalar la aplicación web Dys Kids",
+    "Añade Dys Kids gratis a tu pantalla de inicio. Ábrela una vez con internet para guardar las herramientas de deberes.",
+    "Instalar en este dispositivo",
+    "Dys Kids está instalado en este dispositivo.",
+    "iPhone o iPad",
+    "Abre esta página en Safari. Pulsa Compartir y después Añadir a pantalla de inicio. Si aparece Abrir como aplicación web, actívalo. Pulsa Añadir.",
+    "Android",
+    "En Chrome, abre el menú y elige Añadir a pantalla de inicio y, si aparece, Instalar.",
+    "Ordenador",
+    "En Edge o Chrome, busca el icono de instalación en la barra de direcciones. También puedes seguir usando Dys Kids en el navegador.",
+    "Blog de los deberes",
+    "No pasa nada. Usa las instrucciones de tu dispositivo cuando quieras instalarla."
+  ]
 }
