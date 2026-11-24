@@ -351,7 +351,7 @@ cache = 'dys-kids-' + digest.hexdigest()[:12]
 (out / 'sw.js').write_text(f"""const cacheName = {json.dumps(cache)};
 const assets = {json.dumps(assets)};
 self.addEventListener('install', event => {{
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)));
+  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)).then(() => self.skipWaiting()));
 }});
 self.addEventListener('activate', event => {{
   event.waitUntil(caches.keys().then(keys => Promise.all(keys
