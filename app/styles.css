@@ -91,11 +91,18 @@ button:disabled{opacity:.55;cursor:default}
 .homework-steps [aria-current] { background: #cbed83; border-radius: .35rem; font-weight: 800 }
 .homework-page {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 64rem);
   gap: 1rem;
   align-items: start;
 }
-.homework-question { grid-row: span 2 }
+.homework-page:has(#homework-understanding:not([hidden])),
+.homework-page:has(#homework-working:not([hidden])) {
+  max-width: none;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+.homework-page:has(#homework-understanding:not([hidden])):has(#homework-working:not([hidden])) .homework-question {
+  grid-row: span 2;
+}
 .homework-page .panel { margin: 0; min-width: 0 }
 .homework-page textarea { min-height: 4rem; margin-bottom: .65rem }
 #homework-text, #homework-notes { min-height: 7rem }
