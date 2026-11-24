@@ -69,7 +69,7 @@
 <h1>Outils pour l’école</h1>
 <section class="panel" id="reader"><h2 tabindex="-1">Écouter mon texte</h2><label for="text">Colle ou écris un texte scolaire</label><textarea dir="auto" id="text" placeholder="Écris ton texte ici"></textarea>
 <div class="actions"><button id="prepare" class="primary">Découper le texte</button><button id="example">Essayer un exemple</button></div>
-<div id="readerOutput" hidden><div id="piece" class="reader-text" aria-live="polite"></div><div class="actions"><button id="prev">Précédent</button><button id="speak">Lire à voix haute</button><button id="stop">Arrêter la lecture</button><button id="next">Suivant</button></div><div class="actions"><div><label for="pace">Vitesse de lecture</label><select id="pace"><option value="0.7">Lente</option><option value="0.85" selected>Modérée</option><option value="1">Normale</option></select></div><div><label for="language">Langue du texte</label><select id="language"><option value="en">Anglais</option><option value="fr">Français</option><option value="ar">Arabe</option><option value="nl">Néerlandais</option></select></div></div><button id="focusMode" aria-pressed="false">Agrandir la ligne de lecture</button></div><p id="readingStatus" role="status" class="muted"></p>
+<div id="readerOutput" hidden><div id="piece" class="reader-text" aria-live="polite"></div><div class="actions"><button id="prev">Précédent</button><button id="speak">Lire à voix haute</button><button id="stop">Arrêter la lecture</button><button id="next">Suivant</button></div><div class="actions"><div><label for="pace">Vitesse de lecture</label><select id="pace"><option value="0.7">Lente</option><option value="0.85" selected>Modérée</option><option value="1">Normale</option></select></div><div><label for="language">Langue du texte</label><select id="language"><option value="en">Anglais</option><option value="fr">Français</option><option value="ar">Arabe</option><option value="nl">Néerlandais</option><option value="de">Allemand</option><option value="es">Espagnol</option></select></div></div><button id="focusMode" aria-pressed="false">Agrandir la ligne de lecture</button></div><p id="readingStatus" role="status" class="muted"></p>
 <details class="reading-tool"><summary>Trouver l’idée principale</summary>
 <p>Lis ou écoute une partie. Pose-toi ces deux questions.</p>
 <label for="gist-topic">De qui ou de quoi parle le texte ?</label><input id="gist-topic" type="text" maxlength="240" autocomplete="off">
@@ -200,6 +200,8 @@
       <summary>Photographier une question</summary>
       <p>Prends une photo nette du texte imprimé. Vérifie les nombres et les symboles avant de continuer.</p>
       <p class="muted">La photo est traitée dans ce navigateur. Évite les noms et les informations personnelles sur l’image.</p>
+      <label for="snap-language">Langue de la photo</label>
+      <select id="snap-language"><option value="eng">Anglais</option><option value="fra">Français</option><option value="nld">Néerlandais</option><option value="deu">Allemand</option><option value="spa">Espagnol</option></select>
       <label for="snap-image">Photo de la question</label>
       <input id="snap-image" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
       <div class="actions"><button id="snap-read">Lire la photo</button></div>
@@ -217,7 +219,7 @@
         <button id="homework-back-part">Partie précédente</button><button id="homework-next-part">Partie suivante</button>
       </div>
       <div class="actions">
-        <div><label for="homework-language">Langue du texte</label><select id="homework-language"><option value="en">Anglais</option><option value="fr">Français</option><option value="ar">Arabe</option><option value="nl">Néerlandais</option></select></div>
+        <div><label for="homework-language">Langue du texte</label><select id="homework-language"><option value="en">Anglais</option><option value="fr">Français</option><option value="ar">Arabe</option><option value="nl">Néerlandais</option><option value="de">Allemand</option><option value="es">Espagnol</option></select></div>
         <div><label for="homework-speed">Vitesse de lecture</label><select id="homework-speed"><option value="0.70">Lente</option><option value="0.85">Modérée</option><option value="1">Normale</option></select></div>
       </div>
       <div class="actions"><button id="homework-speak">Écouter cette partie</button><button id="homework-stop">Arrêter la lecture</button></div>

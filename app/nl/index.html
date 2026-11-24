@@ -69,7 +69,7 @@
 <h1>Hulpmiddelen voor school</h1>
 <section class="panel" id="reader"><h2 tabindex="-1">Luister naar mijn tekst</h2><label for="text">Plak of typ een schooltekst</label><textarea dir="auto" id="text" placeholder="Typ hier je tekst"></textarea>
 <div class="actions"><button id="prepare" class="primary">Verdeel in stukjes</button><button id="example">Probeer een voorbeeld</button></div>
-<div id="readerOutput" hidden><div id="piece" class="reader-text" aria-live="polite"></div><div class="actions"><button id="prev">Vorige</button><button id="speak">Lees voor</button><button id="stop">Stop het voorlezen</button><button id="next">Volgende</button></div><div class="actions"><div><label for="pace">Voorleessnelheid</label><select id="pace"><option value="0.7">Langzaam</option><option value="0.85" selected>Rustig</option><option value="1">Normaal</option></select></div><div><label for="language">Taal van de tekst</label><select id="language"><option value="en">Engels</option><option value="fr">Frans</option><option value="ar">Arabisch</option><option value="nl">Nederlands</option></select></div></div><button id="focusMode" aria-pressed="false">Vergroot de leesregel</button></div><p id="readingStatus" role="status" class="muted"></p>
+<div id="readerOutput" hidden><div id="piece" class="reader-text" aria-live="polite"></div><div class="actions"><button id="prev">Vorige</button><button id="speak">Lees voor</button><button id="stop">Stop het voorlezen</button><button id="next">Volgende</button></div><div class="actions"><div><label for="pace">Voorleessnelheid</label><select id="pace"><option value="0.7">Langzaam</option><option value="0.85" selected>Rustig</option><option value="1">Normaal</option></select></div><div><label for="language">Taal van de tekst</label><select id="language"><option value="en">Engels</option><option value="fr">Frans</option><option value="ar">Arabisch</option><option value="nl">Nederlands</option><option value="de">Duits</option><option value="es">Spaans</option></select></div></div><button id="focusMode" aria-pressed="false">Vergroot de leesregel</button></div><p id="readingStatus" role="status" class="muted"></p>
 <details class="reading-tool"><summary>Vind de hoofdgedachte</summary>
 <p>Lees of beluister één stukje. Stel jezelf deze twee vragen.</p>
 <label for="gist-topic">Over wie of wat gaat het?</label><input id="gist-topic" type="text" maxlength="240" autocomplete="off">
@@ -200,6 +200,8 @@
       <summary>Maak een foto van een opgave</summary>
       <p>Maak een scherpe foto van gedrukte tekst. Controleer getallen en symbolen voor je verdergaat.</p>
       <p class="muted">De foto wordt in deze browser verwerkt. Zorg dat er geen namen of persoonlijke gegevens op de foto staan.</p>
+      <label for="snap-language">Taal op de foto</label>
+      <select id="snap-language"><option value="eng">Engels</option><option value="fra">Frans</option><option value="nld">Nederlands</option><option value="deu">Duits</option><option value="spa">Spaans</option></select>
       <label for="snap-image">Foto van de opgave</label>
       <input id="snap-image" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
       <div class="actions"><button id="snap-read">Lees de foto</button></div>
@@ -217,7 +219,7 @@
         <button id="homework-back-part">Vorig stukje</button><button id="homework-next-part">Volgend stukje</button>
       </div>
       <div class="actions">
-        <div><label for="homework-language">Taal van de tekst</label><select id="homework-language"><option value="en">Engels</option><option value="fr">Frans</option><option value="ar">Arabisch</option><option value="nl">Nederlands</option></select></div>
+        <div><label for="homework-language">Taal van de tekst</label><select id="homework-language"><option value="en">Engels</option><option value="fr">Frans</option><option value="ar">Arabisch</option><option value="nl">Nederlands</option><option value="de">Duits</option><option value="es">Spaans</option></select></div>
         <div><label for="homework-speed">Voorleessnelheid</label><select id="homework-speed"><option value="0.70">Langzaam</option><option value="0.85">Rustig</option><option value="1">Normaal</option></select></div>
       </div>
       <div class="actions"><button id="homework-speak">Lees dit stukje voor</button><button id="homework-stop">Stop het voorlezen</button></div>

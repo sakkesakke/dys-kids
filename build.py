@@ -199,7 +199,7 @@ for lang in languages:
         script = (source / name).read_text().replace('DIS KIDS', 'Dys Kids')
         (directory / name).write_text(localize_script(script, name, lang))
 
-ocr_languages = [code for code in ('eng', 'fra', 'nld')
+ocr_languages = [code for code in ('eng', 'fra', 'nld', 'deu', 'spa')
                  if (out / 'ocr' / f'{code}.traineddata.gz').is_file()]
 (out / 'ocr-models.js').write_text('const ocrModels = ' + json.dumps(ocr_languages) + ';\n')
 for lang in languages:
@@ -278,9 +278,9 @@ for lang in languages:
         for i in (0, 2, 4)
     )
     feature_note = {
-        'en': ('Languages and features', 'The app, word practice, and printed-text photo scanning are available in English, French, and Dutch. German and Spanish currently have guides and FAQs only. Photo scanning needs internet to load its language model. Read-aloud depends on a compatible on-device voice.'),
-        'fr': ('Langues et fonctionnalités', 'L’application, les jeux de mots et la lecture de photos de texte imprimé sont disponibles en anglais, en français et en néerlandais. En allemand et en espagnol, seuls les guides et les questions fréquentes sont disponibles. La lecture de photos nécessite Internet pour charger le modèle de langue. La lecture à voix haute dépend des voix compatibles disponibles sur l’appareil.'),
-        'nl': ('Talen en functies', 'De app, woordoefeningen en het scannen van gedrukte tekst zijn beschikbaar in het Engels, Frans en Nederlands. In het Duits en Spaans zijn er voorlopig alleen gidsen en veelgestelde vragen. Foto’s scannen heeft internet nodig om het taalmodel te laden. Voorlezen hangt af van een geschikte stem op het apparaat.')
+        'en': ('Languages and features', 'The app and word practice are in English, French, and Dutch. German and Spanish have guides and FAQs only. Photo scanning supports printed text in all five languages; choose the photo language before scanning. It needs internet to load its language model. Read-aloud depends on an on-device voice.'),
+        'fr': ('Langues et fonctionnalités', 'L’application et les jeux de mots sont en anglais, français et néerlandais. En allemand et espagnol, seuls les guides et les questions fréquentes sont disponibles. La lecture de photos prend en charge les textes imprimés dans les cinq langues : choisis la langue avant de scanner. Internet est nécessaire pour charger le modèle. La lecture à voix haute dépend des voix sur l’appareil.'),
+        'nl': ('Talen en functies', 'De app en woordoefeningen zijn in het Engels, Frans en Nederlands. In het Duits en Spaans zijn er alleen gidsen en veelgestelde vragen. Foto’s van gedrukte tekst scannen kan in alle vijf talen: kies eerst de taal van de foto. Internet is nodig om het taalmodel te laden. Voorlezen hangt af van een stem op het apparaat.')
     }[lang]
     install_body = (f'<h1 id="install-heading" tabindex="-1">{title}</h1><p>{description}</p>'
                     f'<button class="primary" type="button" data-install hidden>{button}</button>'

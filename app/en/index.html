@@ -69,7 +69,7 @@
 <h1>School tools</h1>
 <section class="panel" id="reader"><h2 tabindex="-1">Listen to my text</h2><label for="text">Paste or type school text</label><textarea dir="auto" id="text" placeholder="Your text goes here"></textarea>
 <div class="actions"><button id="prepare" class="primary">Split into parts</button><button id="example">Try an example</button></div>
-<div id="readerOutput" hidden><div id="piece" class="reader-text" aria-live="polite"></div><div class="actions"><button id="prev">Back</button><button id="speak">Read aloud</button><button id="stop">Stop audio</button><button id="next">Next</button></div><div class="actions"><div><label for="pace">Reading speed</label><select id="pace"><option value="0.7">Slow</option><option value="0.85" selected>Steady</option><option value="1">Normal</option></select></div><div><label for="language">Text language</label><select id="language"><option value="en">English</option><option value="fr">French</option><option value="ar">Arabic</option><option value="nl">Dutch</option></select></div></div><button id="focusMode" aria-pressed="false">Larger reading line</button></div><p id="readingStatus" role="status" class="muted"></p>
+<div id="readerOutput" hidden><div id="piece" class="reader-text" aria-live="polite"></div><div class="actions"><button id="prev">Back</button><button id="speak">Read aloud</button><button id="stop">Stop audio</button><button id="next">Next</button></div><div class="actions"><div><label for="pace">Reading speed</label><select id="pace"><option value="0.7">Slow</option><option value="0.85" selected>Steady</option><option value="1">Normal</option></select></div><div><label for="language">Text language</label><select id="language"><option value="en">English</option><option value="fr">French</option><option value="ar">Arabic</option><option value="nl">Dutch</option><option value="de">German</option><option value="es">Spanish</option></select></div></div><button id="focusMode" aria-pressed="false">Larger reading line</button></div><p id="readingStatus" role="status" class="muted"></p>
 <details class="reading-tool"><summary>Find the main idea</summary>
 <p>Read or listen to one part. Ask yourself these two questions.</p>
 <label for="gist-topic">Who or what is it about?</label><input id="gist-topic" type="text" maxlength="240" autocomplete="off">
@@ -200,6 +200,8 @@
       <summary>Snap a homework question</summary>
       <p>Use a clear photo of printed text. Check numbers and symbols before using the result.</p>
       <p class="muted">The photo is processed in this browser. Avoid names and personal details in the picture.</p>
+      <label for="snap-language">Language in the photo</label>
+      <select id="snap-language"><option value="eng">English</option><option value="fra">French</option><option value="nld">Dutch</option><option value="deu">German</option><option value="spa">Spanish</option></select>
       <label for="snap-image">Photo of the question</label>
       <input id="snap-image" type="file" accept="image/jpeg,image/png,image/webp" capture="environment">
       <div class="actions"><button id="snap-read">Read photo</button></div>
@@ -217,7 +219,7 @@
         <button id="homework-back-part">Previous part</button><button id="homework-next-part">Next part</button>
       </div>
       <div class="actions">
-        <div><label for="homework-language">Text language</label><select id="homework-language"><option value="en">English</option><option value="fr">French</option><option value="ar">Arabic</option><option value="nl">Dutch</option></select></div>
+        <div><label for="homework-language">Text language</label><select id="homework-language"><option value="en">English</option><option value="fr">French</option><option value="ar">Arabic</option><option value="nl">Dutch</option><option value="de">German</option><option value="es">Spanish</option></select></div>
         <div><label for="homework-speed">Reading speed</label><select id="homework-speed"><option value="0.70">Slow</option><option value="0.85">Steady</option><option value="1">Normal</option></select></div>
       </div>
       <div class="actions"><button id="homework-speak">Read this part aloud</button><button id="homework-stop">Stop audio</button></div>

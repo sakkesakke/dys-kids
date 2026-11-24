@@ -159,14 +159,16 @@ function bindSnapQuestion() {
   const status = $('snap-status');
   const review = $('snap-review');
   const draft = $('snap-text');
-  const lang = {en: 'eng', fr: 'fra', nl: 'nld'}[document.documentElement.lang] || 'eng';
+  const selector = $('snap-language');
+  selector.value = {en: 'eng', fr: 'fra', nl: 'nld'}[document.documentElement.lang] || 'eng';
   let attempt = 0;
-  if (!ocrModels.includes(lang)) {
-    fileInput.disabled = true;
-    button.disabled = true;
-    status.textContent = "Foto’s scannen kan nog niet in deze taal. Plak of typ je vraag hierboven.";
-    return;
-  }
+  for (const option of selector.options) option.disabled = !ocrModels.includes(option.value);
+  selector.onchange = () => {
+    attempt += 1;
+    review.hidden = true;
+    button.disabled = false;
+    status.textContent = '';
+  };
 
   fileInput.onchange = () => {
     attempt += 1;
@@ -176,6 +178,11 @@ function bindSnapQuestion() {
   };
   button.onclick = async () => {
     const file = fileInput.files[0];
+    const lang = selector.value;
+    if (!ocrModels.includes(lang)) {
+      status.textContent = "Foto’s scannen kan nog niet in deze taal. Plak of typ je vraag hierboven.";
+      return;
+    }
     if (!file || file.size > 12 * 1024 * 1024) {
       status.textContent = "Kies een foto kleiner dan 12 MB.";
       return;
@@ -240,6 +247,8 @@ function bindSnapQuestion() {
     }
     target.value = draft.value.trim();
     target.dispatchEvent(new Event('input'));
+    homework.language = {eng: 'en', fra: 'fr', nld: 'nl', deu: 'de', spa: 'es'}[selector.value] || 'en';
+    $('homework-language').value = homework.language;
     $('snap-panel').open = false;
     target.focus();
   };

@@ -1,1 +1,1 @@
-const ocrModels = ["eng", "fra", "nld"];
+const ocrModels = ["eng", "fra", "nld", "deu", "spa"];
