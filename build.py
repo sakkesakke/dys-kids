@@ -142,9 +142,10 @@ def faq_groups(lang):
     copy = family[lang]
     groups = []
     for title, start in [(copy[3], 5), (copy[4], 9)]:
+        indexes = (5, 7) if start == 5 else (9, 11, 14, 16)
         questions = ''.join(
             f'<details class="install-option"><summary>{copy[i]}</summary><p>{copy[i + 1]}</p></details>'
-            for i in (start, start + 2)
+            for i in indexes
         )
         if start == 9:
             related = {
@@ -218,7 +219,7 @@ for lang in languages:
 <p>You have 16 books. A friend brings 7 more. How many now?</p>
 <details><summary>Show me one step</summary><p>Split 7 into 4 and 3. Add 4 to reach 20. Now add the last 3 books.</p></details></section></section>
 __NOTES__<p class="front-install"><a href="/en/install/">Install the free web app</a></p></main>
-<footer class="creator">Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</footer><script src="/install.js"></script></body></html>
+<footer class="creator"><a href="/en/faq/">Family and privacy information</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer><script src="/install.js"></script></body></html>
 '''.replace('__NOTES__', field_notes('en')).replace('__WORDMARK__', wordmark).replace('__ROOT_META__', metadata('/', 'Dys Kids | Homework help for kids with dyslexia', descriptions['en'])))
 guide_paths = []
 guide_labels = {
