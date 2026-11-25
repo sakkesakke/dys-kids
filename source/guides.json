@@ -75,6 +75,58 @@
       "nl": "Een korte leesroutine voor kinderen met dyslexie: lees of luister, zoek het onderwerp en zeg de hoofdgedachte van een alinea in één duidelijke zin.",
       "de": "Eine kurze Leseroutine für Kinder mit Legasthenie: lesen oder zuhören, das Thema finden und den Hauptgedanken eines Absatzes in einem Satz sagen.",
       "es": "Una rutina de lectura corta para niños con dislexia: lee o escucha, encuentra el tema y di la idea principal de un párrafo en una sola frase clara."
+    },
+    "more": {
+      "en": [
+        [
+          "Why this helps",
+          "Finding the main idea turns a page of words into one clear thought. That makes it easier to remember what a text is about and to answer questions about it. Listening first lowers the reading load, so your child can focus on the meaning."
+        ],
+        [
+          "Tips for parents and teachers",
+          "Start with short, interesting paragraphs. Ask “Who or what is this about?” before “What is the main idea?”. Accept the main idea in your child’s own words. Later, try a whole page: one sentence per paragraph."
+        ]
+      ],
+      "fr": [
+        [
+          "Pourquoi cela aide",
+          "Trouver l’idée principale transforme une page de mots en une pensée claire. Il devient plus facile de retenir de quoi parle un texte et de répondre aux questions. Écouter d’abord allège la lecture, et l’enfant peut se concentrer sur le sens."
+        ],
+        [
+          "Conseils pour les parents et les enseignants",
+          "Commencez par des paragraphes courts et intéressants. Demandez « De qui ou de quoi parle-t-on ? » avant « Quelle est l’idée principale ? ». Acceptez l’idée principale dans les mots de l’enfant. Plus tard, essayez une page entière : une phrase par paragraphe."
+        ]
+      ],
+      "nl": [
+        [
+          "Waarom dit helpt",
+          "De hoofdgedachte vinden maakt van een bladzijde woorden één duidelijke gedachte. Zo onthoud je makkelijker waar een tekst over gaat en kun je vragen beter beantwoorden. Eerst luisteren maakt het lezen lichter, zodat je kind zich op de betekenis kan richten."
+        ],
+        [
+          "Tips voor ouders en leerkrachten",
+          "Begin met korte, leuke alinea’s. Vraag eerst “Over wie of wat gaat dit?” en pas daarna “Wat is de hoofdgedachte?”. Accepteer de hoofdgedachte in de woorden van je kind. Probeer later een hele bladzijde: één zin per alinea."
+        ]
+      ],
+      "de": [
+        [
+          "Warum das hilft",
+          "Den Hauptgedanken zu finden macht aus einer Seite voller Wörter einen klaren Gedanken. So kann sich Ihr Kind leichter merken, worum es geht, und Fragen dazu beantworten. Zuerst zuhören entlastet beim Lesen, und Ihr Kind kann sich auf die Bedeutung konzentrieren."
+        ],
+        [
+          "Tipps für Eltern und Lehrkräfte",
+          "Beginnen Sie mit kurzen, spannenden Absätzen. Fragen Sie zuerst „Um wen oder was geht es?“ und dann „Was ist der Hauptgedanke?“. Akzeptieren Sie den Hauptgedanken in den Worten Ihres Kindes. Später passt eine ganze Seite: ein Satz pro Absatz."
+        ]
+      ],
+      "es": [
+        [
+          "Por qué ayuda",
+          "Encontrar la idea principal convierte una página de palabras en una idea clara. Así es más fácil recordar de qué trata un texto y responder preguntas sobre él. Escuchar primero aligera la lectura y tu hijo puede centrarse en el sentido."
+        ],
+        [
+          "Consejos para familias y docentes",
+          "Empieza con párrafos cortos e interesantes. Pregunta «¿De quién o de qué habla?» antes de «¿Cuál es la idea principal?». Acepta la idea principal con las palabras de tu hijo. Más adelante, prueba con una página entera: una frase por párrafo."
+        ]
+      ]
     }
   },
   {
@@ -153,6 +205,58 @@
       "nl": "Help je kind met dyslexie lange woorden lezen: knip ze in betekenisvolle stukjes, lees elk stukje en plak ze samen. Met voorbeeld en gratis woordtool.",
       "de": "Lange Wörter lesen bei Legasthenie: Teile das Wort in sinnvolle Teile, lies jeden Teil und setze sie wieder zusammen. Mit Beispiel und kostenlosem Wort-Tool.",
       "es": "Ayuda a un niño con dislexia a leer palabras largas: divídelas en partes con sentido, lee cada parte y júntalas. Con un ejemplo y una herramienta gratuita."
+    },
+    "more": {
+      "en": [
+        [
+          "Why this helps",
+          "Long words are often built from parts your child already knows, such as re-, un-, -ful or -ing. Seeing those parts makes a long word less scary, and it helps with spelling too."
+        ],
+        [
+          "Tips for parents and teachers",
+          "Collect long words from school texts. Let your child mark the parts with a pencil line. Say the parts slowly, then faster. Praise the attempt, even when a split is not quite right, and check tricky words together."
+        ]
+      ],
+      "fr": [
+        [
+          "Pourquoi cela aide",
+          "Les mots longs sont souvent faits de parties que l’enfant connaît déjà, comme re-, in-, -ment ou -eur. Voir ces parties rend un mot long moins impressionnant, et cela aide aussi pour l’orthographe."
+        ],
+        [
+          "Conseils pour les parents et les enseignants",
+          "Collectez des mots longs dans les textes de classe. Laissez l’enfant marquer les parties d’un trait de crayon. Dites les parties lentement, puis plus vite. Félicitez l’essai, même si le découpage n’est pas parfait, et vérifiez ensemble les mots difficiles."
+        ]
+      ],
+      "nl": [
+        [
+          "Waarom dit helpt",
+          "Lange woorden bestaan vaak uit stukjes die je kind al kent, zoals be-, ver-, -heid of -lijk. Als je die stukjes ziet, is een lang woord minder eng, en het helpt ook bij spelling."
+        ],
+        [
+          "Tips voor ouders en leerkrachten",
+          "Verzamel lange woorden uit schoolteksten. Laat je kind de stukjes met een potloodstreepje aangeven. Zeg de stukjes eerst langzaam en dan sneller. Prijs de poging, ook als een verdeling niet helemaal klopt, en check moeilijke woorden samen."
+        ]
+      ],
+      "de": [
+        [
+          "Warum das hilft",
+          "Lange Wörter bestehen oft aus Teilen, die Ihr Kind schon kennt, etwa ver-, un-, -ung oder -lich. Wer diese Teile sieht, hat weniger Angst vor langen Wörtern, und es hilft auch beim Schreiben."
+        ],
+        [
+          "Tipps für Eltern und Lehrkräfte",
+          "Sammeln Sie lange Wörter aus Schultexten. Lassen Sie Ihr Kind die Teile mit einem Bleistiftstrich markieren. Sprechen Sie die Teile erst langsam, dann schneller. Loben Sie den Versuch, auch wenn eine Trennung nicht ganz stimmt, und prüfen Sie schwierige Wörter gemeinsam."
+        ]
+      ],
+      "es": [
+        [
+          "Por qué ayuda",
+          "Las palabras largas suelen estar hechas de partes que tu hijo ya conoce, como re-, des-, -mente o -dor. Ver esas partes hace que una palabra larga dé menos miedo, y también ayuda con la ortografía."
+        ],
+        [
+          "Consejos para familias y docentes",
+          "Reúne palabras largas de los textos de clase. Deja que tu hijo marque las partes con una raya de lápiz. Decid las partes despacio y luego más rápido. Elogia el intento aunque la división no sea perfecta, y revisad juntos las palabras difíciles."
+        ]
+      ]
     }
   },
   {
@@ -231,6 +335,58 @@
       "nl": "Begin stap voor stap aan een verhaalsom: haal de feiten en de vraag eruit en zet een eerste sprong op de getallenlijn. Gemaakt voor kinderen met dyslexie.",
       "de": "Eine Rechengeschichte Schritt für Schritt lösen: Fakten und Frage finden, dann den ersten Sprung auf dem Zahlenstrahl zeichnen. Für Kinder mit Legasthenie.",
       "es": "Empieza un problema de matemáticas paso a paso: busca los datos y la pregunta, y dibuja el primer salto en una recta numérica. Pensado para niños con dislexia."
+    },
+    "more": {
+      "en": [
+        [
+          "Why this helps",
+          "In a word problem, the reading and the maths happen at the same time. Separating them helps: first understand the story, then do the sum. A number line or drawing shows what happens, so your child does not have to keep everything in their head."
+        ],
+        [
+          "Tips for parents and teachers",
+          "Read the problem aloud or use read-aloud. Ask your child to tell the story in their own words. Underline the numbers and the question. Check the answer by asking: does this make sense in the story?"
+        ]
+      ],
+      "fr": [
+        [
+          "Pourquoi cela aide",
+          "Dans un problème écrit, la lecture et les maths arrivent en même temps. Les séparer aide : d’abord comprendre l’histoire, ensuite calculer. Une droite numérique ou un dessin montre ce qui se passe, et l’enfant n’a pas à tout garder en tête."
+        ],
+        [
+          "Conseils pour les parents et les enseignants",
+          "Lisez le problème à voix haute ou utilisez la lecture vocale. Demandez à l’enfant de raconter l’histoire avec ses mots. Soulignez les nombres et la question. Vérifiez la réponse en demandant : est-ce que cela a du sens dans l’histoire ?"
+        ]
+      ],
+      "nl": [
+        [
+          "Waarom dit helpt",
+          "Bij een verhaalsom gebeuren lezen en rekenen tegelijk. Het helpt om ze te scheiden: eerst het verhaal begrijpen, dan de som maken. Een getallenlijn of tekening laat zien wat er gebeurt, zodat je kind niet alles in het hoofd hoeft te houden."
+        ],
+        [
+          "Tips voor ouders en leerkrachten",
+          "Lees de som hardop voor of gebruik voorlezen. Laat je kind het verhaal in eigen woorden vertellen. Onderstreep de getallen en de vraag. Controleer het antwoord met de vraag: past dit bij het verhaal?"
+        ]
+      ],
+      "de": [
+        [
+          "Warum das hilft",
+          "Bei einer Rechengeschichte passieren Lesen und Rechnen gleichzeitig. Es hilft, beides zu trennen: erst die Geschichte verstehen, dann rechnen. Ein Zahlenstrahl oder eine Zeichnung zeigt, was passiert, und Ihr Kind muss nicht alles im Kopf behalten."
+        ],
+        [
+          "Tipps für Eltern und Lehrkräfte",
+          "Lesen Sie die Aufgabe vor oder nutzen Sie die Vorlesefunktion. Lassen Sie Ihr Kind die Geschichte mit eigenen Worten erzählen. Unterstreichen Sie die Zahlen und die Frage. Prüfen Sie das Ergebnis mit der Frage: Passt das zur Geschichte?"
+        ]
+      ],
+      "es": [
+        [
+          "Por qué ayuda",
+          "En un problema, leer y calcular ocurren a la vez. Separarlos ayuda: primero entender la historia y después hacer la cuenta. Una recta numérica o un dibujo muestra lo que pasa, así tu hijo no tiene que guardarlo todo en la cabeza."
+        ],
+        [
+          "Consejos para familias y docentes",
+          "Lee el problema en voz alta o usa la lectura en voz alta. Pide a tu hijo que cuente la historia con sus palabras. Subrayad los números y la pregunta. Comprobad la respuesta preguntando: ¿tiene sentido en la historia?"
+        ]
+      ]
     }
   },
   {
@@ -310,6 +466,679 @@
       "nl": "Maak van een lange huiswerkopdracht een kort lijstje: zoek de werkwoorden en vink één taak tegelijk af. Een rustige routine voor kinderen met dyslexie.",
       "de": "Aus einer langen Hausaufgabe wird eine kurze Liste: Finde jedes Tätigkeitswort und hake einen Schritt nach dem anderen ab. Ruhige Hilfe bei Legasthenie.",
       "es": "Convierte una instrucción larga en una lista corta: busca cada verbo de acción y marca una tarea cada vez. Una rutina tranquila para niños con dislexia."
+    },
+    "more": {
+      "en": [
+        [
+          "Why this helps",
+          "Long instructions ask a child to remember several steps at once. Writing each step down frees up memory for the task itself. Ticking off steps also shows clearly what is done and what is still left."
+        ],
+        [
+          "Tips for parents and teachers",
+          "Look for action words such as draw, write, circle and explain. Keep the list next to the work. For a task with many steps, let your child choose a small symbol for each step. At the end, check whether every step on the list was done."
+        ]
+      ],
+      "fr": [
+        [
+          "Pourquoi cela aide",
+          "Une longue consigne demande de retenir plusieurs étapes à la fois. Écrire chaque étape libère la mémoire pour la tâche elle-même. Cocher les étapes montre aussi clairement ce qui est fait et ce qui reste."
+        ],
+        [
+          "Conseils pour les parents et les enseignants",
+          "Cherchez les verbes d’action comme dessiner, écrire, entourer et expliquer. Gardez la liste à côté du travail. Pour une tâche longue, laissez l’enfant choisir un petit symbole par étape. À la fin, vérifiez que chaque étape de la liste est faite."
+        ]
+      ],
+      "nl": [
+        [
+          "Waarom dit helpt",
+          "Bij een lange opdracht moet een kind meerdere stappen tegelijk onthouden. Elke stap opschrijven maakt het geheugen vrij voor de taak zelf. Stappen afvinken laat ook duidelijk zien wat klaar is en wat nog moet."
+        ],
+        [
+          "Tips voor ouders en leerkrachten",
+          "Zoek naar doe-woorden zoals teken, schrijf, omcirkel en leg uit. Leg het lijstje naast het werk. Laat je kind bij een opdracht met veel stappen voor elke stap een klein symbooltje kiezen. Kijk aan het eind of elke stap van het lijstje gedaan is."
+        ]
+      ],
+      "de": [
+        [
+          "Warum das hilft",
+          "Bei einer langen Aufgabe muss sich ein Kind mehrere Schritte auf einmal merken. Jeden Schritt aufzuschreiben macht das Gedächtnis frei für die eigentliche Aufgabe. Abhaken zeigt außerdem klar, was erledigt ist und was noch fehlt."
+        ],
+        [
+          "Tipps für Eltern und Lehrkräfte",
+          "Achten Sie auf Tätigkeitswörter wie zeichne, schreibe, kreise ein und erkläre. Legen Sie die Liste neben die Arbeit. Bei vielen Schritten darf Ihr Kind für jeden Schritt ein kleines Symbol wählen. Prüfen Sie am Ende, ob jeder Schritt der Liste erledigt ist."
+        ]
+      ],
+      "es": [
+        [
+          "Por qué ayuda",
+          "Una instrucción larga obliga a recordar varios pasos a la vez. Escribir cada paso libera la memoria para la tarea en sí. Marcar los pasos también muestra claramente qué está hecho y qué falta."
+        ],
+        [
+          "Consejos para familias y docentes",
+          "Busca verbos de acción como dibuja, escribe, rodea y explica. Deja la lista junto al trabajo. En una tarea con muchos pasos, deja que tu hijo elija un pequeño símbolo para cada paso. Al final, comprobad si se ha hecho cada paso de la lista."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "times-tables",
+    "route": "math",
+    "source": [
+      "IES What Works Clearinghouse · Math intervention in elementary grades",
+      "https://ies.ed.gov/ncee/wwc/PracticeGuide/26"
+    ],
+    "en": [
+      "How to practise times tables without stress",
+      "Learn three facts at a time, build them from facts you know, and practise for five calm minutes.",
+      "Times tables are easier when you learn a few facts at a time and connect them to facts you already know. Short, regular practice works better than one long session.",
+      "A five-minute routine",
+      [
+        "Pick one table and only three new facts, for example 6 × 3, 6 × 4 and 6 × 6.",
+        "Build each fact from one you know: 6 × 4 is 6 × 2 doubled, so 12 + 12 = 24.",
+        "Say the fact, write it, then check it with a drawing or a number line.",
+        "Stop after five minutes. Repeat the same three facts tomorrow before adding new ones."
+      ],
+      "Example: 7 × 6. You know 5 × 6 = 30. Add two more sixes: 30 + 6 + 6 = 42. So 7 × 6 = 42.",
+      "Open math practice"
+    ],
+    "fr": [
+      "Les tables de multiplication sans stress",
+      "Apprends trois résultats à la fois, pars de ce que tu sais déjà et entraîne-toi cinq minutes au calme.",
+      "Les tables sont plus faciles quand on apprend quelques résultats à la fois et qu’on les relie à ceux qu’on connaît déjà. Un entraînement court et régulier vaut mieux qu’une longue séance.",
+      "Une routine de cinq minutes",
+      [
+        "Choisis une table et seulement trois nouveaux résultats, par exemple 6 × 3, 6 × 4 et 6 × 6.",
+        "Construis chaque résultat à partir d’un résultat connu : 6 × 4, c’est le double de 6 × 2, donc 12 + 12 = 24.",
+        "Dis le résultat, écris-le, puis vérifie-le avec un dessin ou une droite numérique.",
+        "Arrête après cinq minutes. Revois les trois mêmes résultats demain avant d’en ajouter de nouveaux."
+      ],
+      "Exemple : 7 × 6. Tu sais que 5 × 6 = 30. Ajoute encore deux fois 6 : 30 + 6 + 6 = 42. Donc 7 × 6 = 42.",
+      "Ouvrir les exercices de maths"
+    ],
+    "nl": [
+      "Zo oefen je de tafels zonder stress",
+      "Leer drie sommen tegelijk, bouw ze op uit sommen die je al kent en oefen vijf rustige minuten.",
+      "De tafels gaan makkelijker als je een paar sommen tegelijk leert en ze koppelt aan sommen die je al kent. Kort en vaak oefenen werkt beter dan één lange keer.",
+      "Een routine van vijf minuten",
+      [
+        "Kies één tafel en maar drie nieuwe sommen, bijvoorbeeld 6 × 3, 6 × 4 en 6 × 6.",
+        "Bouw elke som op uit een som die je kent: 6 × 4 is het dubbele van 6 × 2, dus 12 + 12 = 24.",
+        "Zeg de som, schrijf hem op en controleer hem met een tekening of een getallenlijn.",
+        "Stop na vijf minuten. Herhaal morgen dezelfde drie sommen voordat je nieuwe toevoegt."
+      ],
+      "Voorbeeld: 7 × 6. Je weet dat 5 × 6 = 30. Tel er nog twee keer 6 bij: 30 + 6 + 6 = 42. Dus 7 × 6 = 42.",
+      "Open de rekenoefeningen"
+    ],
+    "de": [
+      "Das Einmaleins ohne Stress üben",
+      "Lerne drei Aufgaben auf einmal, baue sie aus bekannten Aufgaben auf und übe fünf ruhige Minuten.",
+      "Das Einmaleins fällt leichter, wenn du nur wenige Aufgaben auf einmal lernst und sie mit Aufgaben verbindest, die du schon kannst. Kurz und regelmäßig üben hilft mehr als eine lange Übungszeit.",
+      "Eine Routine für fünf Minuten",
+      [
+        "Wähle eine Reihe und nur drei neue Aufgaben, zum Beispiel 6 × 3, 6 × 4 und 6 × 6.",
+        "Baue jede Aufgabe aus einer bekannten auf: 6 × 4 ist das Doppelte von 6 × 2, also 12 + 12 = 24.",
+        "Sag die Aufgabe, schreib sie auf und prüfe sie mit einer Zeichnung oder einem Zahlenstrahl.",
+        "Hör nach fünf Minuten auf. Wiederhole morgen dieselben drei Aufgaben, bevor neue dazukommen."
+      ],
+      "Beispiel: 7 × 6. Du weißt: 5 × 6 = 30. Rechne noch zweimal 6 dazu: 30 + 6 + 6 = 42. Also ist 7 × 6 = 42."
+    ],
+    "es": [
+      "Practicar las tablas sin estrés",
+      "Aprende tres resultados cada vez, constrúyelos a partir de lo que ya sabes y practica cinco minutos con calma.",
+      "Las tablas son más fáciles cuando aprendes pocos resultados a la vez y los unes a los que ya conoces. Practicar poco y a menudo funciona mejor que una sesión larga.",
+      "Una rutina de cinco minutos",
+      [
+        "Elige una tabla y solo tres resultados nuevos, por ejemplo 6 × 3, 6 × 4 y 6 × 6.",
+        "Construye cada resultado a partir de uno que ya sabes: 6 × 4 es el doble de 6 × 2, así que 12 + 12 = 24.",
+        "Di el resultado, escríbelo y compruébalo con un dibujo o una recta numérica.",
+        "Para a los cinco minutos. Mañana repite los mismos tres resultados antes de añadir otros nuevos."
+      ],
+      "Ejemplo: 7 × 6. Sabes que 5 × 6 = 30. Suma dos veces 6 más: 30 + 6 + 6 = 42. Entonces 7 × 6 = 42."
+    ],
+    "meta": {
+      "en": "Practise times tables with dyslexia or dyscalculia: learn three facts at a time, build them from facts you know, and keep it to five calm minutes.",
+      "fr": "Apprendre les tables de multiplication avec une dyslexie : trois résultats à la fois, à partir de ce que l’enfant sait déjà, cinq minutes au calme.",
+      "nl": "Tafels oefenen met dyslexie of dyscalculie: leer drie sommen tegelijk, bouw ze op uit sommen die je kent en oefen niet langer dan vijf rustige minuten.",
+      "de": "Einmaleins üben bei Legasthenie oder Rechenschwäche: drei Aufgaben auf einmal, aufgebaut aus bekannten Aufgaben, und nur fünf ruhige Minuten.",
+      "es": "Practicar las tablas con dislexia o discalculia: tres resultados cada vez, construidos a partir de lo que ya sabes y solo cinco minutos de calma."
+    },
+    "more": {
+      "en": [
+        [
+          "Why small steps help",
+          "Many children with dyslexia find it hard to remember long lists of facts by heart. Building a new fact from a known one gives them a strategy when memory lets them down. Doubling, adding one more group and the 5 times table are good anchors. A strategy also shows that maths is about patterns, not only about speed."
+        ],
+        [
+          "Tips for parents and teachers",
+          "Avoid timed tests at home. Let your child use a fact sheet while learning and tick off the facts they know. Praise a good strategy, not only a correct answer. If a fact keeps going wrong, go back to drawing groups of objects."
+        ],
+        [
+          "When to ask for more help",
+          "If your child still counts on their fingers for simple sums after lots of practice, or gets very anxious about numbers, talk to the teacher. A school specialist can check whether extra maths support is needed. Dys Kids does not diagnose dyslexia or dyscalculia."
+        ]
+      ],
+      "fr": [
+        [
+          "Pourquoi avancer à petits pas",
+          "Beaucoup d’enfants dyslexiques ont du mal à retenir par cœur de longues listes de résultats. Construire un nouveau résultat à partir d’un résultat connu leur donne une stratégie quand la mémoire flanche. Le double, un groupe de plus et la table de 5 sont de bons repères. Une stratégie montre aussi que les maths parlent de régularités, pas seulement de vitesse."
+        ],
+        [
+          "Conseils pour les parents et les enseignants",
+          "Évitez les tests chronométrés à la maison. Laissez l’enfant utiliser une fiche pendant l’apprentissage et cocher les résultats qu’il connaît. Félicitez une bonne stratégie, pas seulement une bonne réponse. Si un résultat reste difficile, revenez au dessin de groupes d’objets."
+        ],
+        [
+          "Quand demander plus d’aide",
+          "Si votre enfant compte encore sur ses doigts pour des calculs simples après beaucoup d’entraînement, ou s’il est très anxieux face aux nombres, parlez-en à l’enseignant. Un spécialiste peut voir si un soutien en maths est utile. Dys Kids ne diagnostique ni la dyslexie ni la dyscalculie."
+        ]
+      ],
+      "nl": [
+        [
+          "Waarom kleine stapjes helpen",
+          "Veel kinderen met dyslexie vinden het moeilijk om lange rijtjes sommen uit hun hoofd te leren. Een nieuwe som opbouwen uit een bekende som geeft ze een strategie als het geheugen het even laat afweten. Verdubbelen, er één groep bij doen en de tafel van 5 zijn goede ankers. Een strategie laat ook zien dat rekenen over patronen gaat, niet alleen over snelheid."
+        ],
+        [
+          "Tips voor ouders en leerkrachten",
+          "Vermijd toetsen op tijd thuis. Laat je kind tijdens het leren een tafelkaart gebruiken en de sommen afvinken die het al kent. Prijs een goede strategie, niet alleen een goed antwoord. Gaat een som steeds mis? Teken dan weer groepjes voorwerpen."
+        ],
+        [
+          "Wanneer vraag je extra hulp?",
+          "Telt je kind na veel oefenen nog steeds op de vingers bij eenvoudige sommen, of wordt het erg onrustig van getallen? Praat dan met de leerkracht. Een specialist op school kan kijken of extra rekenhulp nodig is. Dys Kids stelt geen diagnose van dyslexie of dyscalculie."
+        ]
+      ],
+      "de": [
+        [
+          "Warum kleine Schritte helfen",
+          "Vielen Kindern mit Legasthenie fällt es schwer, lange Reihen auswendig zu lernen. Wenn sie eine neue Aufgabe aus einer bekannten aufbauen, haben sie eine Strategie, falls das Gedächtnis streikt. Verdoppeln, eine Gruppe dazunehmen und die Fünferreihe sind gute Anker. Eine Strategie zeigt auch, dass es in Mathe um Muster geht und nicht nur um Tempo."
+        ],
+        [
+          "Tipps für Eltern und Lehrkräfte",
+          "Vermeiden Sie Tests auf Zeit zu Hause. Lassen Sie Ihr Kind beim Lernen eine Einmaleins-Tafel benutzen und bekannte Aufgaben abhaken. Loben Sie eine gute Strategie, nicht nur ein richtiges Ergebnis. Klappt eine Aufgabe immer wieder nicht, zeichnen Sie wieder Gruppen von Gegenständen."
+        ],
+        [
+          "Wann mehr Hilfe sinnvoll ist",
+          "Zählt Ihr Kind nach viel Übung noch bei einfachen Aufgaben mit den Fingern, oder hat es große Angst vor Zahlen? Sprechen Sie mit der Lehrkraft. Eine Fachkraft kann prüfen, ob zusätzliche Förderung in Mathe nötig ist. Dys Kids stellt keine Diagnose von Legasthenie oder Dyskalkulie."
+        ]
+      ],
+      "es": [
+        [
+          "Por qué ayudan los pasos pequeños",
+          "A muchos niños con dislexia les cuesta memorizar listas largas de resultados. Construir un resultado nuevo a partir de uno conocido les da una estrategia cuando la memoria falla. El doble, sumar un grupo más y la tabla del 5 son buenos apoyos. Una estrategia también muestra que las matemáticas tratan de patrones, no solo de rapidez."
+        ],
+        [
+          "Consejos para familias y docentes",
+          "Evita las pruebas cronometradas en casa. Deja que tu hijo use una hoja con las tablas mientras aprende y que marque los resultados que ya sabe. Elogia una buena estrategia, no solo una respuesta correcta. Si un resultado sigue fallando, vuelve a dibujar grupos de objetos."
+        ],
+        [
+          "Cuándo pedir más ayuda",
+          "Si tu hijo sigue contando con los dedos en sumas sencillas después de mucha práctica, o se pone muy nervioso con los números, habla con su docente. Un especialista del centro puede ver si necesita apoyo extra en matemáticas. Dys Kids no diagnostica la dislexia ni la discalculia."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "spelling-at-home",
+    "route": "practice",
+    "source": [
+      "International Dyslexia Association · Structured Literacy",
+      "https://dyslexiaida.org/effective-reading-instruction-for-students-with-dyslexia/"
+    ],
+    "en": [
+      "How to practise spelling at home",
+      "Look, say, cover, write and check: a short spelling routine with word parts and sounds.",
+      "Spelling sticks better when your child hears the sounds, sees the word parts and writes the word from memory. Practise a few words at a time and check each one straight away.",
+      "Look, say, cover, write, check",
+      [
+        "Look at the word and split it into sounds or parts: sun / shine.",
+        "Say each part out loud while you point to it.",
+        "Cover the word and write it from memory.",
+        "Uncover it and check each letter. Fix a mistake by writing the whole word again."
+      ],
+      "Example: the word because. Split it into be / cause. Say both parts, cover the word, write it and check it. Practise five words today, not twenty.",
+      "Open word practice"
+    ],
+    "fr": [
+      "Comment s’entraîner à l’orthographe à la maison",
+      "Regarder, dire, cacher, écrire, vérifier : une routine courte avec les sons et les parties des mots.",
+      "L’orthographe se retient mieux quand l’enfant entend les sons, voit les parties du mot et l’écrit de mémoire. Travaillez quelques mots à la fois et vérifiez chaque mot tout de suite.",
+      "Regarder, dire, cacher, écrire, vérifier",
+      [
+        "Regarde le mot et découpe-le en sons ou en parties : bon / jour.",
+        "Dis chaque partie à voix haute en la montrant du doigt.",
+        "Cache le mot et écris-le de mémoire.",
+        "Découvre-le et vérifie chaque lettre. Corrige une erreur en réécrivant tout le mot."
+      ],
+      "Exemple : le mot parapluie. Découpe-le en para / pluie. Dis les deux parties, cache le mot, écris-le et vérifie. Travaille cinq mots aujourd’hui, pas vingt.",
+      "Ouvrir les jeux de mots"
+    ],
+    "nl": [
+      "Zo oefen je spelling thuis",
+      "Kijken, zeggen, afdekken, schrijven en controleren: een korte spellingroutine met klanken en woorddelen.",
+      "Spelling blijft beter hangen als je kind de klanken hoort, de woorddelen ziet en het woord uit het hoofd opschrijft. Oefen een paar woorden tegelijk en controleer elk woord meteen.",
+      "Kijken, zeggen, afdekken, schrijven, controleren",
+      [
+        "Kijk naar het woord en verdeel het in klanken of stukjes: zon / ne / bloem.",
+        "Zeg elk stukje hardop terwijl je het aanwijst.",
+        "Dek het woord af en schrijf het uit je hoofd op.",
+        "Haal je hand weg en controleer elke letter. Verbeter een fout door het hele woord opnieuw te schrijven."
+      ],
+      "Voorbeeld: het woord fietsband. Verdeel het in fiets / band. Zeg beide stukjes, dek het woord af, schrijf het op en controleer. Oefen vandaag vijf woorden, geen twintig.",
+      "Open de woordoefeningen"
+    ],
+    "de": [
+      "Rechtschreibung zu Hause üben",
+      "Anschauen, sprechen, abdecken, schreiben, prüfen: eine kurze Routine mit Lauten und Wortteilen.",
+      "Rechtschreibung bleibt besser hängen, wenn Ihr Kind die Laute hört, die Wortteile sieht und das Wort aus dem Gedächtnis schreibt. Üben Sie wenige Wörter auf einmal und prüfen Sie jedes Wort sofort.",
+      "Anschauen, sprechen, abdecken, schreiben, prüfen",
+      [
+        "Schau dir das Wort an und teile es in Laute oder Silben: Son / nen / blu / me.",
+        "Sprich jeden Teil laut und zeig dabei darauf.",
+        "Deck das Wort ab und schreib es aus dem Gedächtnis.",
+        "Deck es wieder auf und prüfe jeden Buchstaben. Verbessere einen Fehler, indem du das ganze Wort neu schreibst."
+      ],
+      "Beispiel: das Wort Fahrrad. Teile es in Fahr / rad. Sprich beide Teile, deck das Wort ab, schreib es und prüfe es. Übe heute fünf Wörter, nicht zwanzig."
+    ],
+    "es": [
+      "Cómo practicar la ortografía en casa",
+      "Mirar, decir, tapar, escribir y comprobar: una rutina corta con sonidos y partes de palabras.",
+      "La ortografía se recuerda mejor cuando el niño oye los sonidos, ve las partes de la palabra y la escribe de memoria. Practica pocas palabras cada vez y comprueba cada una enseguida.",
+      "Mirar, decir, tapar, escribir, comprobar",
+      [
+        "Mira la palabra y divídela en sílabas o partes: mari / posa.",
+        "Di cada parte en voz alta mientras la señalas.",
+        "Tapa la palabra y escríbela de memoria.",
+        "Destápala y comprueba cada letra. Corrige un error escribiendo otra vez la palabra entera."
+      ],
+      "Ejemplo: la palabra hormiga. Divídela en hor / mi / ga. Di las partes, tapa la palabra, escríbela y compruébala. Practica cinco palabras hoy, no veinte."
+    ],
+    "meta": {
+      "en": "A calm spelling routine for children with dyslexia: look, say, cover, write and check. Split words into sounds and parts and practise five words at a time.",
+      "fr": "Une routine d’orthographe calme pour les enfants dyslexiques : regarder, dire, cacher, écrire, vérifier. Découper les mots et en travailler cinq à la fois.",
+      "nl": "Een rustige spellingroutine voor kinderen met dyslexie: kijken, zeggen, afdekken, schrijven, controleren. Verdeel woorden in stukjes en oefen er vijf tegelijk.",
+      "de": "Eine ruhige Rechtschreibroutine bei Legasthenie: anschauen, sprechen, abdecken, schreiben, prüfen. Wörter in Teile gliedern und fünf auf einmal üben.",
+      "es": "Una rutina de ortografía tranquila para niños con dislexia: mirar, decir, tapar, escribir y comprobar. Divide las palabras y practica cinco cada vez."
+    },
+    "more": {
+      "en": [
+        [
+          "Why this routine helps",
+          "The routine links what your child hears, sees and writes. Splitting a word into parts makes a long word smaller. Writing from memory and checking straight away helps your child notice mistakes without being told off."
+        ],
+        [
+          "Tips for parents and teachers",
+          "Use the words from this week’s spelling list. Keep it short: five words, five minutes. Mark the tricky part of a word with a colour. Let your child type the word as well if writing by hand is tiring."
+        ],
+        [
+          "Make it a small game",
+          "Build a word from letter cards, write it in sand or say it in a funny voice. Short games keep practice light, and your child is more likely to want to try again tomorrow."
+        ]
+      ],
+      "fr": [
+        [
+          "Pourquoi cette routine aide",
+          "La routine relie ce que l’enfant entend, voit et écrit. Découper un mot en parties rend un mot long plus petit. Écrire de mémoire puis vérifier tout de suite aide l’enfant à repérer ses erreurs sans être grondé."
+        ],
+        [
+          "Conseils pour les parents et les enseignants",
+          "Utilisez les mots de la liste de la semaine. Restez bref : cinq mots, cinq minutes. Coloriez la partie difficile du mot. Laissez aussi l’enfant taper le mot au clavier si écrire à la main le fatigue."
+        ],
+        [
+          "En faire un petit jeu",
+          "Formez le mot avec des lettres mobiles, écrivez-le dans le sable ou dites-le avec une voix rigolote. Les petits jeux rendent l’entraînement léger, et l’enfant aura envie de recommencer demain."
+        ]
+      ],
+      "nl": [
+        [
+          "Waarom deze routine helpt",
+          "De routine verbindt wat je kind hoort, ziet en schrijft. Een woord in stukjes verdelen maakt een lang woord kleiner. Uit het hoofd schrijven en meteen controleren helpt je kind om fouten zelf te zien, zonder dat iemand moppert."
+        ],
+        [
+          "Tips voor ouders en leerkrachten",
+          "Gebruik de woorden van het spellingrijtje van deze week. Houd het kort: vijf woorden, vijf minuten. Kleur het moeilijke stukje van een woord. Laat je kind het woord ook typen als schrijven met de hand vermoeiend is."
+        ],
+        [
+          "Maak er een spelletje van",
+          "Leg het woord met letterkaartjes, schrijf het in zand of zeg het met een grappige stem. Korte spelletjes houden het oefenen licht, en je kind wil het morgen eerder nog eens proberen."
+        ]
+      ],
+      "de": [
+        [
+          "Warum diese Routine hilft",
+          "Die Routine verbindet, was Ihr Kind hört, sieht und schreibt. Ein Wort in Teile zu gliedern macht ein langes Wort kleiner. Aus dem Gedächtnis schreiben und sofort prüfen hilft Ihrem Kind, Fehler selbst zu entdecken, ohne getadelt zu werden."
+        ],
+        [
+          "Tipps für Eltern und Lehrkräfte",
+          "Nehmen Sie die Wörter aus der Übungsliste dieser Woche. Bleiben Sie kurz: fünf Wörter, fünf Minuten. Markieren Sie die schwierige Stelle farbig. Lassen Sie Ihr Kind das Wort auch tippen, wenn Schreiben mit der Hand anstrengt."
+        ],
+        [
+          "Ein kleines Spiel daraus machen",
+          "Legen Sie das Wort mit Buchstabenkarten, schreiben Sie es in Sand oder sprechen Sie es mit lustiger Stimme. Kurze Spiele machen das Üben leicht, und Ihr Kind probiert es morgen lieber wieder."
+        ]
+      ],
+      "es": [
+        [
+          "Por qué ayuda esta rutina",
+          "La rutina une lo que el niño oye, ve y escribe. Dividir una palabra en partes hace más pequeña una palabra larga. Escribir de memoria y comprobar enseguida ayuda al niño a ver sus errores sin que nadie le regañe."
+        ],
+        [
+          "Consejos para familias y docentes",
+          "Usa las palabras de la lista de esta semana. Que sea breve: cinco palabras, cinco minutos. Colorea la parte difícil de la palabra. Deja que tu hijo también la escriba en el teclado si escribir a mano le cansa."
+        ],
+        [
+          "Conviértelo en un juego",
+          "Forma la palabra con letras sueltas, escríbela en arena o dila con una voz divertida. Los juegos cortos hacen la práctica más ligera, y el niño tendrá más ganas de repetir mañana."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "read-it-twice",
+    "route": "school",
+    "source": [
+      "IES What Works Clearinghouse · Reading intervention in grades 4–9",
+      "https://ies.ed.gov/ncee/wwc/PracticeGuide/29"
+    ],
+    "en": [
+      "Read a short text twice to read more smoothly",
+      "Listen first, then read the same short text aloud twice. Each round gets a little smoother.",
+      "Reading the same short text more than once helps a child read more smoothly and with less effort. Listen to the text first, then read it aloud yourself.",
+      "Three rounds with one short text",
+      [
+        "Choose a short text of a few sentences that your child can almost read alone.",
+        "Listen to it first: an adult reads it, or the reader tool reads it aloud.",
+        "Your child reads it aloud. Help with hard words without fuss.",
+        "Read it once more. Talk about what went better the second time."
+      ],
+      "Example: in round one your child stops at the word suddenly. You say it together. In round two they read the sentence without stopping. Point out the progress.",
+      "Open the reader"
+    ],
+    "fr": [
+      "Lire un texte court deux fois",
+      "Écoute d’abord, puis lis deux fois le même texte court à voix haute. Chaque fois, c’est un peu plus fluide.",
+      "Relire le même texte court aide l’enfant à lire de façon plus fluide et avec moins d’effort. Écoutez d’abord le texte, puis l’enfant le lit lui-même à voix haute.",
+      "Trois lectures d’un même texte court",
+      [
+        "Choisissez un texte de quelques phrases que l’enfant peut presque lire seul.",
+        "Écoutez-le d’abord : un adulte le lit, ou le lecteur le lit à voix haute.",
+        "L’enfant le lit à voix haute. Aidez-le pour les mots difficiles, sans faire d’histoire.",
+        "Relisez-le encore une fois. Parlez de ce qui a mieux marché la deuxième fois."
+      ],
+      "Exemple : à la première lecture, l’enfant bloque sur le mot soudain. Vous le dites ensemble. À la deuxième lecture, il lit la phrase sans s’arrêter. Soulignez ce progrès.",
+      "Ouvrir le lecteur"
+    ],
+    "nl": [
+      "Lees een korte tekst twee keer",
+      "Luister eerst en lees dan dezelfde korte tekst twee keer hardop. Elke ronde gaat het wat soepeler.",
+      "Dezelfde korte tekst vaker lezen helpt een kind om vlotter en met minder moeite te lezen. Luister eerst naar de tekst en lees hem daarna zelf hardop.",
+      "Drie rondes met één korte tekst",
+      [
+        "Kies een korte tekst van een paar zinnen die je kind bijna zelf kan lezen.",
+        "Luister er eerst naar: een volwassene leest hem voor, of de leeshulp leest hem hardop.",
+        "Je kind leest de tekst hardop. Help bij moeilijke woorden, zonder er een punt van te maken.",
+        "Lees hem nog een keer. Praat over wat de tweede keer beter ging."
+      ],
+      "Voorbeeld: in ronde één blijft je kind hangen bij het woord plotseling. Jullie zeggen het samen. In ronde twee leest het de zin zonder te stoppen. Benoem die vooruitgang.",
+      "Open de leeshulp"
+    ],
+    "de": [
+      "Kurzen Text zweimal lesen, flüssiger lesen",
+      "Erst zuhören, dann denselben kurzen Text zweimal laut lesen. Jede Runde klappt ein bisschen flüssiger.",
+      "Wer denselben kurzen Text mehrmals liest, liest flüssiger und mit weniger Mühe. Hören Sie den Text zuerst an, dann liest Ihr Kind ihn selbst laut.",
+      "Drei Runden mit einem kurzen Text",
+      [
+        "Wählen Sie einen Text mit wenigen Sätzen, den Ihr Kind fast allein lesen kann.",
+        "Hören Sie ihn zuerst: Ein Erwachsener liest ihn vor, oder die Vorlesefunktion liest ihn laut.",
+        "Ihr Kind liest ihn laut. Helfen Sie bei schweren Wörtern ohne viel Aufhebens.",
+        "Lesen Sie ihn noch einmal. Sprechen Sie darüber, was beim zweiten Mal besser lief."
+      ],
+      "Beispiel: In Runde eins stockt Ihr Kind beim Wort plötzlich. Sie sagen es gemeinsam. In Runde zwei liest es den Satz ohne Pause. Benennen Sie diesen Fortschritt."
+    ],
+    "es": [
+      "Lee un texto corto dos veces",
+      "Escucha primero y luego lee el mismo texto corto en voz alta dos veces. Cada vuelta sale un poco mejor.",
+      "Leer el mismo texto corto más de una vez ayuda a leer con más fluidez y menos esfuerzo. Primero escucha el texto y luego léelo tú en voz alta.",
+      "Tres vueltas con un texto corto",
+      [
+        "Elige un texto de pocas frases que tu hijo casi pueda leer solo.",
+        "Escúchalo primero: lo lee una persona adulta o la herramienta de lectura en voz alta.",
+        "Tu hijo lo lee en voz alta. Ayuda con las palabras difíciles sin darle importancia.",
+        "Léelo una vez más. Hablad de lo que salió mejor la segunda vez."
+      ],
+      "Ejemplo: en la primera vuelta tu hijo se para en la palabra de repente. La decís juntos. En la segunda lee la frase sin pararse. Dile que lo has notado."
+    ],
+    "meta": {
+      "en": "Help a child with dyslexia read more smoothly: listen to a short text first, then read it aloud twice. A simple reading routine for home or school.",
+      "fr": "Aider un enfant dyslexique à lire plus facilement : écouter un texte court, puis le lire deux fois à voix haute. Une routine simple, à la maison ou en classe.",
+      "nl": "Help een kind met dyslexie vlotter lezen: luister eerst naar een korte tekst en lees hem dan twee keer hardop. Een eenvoudige leesroutine voor thuis of school.",
+      "de": "Flüssiger lesen bei Legasthenie: erst einen kurzen Text anhören, dann zweimal laut lesen. Eine einfache Leseroutine für zu Hause oder die Schule.",
+      "es": "Ayuda a un niño con dislexia a leer con más fluidez: escucha un texto corto y luego léelo dos veces en voz alta. Una rutina sencilla para casa o clase."
+    },
+    "more": {
+      "en": [
+        [
+          "Why reading twice helps",
+          "When a child reads a text again, they already know the hard words and the story. Their attention can go to reading smoothly and understanding the meaning. Reading guidance for older pupils recommends purposeful activities that build fluency, such as reading the same passage more than once."
+        ],
+        [
+          "Tips for parents and teachers",
+          "Pick a text that is interesting and not too long. Three rounds are enough. Do not time your child in a way that causes stress. You can record the second reading so your child can hear how much better it sounds."
+        ],
+        [
+          "Listening still counts",
+          "Listening to stories and school texts builds vocabulary and knowledge, even while reading is still hard. Use read-aloud for long homework texts and keep reading practice for short pieces."
+        ]
+      ],
+      "fr": [
+        [
+          "Pourquoi relire aide",
+          "Quand l’enfant relit un texte, il connaît déjà les mots difficiles et l’histoire. Son attention peut aller vers une lecture fluide et la compréhension du sens. Les recommandations pour les élèves plus âgés conseillent des activités ciblées pour la fluidité, comme relire plusieurs fois le même passage."
+        ],
+        [
+          "Conseils pour les parents et les enseignants",
+          "Choisissez un texte intéressant et pas trop long. Trois lectures suffisent. Ne chronométrez pas l’enfant d’une façon qui le stresse. Vous pouvez enregistrer la deuxième lecture pour qu’il entende combien elle sonne mieux."
+        ],
+        [
+          "Écouter compte aussi",
+          "Écouter des histoires et des textes scolaires enrichit le vocabulaire et les connaissances, même quand lire reste difficile. Utilisez la lecture à voix haute pour les longs textes de devoirs et gardez l’entraînement pour des textes courts."
+        ]
+      ],
+      "nl": [
+        [
+          "Waarom twee keer lezen helpt",
+          "Als een kind een tekst opnieuw leest, kent het de moeilijke woorden en het verhaal al. De aandacht kan dan naar vlot lezen en begrijpen gaan. Leesadviezen voor oudere leerlingen raden gerichte oefeningen voor vloeiend lezen aan, zoals dezelfde tekst meer dan eens lezen."
+        ],
+        [
+          "Tips voor ouders en leerkrachten",
+          "Kies een tekst die leuk is en niet te lang. Drie rondes zijn genoeg. Neem geen tijd op op een manier die stress geeft. Je kunt de tweede keer opnemen, zodat je kind hoort hoeveel beter het klinkt."
+        ],
+        [
+          "Luisteren telt ook",
+          "Luisteren naar verhalen en schoolteksten bouwt woordenschat en kennis op, ook als lezen nog moeilijk is. Gebruik voorlezen voor lange huiswerkteksten en bewaar het leesoefenen voor korte stukjes."
+        ]
+      ],
+      "de": [
+        [
+          "Warum zweimal lesen hilft",
+          "Liest ein Kind einen Text noch einmal, kennt es die schweren Wörter und die Geschichte schon. Die Aufmerksamkeit kann zum flüssigen Lesen und zum Verstehen gehen. Leseempfehlungen für ältere Schülerinnen und Schüler raten zu gezielten Übungen für flüssiges Lesen, etwa denselben Abschnitt mehrmals zu lesen."
+        ],
+        [
+          "Tipps für Eltern und Lehrkräfte",
+          "Wählen Sie einen spannenden, nicht zu langen Text. Drei Runden reichen. Stoppen Sie die Zeit nicht so, dass es Stress macht. Sie können das zweite Lesen aufnehmen, damit Ihr Kind hört, wie viel besser es klingt."
+        ],
+        [
+          "Zuhören zählt auch",
+          "Geschichten und Schultexte anzuhören stärkt Wortschatz und Wissen, auch wenn Lesen noch schwerfällt. Nutzen Sie Vorlesen für lange Hausaufgabentexte und üben Sie das Lesen mit kurzen Abschnitten."
+        ]
+      ],
+      "es": [
+        [
+          "Por qué ayuda leer dos veces",
+          "Cuando un niño vuelve a leer un texto, ya conoce las palabras difíciles y la historia. Su atención puede ir a leer con fluidez y entender el sentido. Las recomendaciones de lectura para alumnos mayores aconsejan actividades pensadas para la fluidez, como leer el mismo fragmento más de una vez."
+        ],
+        [
+          "Consejos para familias y docentes",
+          "Elige un texto interesante y no demasiado largo. Tres vueltas son suficientes. No midas el tiempo de forma que cause estrés. Puedes grabar la segunda lectura para que tu hijo oiga lo bien que suena."
+        ],
+        [
+          "Escuchar también cuenta",
+          "Escuchar cuentos y textos escolares amplía el vocabulario y los conocimientos, aunque leer todavía cueste. Usa la lectura en voz alta para los textos largos de los deberes y deja la práctica de lectura para fragmentos cortos."
+        ]
+      ]
+    }
+  },
+  {
+    "slug": "homework-plan",
+    "route": "school",
+    "checklist": true,
+    "source": [
+      "CAST · Action & Expression",
+      "https://udlguidelines.cast.org/action-expression/"
+    ],
+    "en": [
+      "Plan homework in short blocks",
+      "Split homework into small blocks, start with an easy task and take short breaks in between.",
+      "A big pile of homework feels heavy. When you split it into small blocks with breaks, it is easier to start and easier to finish.",
+      "Make a plan for today",
+      [
+        "Write down every task for today on one list.",
+        "Split big tasks into blocks of about ten minutes.",
+        "Start with one easy block to get going.",
+        "Take a short break after each block and tick off what you finished."
+      ],
+      "Example: read 2 pages, do 10 sums and learn 5 spelling words. Block 1: spelling, an easy start. Break. Block 2: 5 sums. Break. Block 3: 5 sums. Block 4: reading with the reader.",
+      "Open the planner"
+    ],
+    "fr": [
+      "Organiser les devoirs en petits blocs",
+      "Découpe les devoirs en petits blocs, commence par une tâche facile et fais de courtes pauses.",
+      "Une grosse pile de devoirs paraît lourde. En la découpant en petits blocs avec des pauses, on commence plus facilement et on finit plus facilement.",
+      "Faire un plan pour aujourd’hui",
+      [
+        "Écris toutes les tâches du jour sur une seule liste.",
+        "Découpe les grosses tâches en blocs d’environ dix minutes.",
+        "Commence par un bloc facile pour te lancer.",
+        "Fais une courte pause après chaque bloc et coche ce que tu as fini."
+      ],
+      "Exemple : lire 2 pages, faire 10 calculs et apprendre 5 mots. Bloc 1 : les mots, pour bien démarrer. Pause. Bloc 2 : 5 calculs. Pause. Bloc 3 : 5 calculs. Bloc 4 : la lecture avec le lecteur.",
+      "Ouvrir le planificateur"
+    ],
+    "nl": [
+      "Plan je huiswerk in korte blokjes",
+      "Verdeel huiswerk in kleine blokjes, begin met iets makkelijks en neem korte pauzes tussendoor.",
+      "Een grote stapel huiswerk voelt zwaar. Als je hem verdeelt in kleine blokjes met pauzes, is beginnen makkelijker en afmaken ook.",
+      "Maak een plan voor vandaag",
+      [
+        "Schrijf alle taken van vandaag op één lijstje.",
+        "Verdeel grote taken in blokjes van ongeveer tien minuten.",
+        "Begin met één makkelijk blokje om op gang te komen.",
+        "Neem na elk blokje een korte pauze en vink af wat klaar is."
+      ],
+      "Voorbeeld: 2 bladzijden lezen, 10 sommen maken en 5 spellingwoorden leren. Blok 1: spelling, een makkelijke start. Pauze. Blok 2: 5 sommen. Pauze. Blok 3: 5 sommen. Blok 4: lezen met de leeshulp.",
+      "Open de planner"
+    ],
+    "de": [
+      "Hausaufgaben in kurze Blöcke einteilen",
+      "Teile die Hausaufgaben in kleine Blöcke, fang mit etwas Leichtem an und mach kurze Pausen.",
+      "Ein großer Stapel Hausaufgaben fühlt sich schwer an. In kleinen Blöcken mit Pausen fällt das Anfangen leichter und das Fertigwerden auch.",
+      "Einen Plan für heute machen",
+      [
+        "Schreib alle Aufgaben von heute auf eine Liste.",
+        "Teile große Aufgaben in Blöcke von etwa zehn Minuten.",
+        "Fang mit einem leichten Block an, um in Schwung zu kommen.",
+        "Mach nach jedem Block eine kurze Pause und hake ab, was fertig ist."
+      ],
+      "Beispiel: 2 Seiten lesen, 10 Rechenaufgaben und 5 Lernwörter. Block 1: Lernwörter als leichter Start. Pause. Block 2: 5 Aufgaben. Pause. Block 3: 5 Aufgaben. Block 4: Lesen mit der Vorlesefunktion."
+    ],
+    "es": [
+      "Organiza los deberes en bloques cortos",
+      "Divide los deberes en bloques pequeños, empieza por algo fácil y haz pausas cortas entre medias.",
+      "Un montón de deberes pesa mucho. Si lo divides en bloques pequeños con pausas, es más fácil empezar y también terminar.",
+      "Haz un plan para hoy",
+      [
+        "Escribe todas las tareas de hoy en una sola lista.",
+        "Divide las tareas grandes en bloques de unos diez minutos.",
+        "Empieza con un bloque fácil para arrancar.",
+        "Haz una pausa corta después de cada bloque y marca lo que has terminado."
+      ],
+      "Ejemplo: leer 2 páginas, hacer 10 cuentas y aprender 5 palabras. Bloque 1: las palabras, para empezar fácil. Pausa. Bloque 2: 5 cuentas. Pausa. Bloque 3: 5 cuentas. Bloque 4: la lectura con ayuda de voz."
+    ],
+    "meta": {
+      "en": "Help your child plan homework in short blocks: write every task down, start with something easy and take breaks. A calm routine for kids with dyslexia.",
+      "fr": "Aider votre enfant à organiser ses devoirs en petits blocs : tout noter, commencer par du facile, faire des pauses. Une routine calme pour enfants dyslexiques.",
+      "nl": "Help je kind huiswerk plannen in korte blokjes: schrijf alle taken op, begin met iets makkelijks en neem pauzes. Een rustige routine bij dyslexie.",
+      "de": "Hausaufgaben in kurzen Blöcken planen: alle Aufgaben aufschreiben, leicht anfangen und Pausen machen. Eine ruhige Routine für Kinder mit Legasthenie.",
+      "es": "Ayuda a tu hijo a organizar los deberes en bloques cortos: apunta todas las tareas, empieza por algo fácil y haz pausas. Una rutina tranquila con dislexia."
+    },
+    "more": {
+      "en": [
+        [
+          "Why short blocks help",
+          "Reading and writing take extra energy for many children with dyslexia. Short blocks with breaks keep that energy steady. Ticking off each block also shows progress, which makes it easier to keep going."
+        ],
+        [
+          "Tips for parents and teachers",
+          "Agree on a fixed homework time and place. Keep the list where your child can see it. Let your child choose the order of the blocks when possible. If homework takes far longer than the school expects, tell the teacher: extra time or shorter tasks can often be agreed."
+        ],
+        [
+          "What makes a good break",
+          "A break is short: drink some water, stretch or walk around. Screens often make it harder to start again, so save them for after the last block."
+        ]
+      ],
+      "fr": [
+        [
+          "Pourquoi les petits blocs aident",
+          "Lire et écrire demandent plus d’énergie à beaucoup d’enfants dyslexiques. De petits blocs avec des pauses gardent cette énergie stable. Cocher chaque bloc montre aussi les progrès, ce qui aide à continuer."
+        ],
+        [
+          "Conseils pour les parents et les enseignants",
+          "Fixez un moment et un endroit pour les devoirs. Gardez la liste bien en vue. Laissez l’enfant choisir l’ordre des blocs quand c’est possible. Si les devoirs prennent beaucoup plus de temps que prévu par l’école, dites-le à l’enseignant : un temps supplémentaire ou des tâches plus courtes peuvent souvent être convenus."
+        ],
+        [
+          "Une bonne pause",
+          "Une pause est courte : boire de l’eau, s’étirer ou marcher un peu. Les écrans rendent souvent la reprise plus difficile, gardez-les pour après le dernier bloc."
+        ]
+      ],
+      "nl": [
+        [
+          "Waarom korte blokjes helpen",
+          "Lezen en schrijven kosten veel kinderen met dyslexie extra energie. Korte blokjes met pauzes houden die energie op peil. Elk blokje afvinken laat ook vooruitgang zien, en dat maakt doorgaan makkelijker."
+        ],
+        [
+          "Tips voor ouders en leerkrachten",
+          "Spreek een vaste tijd en plek voor huiswerk af. Leg het lijstje waar je kind het kan zien. Laat je kind waar het kan zelf de volgorde van de blokjes kiezen. Kost huiswerk veel langer dan de school verwacht? Vertel het de leerkracht: vaak kun je extra tijd of kortere opdrachten afspreken."
+        ],
+        [
+          "Een goede pauze",
+          "Een pauze is kort: wat water drinken, je uitrekken of even rondlopen. Schermen maken het vaak moeilijker om weer te beginnen, dus bewaar die voor na het laatste blokje."
+        ]
+      ],
+      "de": [
+        [
+          "Warum kurze Blöcke helfen",
+          "Lesen und Schreiben kosten viele Kinder mit Legasthenie zusätzliche Kraft. Kurze Blöcke mit Pausen halten diese Kraft stabil. Jeden Block abzuhaken zeigt außerdem Fortschritt, und das macht das Weitermachen leichter."
+        ],
+        [
+          "Tipps für Eltern und Lehrkräfte",
+          "Vereinbaren Sie eine feste Zeit und einen festen Platz für Hausaufgaben. Legen Sie die Liste sichtbar hin. Lassen Sie Ihr Kind die Reihenfolge der Blöcke wählen, wenn es geht. Dauern die Hausaufgaben viel länger als die Schule erwartet, sagen Sie es der Lehrkraft: Mehr Zeit oder kürzere Aufgaben lassen sich oft vereinbaren."
+        ],
+        [
+          "Eine gute Pause",
+          "Eine Pause ist kurz: etwas Wasser trinken, sich strecken oder ein paar Schritte gehen. Bildschirme machen das Weiterarbeiten oft schwerer, also besser erst nach dem letzten Block."
+        ]
+      ],
+      "es": [
+        [
+          "Por qué ayudan los bloques cortos",
+          "Leer y escribir exigen más energía a muchos niños con dislexia. Los bloques cortos con pausas mantienen esa energía estable. Marcar cada bloque también muestra el progreso, y eso ayuda a seguir."
+        ],
+        [
+          "Consejos para familias y docentes",
+          "Acordad una hora y un lugar fijos para los deberes. Deja la lista a la vista. Si se puede, deja que tu hijo elija el orden de los bloques. Si los deberes llevan mucho más tiempo del que espera el centro, díselo al docente: a menudo se puede acordar más tiempo o tareas más cortas."
+        ],
+        [
+          "Una buena pausa",
+          "Una pausa es corta: beber agua, estirarse o caminar un poco. Las pantallas suelen hacer más difícil volver a empezar, así que mejor dejarlas para después del último bloque."
+        ]
+      ]
     }
   }
 ]

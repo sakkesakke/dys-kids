@@ -323,3 +323,6 @@ body.tint-blue .front-sheet, body.tint-white .front-sheet { background:#fffdf5; 
 .creator a { color:#174936; font-weight:650; text-underline-offset:.16em; }
 /* Start with the menu folded where app.js folds it (max-width 90rem), so the page does not jump when the script runs. */
 @media (max-width:90rem) { #menu-toggle[hidden] + #app-menu { display:none; } }
+/* Guide links in brand green instead of browser blue. */
+.guide a:not(.primary) { color:#174936; text-underline-offset:.16em; }
+.guide li > a { font-weight:650; }
