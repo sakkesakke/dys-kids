@@ -1,5 +1,7 @@
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('/sw.js').catch(console.warn);
+  navigator.serviceWorker.register('/sw.js', {updateViaCache: 'none'})
+    .then(registration => registration.update())
+    .catch(console.warn);
 }
 
 const installButton = document.querySelector('[data-install]');

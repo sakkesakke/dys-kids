@@ -282,6 +282,25 @@ body.tint-blue .front-sheet, body.tint-white .front-sheet { background:#fffdf5; 
 /* Keep the companion separate from the text in the example. */
 .front-mascot { margin:.25rem auto .65rem; }
 .homework-sample .mascot-home { margin:.25rem auto .65rem; }
+/* A focused child home: one companion and three visible routes. */
+.kid-welcome { display:grid; grid-template-columns:minmax(0,1fr) minmax(10rem,22rem); align-items:center; gap:2rem; margin:1rem 0 1.8rem; padding:clamp(1.25rem,4vw,2.7rem); border-radius:1.4rem; background:#e7efda; color:#173e2e; border:2px solid #c4d2af; }
+.kid-welcome h1 { font-size:clamp(2.2rem,5vw,3.7rem); max-width:15ch; line-height:1.12; letter-spacing:-.025em; }
+.kid-welcome img { width:100%; height:auto; max-height:22rem; object-fit:contain; }
+.kid-welcome p:not(.quest-kicker) { font-size:1.18rem; max-width:36ch; }
+.kid-welcome .kid-description { font-size:1rem!important; }
+.kid-paths { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1.1rem; margin-bottom:2rem; }
+.kid-path { padding:1.5rem; border:2px solid #aebfa6; border-radius:1.2rem; display:flex; flex-direction:column; align-items:flex-start; color:#173e2e; box-shadow:0 5px 0 #d9dfce; }
+.kid-path h2 { font-size:1.5rem; line-height:1.25; }
+.kid-path p { font-size:1rem; }
+.kid-path button { margin-top:auto; min-height:3.2rem; width:100%; text-align:left; }
+.path-play { background:#fff0c8; border-color:#d4bc80; }.path-homework { background:#e4efdf; }.path-reading { background:#e2edf2; border-color:#a7bfca; }
+.path-number { font-size:1rem; line-height:1; font-weight:800; padding:.7rem; border-radius:50%; background:#fffdf6; margin-bottom:1.25rem; border:1px solid currentColor; }
+.family-resources { margin:2rem 0; padding:1rem; border-top:1px solid #b7c5ac; }
+.family-resources summary { font-weight:700; cursor:pointer; min-height:44px; }
+.audience-tab { border-radius:2rem; font-size:.9rem; }
+@media(max-width:1440px) { #app-menu { flex-basis:100%; padding-top:1rem; } nav .brand { margin-right:auto; } }
+@media(max-width:760px) { .kid-paths { grid-template-columns:1fr; }.kid-path { display:grid; grid-template-columns:auto 1fr; column-gap:1rem; }.path-number { grid-row:1/4; }.kid-path button { grid-column:2; }.kid-welcome { grid-template-columns:1fr 9rem; gap:.7rem; }.kid-welcome h1 { font-size:2rem; } }
+@media(max-width:420px) { .kid-welcome { grid-template-columns:1fr; }.kid-welcome img { width:9rem; grid-row:1; margin:auto; }.kid-welcome h1 { max-width:none; }.audience-tab { font-size:.8rem; padding:.4rem .6rem; } }
 
 .brand { display: inline-flex; align-items: center; gap: .45rem }
 .brand img { border-radius: .45rem }

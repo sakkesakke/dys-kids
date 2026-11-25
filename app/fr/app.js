@@ -13,7 +13,7 @@ $('roomy').onclick=()=>{roomy=!roomy;applyRoom();save('roomy',roomy)};
 applyRoom();
 applyPageColor();
 $('skip').onclick=event=>{event.preventDefault();$('app').focus()};
-const compactMenu = window.matchMedia('(max-width: 50rem)');
+const compactMenu = window.matchMedia('(max-width: 90rem)');
 const menuToggle = $('menu-toggle');
 const appMenu = $('app-menu');
 function showMenu(open) {

@@ -216,7 +216,7 @@ for lang in languages:
     page = localize_html(markup, lang).replace('__LANGUAGES__', '<div class="languages">' + links + '</div>')
     page = page.replace('<button id="roomy"', resource_links(lang) + '<button id="roomy"', 1)
     page = page.replace('href="/manifest.webmanifest"', f'href="/{lang}/manifest.webmanifest"')
-    page = page.replace('</template>', field_notes(lang) + '</template>', 1)
+    page = page.replace('</template>', '<details class="family-resources"><summary>' + translate('For families and teachers', lang) + '</summary>' + field_notes(lang) + '</details></template>', 1)
     hero_install = f'<a class="front-get" href="/{lang}/install/">{install_copy[lang][0]}</a>'
     page = page.replace('data-go="homework">' + translate('Help me with this homework', lang) + '</button>',
                         'data-go="homework">' + translate('Help me with this homework', lang) + '</button> ' + hero_install, 1)
@@ -423,7 +423,20 @@ self.addEventListener('fetch', event => {{
   const url = new URL(event.request.url);
   if (event.request.method !== 'GET' || url.origin !== self.location.origin
       || !assets.includes(url.pathname)) return;
-  event.respondWith(caches.open(cacheName).then(cache =>
-    cache.match(url.pathname).then(response => response || fetch(event.request))));
+  event.respondWith((async () => {{
+    const cache = await caches.open(cacheName);
+    try {{
+      const response = await fetch(event.request, {{cache: 'no-cache'}});
+      if (response.ok) {{
+        await cache.put(url.pathname, response.clone());
+        return response;
+      }}
+      return (await cache.match(url.pathname)) || response;
+    }} catch (error) {{
+      const saved = await cache.match(url.pathname);
+      if (saved) return saved;
+      throw error;
+    }}
+  }})());
 }});
 """)

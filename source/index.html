@@ -2,32 +2,16 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Homework help for kids with dyslexia · Dys Kids</title>
 <link rel="stylesheet" href="styles.css">
 </head><body>
-<a class="skip" href="#app" id="skip">Skip to main content</a><header><nav aria-label="Main navigation"><a class="brand" href="#home"><span aria-hidden="true">d</span> DIS KIDS</a><button id="menu-toggle" aria-controls="app-menu" aria-expanded="true" hidden>Tools and language</button><div id="app-menu"><button data-go="quest">Play and learn</button><button data-go="homework">Homework help</button><button data-go="school">Read and plan</button><button data-go="math">Math practice</button><button data-go="strengths">How I learn</button><button data-go="practice">Word practice</button><button data-go="about">For families and teachers</button><button id="roomy" aria-pressed="false">Aa Reading space</button></div></nav></header>
+<a class="skip" href="#app" id="skip">Skip to main content</a><header><nav aria-label="Main navigation"><a class="brand" href="#home"><span aria-hidden="true">d</span> DIS KIDS</a><button class="audience-tab" data-go="home">For kids</button><button class="audience-tab" data-go="about">For families and teachers</button><button id="menu-toggle" aria-controls="app-menu" aria-expanded="true" hidden>Tools and language</button><div id="app-menu"><button data-go="quest">Play and learn</button><button data-go="homework">Homework help</button><button data-go="school">Read and plan</button><button data-go="math">Math practice</button><button data-go="strengths">How I learn</button><button data-go="practice">Word practice</button><button id="roomy" aria-pressed="false">Aa Reading space</button></div></nav></header>
 <main id="app" tabindex="-1"></main>
 <footer class="creator"><a href="guides/">Homework guides</a> · <a href="#about">For families and teachers</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer>
 <template id="home">
-<section class="hero homework-hero">
-  <div>
-    <h1>Homework help for kids with dyslexia.</h1>
-    <p>Hear the question, find your first step, and work through reading or math at your pace.</p>
-    <p class="mascot-hello">One small step at a time.</p>
-    <button class="primary" data-go="homework">Help me with this homework</button>
-  </div>
-  <section class="sample homework-sample" aria-label="Example homework question">
-    <img class="mascot-home" src="/dys-kids-mascot.png" alt="" width="360" height="360">
-    <strong>Try a question</strong>
-    <p>There are <mark>16 books</mark> on a shelf. A friend adds <mark>7 more</mark>.</p>
-    <p>How many books are on the shelf now?</p>
-    <button data-go="homework" data-homework-example>Try this example</button>
-  </section>
-</section>
-<section class="quest-invite"><div><p class="quest-kicker">YOUR LITTLE LEARNING ADVENTURE</p><h2>Play a number game</h2><p>Count, choose and try again. No timer, just your pace.</p><button class="primary" data-go="quest">Start the number game</button></div><div class="quest-stones" aria-hidden="true"><span>4</span><span>+</span><span>3</span><span>=</span><span>?</span></div></section>
-<h2>What would help today?</h2><div class="cards">
-<article class="card"><span class="icon" aria-hidden="true">◉</span><h3>Listen to my text</h3><p>Paste school text and hear it a little at a time.</p><button data-go="school" data-focus="reader">Open reader</button></article>
-<article class="card"><span class="icon" aria-hidden="true">☑</span><h3>Plan my homework</h3><p>Break an assignment into small steps you can tick off.</p><button data-go="school" data-focus="planner">Open planner</button></article>
-<article class="card"><span class="icon" aria-hidden="true">✧</span><h3>Find my strengths</h3><p>Try drawing, explaining, or building to learn something new.</p><button data-go="strengths">Try a strategy</button></article>
-<article class="card"><span class="icon" aria-hidden="true">Aa</span><h3>Practice a word</h3><p>Break a long word into parts and put it back together.</p><button data-go="practice">Start word practice</button></article></div>
-
+<section class="kid-welcome"><div><p class="quest-kicker">YOUR LITTLE LEARNING ADVENTURE</p><h1>What would help today?</h1><p>One small step at a time.</p><p class="kid-description">Hear the question, find your first step, and work through reading or math at your pace.</p></div><img src="/dys-kids-mascot.png" alt="" width="360" height="360"></section>
+<div class="kid-paths">
+<article class="kid-path path-play"><span class="path-number" aria-hidden="true">01</span><h2>Play a number game</h2><p>Count, choose and try again. No timer, just your pace.</p><button class="primary" data-go="quest">Start the number game</button></article>
+<article class="kid-path path-homework"><span class="path-number" aria-hidden="true">02</span><h2>Homework help</h2><p>Hear the question, find your first step, and work through reading or math at your pace.</p><button class="primary" data-go="homework">Help me with this homework</button></article>
+<article class="kid-path path-reading"><span class="path-number" aria-hidden="true">03</span><h2>Listen to my text</h2><p>Paste school text and hear it a little at a time.</p><button class="primary" data-go="school" data-focus="reader">Open reader</button></article>
+</div>
 </template>
 <template id="quest">
 <div class="quest-page"><div class="quest-intro"><div><p class="quest-kicker">YOUR LITTLE LEARNING ADVENTURE</p><h1>Play a number game</h1><p>Count, choose and try again. No timer, just your pace.</p></div><img src="/dys-kids-mascot.png" alt="" width="360" height="360"></div>
