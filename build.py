@@ -266,7 +266,7 @@ def field_notes(lang):
     blog, tips, faq = family[lang][:3]
     entries = ''.join(
         f'<li><a href="/{lang}/guides/{g["slug"]}/">{html.escape(g[lang][0])}</a>'
-        f'<p>{html.escape(g[lang][1])}</p></li>' for g in guides
+        f'<p>{html.escape(g[lang][1])}</p></li>' for g in guides[:4]
     )
     return (f'<section class="field-notes"><h2>{tips}</h2>'
             f'<p><a href="/{lang}/guides/">{blog}</a></p><ul>{entries}</ul></section>'
@@ -445,7 +445,8 @@ for lang, (_, intro, back, source_label, related, _) in guide_labels.items():
             f'<h1>{html.escape(title)}</h1><p>{html.escape(summary)}</p>'
             f'<h2>{html.escape(section)}</h2>{steps_html}<p>{html.escape(example)}</p>'
             f'{activity}'
-            f'<p>{source_label} · <a href="{html.escape(url, quote=True)}" rel="noreferrer">{html.escape(reference)}</a></p>'
+            + ''.join(f'<h2>{html.escape(head)}</h2><p>{html.escape(text)}</p>' for head, text in guide.get('more', {}).get(lang, []))
+            + f'<p>{source_label} · <a href="{html.escape(url, quote=True)}" rel="noreferrer">{html.escape(reference)}</a></p>'
             f'</article><h2>{related}</h2>' + guide_links(lang, [entry for entry in guides if entry is not guide])
         )
         write_guide_page(lang, f'guides/{guide["slug"]}/', title, guide['meta'][lang], body)
