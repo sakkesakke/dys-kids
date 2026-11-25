@@ -77,7 +77,7 @@ if extra_locales:
         'es': 'Escucha preguntas escolares, divídelas en pasos y usa una recta numérica. Ayuda con los deberes para niños con dislexia.'
     })
 
-def metadata(path, title, description, guide_suffix=None):
+def metadata(path, title, description, guide_suffix=None, faq=None):
     t = html.escape(title, quote=True)
     d = html.escape(description, quote=True)
     lines = [
@@ -108,6 +108,10 @@ def metadata(path, title, description, guide_suffix=None):
              'operatingSystem': 'Web browser', 'inLanguage': list(languages)}]}
     elif guide_suffix and guide_suffix.startswith('guides/') and guide_suffix != 'guides/':
         entity.update({'@type': 'Article', 'headline': title, 'author': {'@type': 'Person', 'name': 'Said Amghar'}})
+    elif faq:
+        entity.update({'@type': 'FAQPage', 'mainEntity': [
+            {'@type': 'Question', 'name': re.sub(r'<[^>]+>', '', q),
+             'acceptedAnswer': {'@type': 'Answer', 'text': re.sub(r'<[^>]+>', '', a)}} for q, a in faq]})
     lines.append('<script type="application/ld+json">' + json.dumps(entity, ensure_ascii=False).replace('<', '\u003c') + '</script>')
     suffix = guide_suffix or ''
     default = f'/en/{suffix}' if guide_suffix else '/'
@@ -156,22 +160,58 @@ for size in (32, 180, 192, 512):
     icon.resize((size, size), Image.Resampling.LANCZOS).save(out / f'icon-{size}.png', optimize=True)
 
 # Serve right-sized art; keep small PNG fallbacks for older installed pages.
+def open_art(filename):
+    """Open brand art. If the original PNG is damaged, reuse the last good build in app/."""
+    try:
+        with Image.open(root / 'brand' / f'Dys-Kids-{filename}.png') as image:
+            return image.convert('RGBA'), False
+    except OSError:
+        fallback = out / f'dys-kids-{filename.lower()}.webp'
+        print(f'warning: brand/Dys-Kids-{filename}.png cannot be read; using {fallback.name}. Upload a fresh original.')
+        with Image.open(fallback) as image:
+            return image.convert('RGBA'), True
+
+def clear_background(image):
+    """Make the paper background around the logo transparent; keep the paper-white book pages inside the icon."""
+    from PIL import ImageChops, ImageFilter
+    paper = Image.new('RGB', image.size, image.getpixel((2, 2))[:3])
+    distance = ImageChops.difference(image.convert('RGB'), paper).convert('L')
+    near_paper = distance.point(lambda v: 255 if v < 40 else 0)
+    outside = near_paper.copy()
+    ImageDraw.floodfill(outside, (0, 0), 128)
+    outside = outside.point(lambda v: 255 if v == 128 else 0)
+    # Letter holes (D, d) are closed shapes right of the app icon: clear those as well.
+    icon_right = int(image.width * 0.3)
+    letters = near_paper.crop((icon_right, 0, image.width, image.height))
+    outside.paste(ImageChops.lighter(outside.crop((icon_right, 0, image.width, image.height)), letters), (icon_right, 0))
+    edge = outside.filter(ImageFilter.MaxFilter(7))
+    # Soft alpha on the anti-aliased rim; full alpha for everything not touching the outside.
+    soft = distance.point(lambda v: min(255, v * 255 // 120))
+    alpha = Image.composite(soft, Image.new('L', image.size, 255), edge)
+    alpha = Image.composite(Image.new('L', image.size, 0), alpha, outside)
+    ink = Image.new('RGB', image.size, (23, 73, 54))
+    rgb = Image.composite(ink, image.convert('RGB'), edge)
+    rgb.putalpha(alpha)
+    return rgb
+
 image_sizes = {}
 for filename, width in [('Logo', 420), ('Mascot', 720), ('Friends', 900)]:
     target = 'dys-kids-' + filename.lower()
-    with Image.open(root / 'brand' / f'Dys-Kids-{filename}.png') as image:
-        image = image.convert('RGBA')
-        image.thumbnail((width, width * 2), Image.Resampling.LANCZOS)
+    image, reused = open_art(filename)
+    if filename == 'Logo':
+        image = clear_background(image)
+    image.thumbnail((width, width * 2), Image.Resampling.LANCZOS)
+    if not reused:
         image.save(out / f'{target}.webp', 'WEBP', quality=82, method=6)
-        image.save(out / f'{target}.png', optimize=True)
-        image_sizes[target] = image.size
+    image.save(out / f'{target}.png', optimize=True)
+    image_sizes[target] = image.size
 w, h = image_sizes['dys-kids-logo']
 wordmark = f'<img class="wordmark" src="/dys-kids-logo.webp" alt="Dys Kids" width="{w}" height="{h}">'
 icon.save(out / 'favicon.ico', sizes=[(16,16),(32,32),(48,48)])
 social = Image.new('RGB', (1200, 630), '#f6f3eb')
-with Image.open(root / 'brand' / 'Dys-Kids-Mascot.png') as art:
-    art = art.convert('RGBA'); art.thumbnail((450, 510), Image.Resampling.LANCZOS)
-    social.paste(art, (720, 60), art)
+art, _ = open_art('Mascot')
+art.thumbnail((450, 510), Image.Resampling.LANCZOS)
+social.paste(art, (720, 60), art)
 draw = ImageDraw.Draw(social)
 try:
     large = ImageFont.truetype('DejaVuSans-Bold.ttf', 66)
@@ -302,7 +342,7 @@ guide_labels = {
     'nl': ('Huiswerkgidsen', 'Lees- en rekenroutines voor een echte huiswerkopgave.', 'Terug naar de gidsen', 'Bron', 'Meer gidsen', 'Open Dys Kids'),
 }
 
-def write_guide_page(lang, suffix, title, description, contents):
+def write_guide_page(lang, suffix, title, description, contents, faq=None):
     path = f'/{lang}/{suffix}'
     guide_paths.append(path)
     file = out / path.strip('/') / 'index.html'
@@ -328,7 +368,7 @@ def write_guide_page(lang, suffix, title, description, contents):
     heading = html.escape(title + ' | Dys Kids')
     file.write_text(f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{heading}</title>{metadata(path, title + ' | Dys Kids', description, suffix)}
+<title>{heading}</title>{metadata(path, title + ' | Dys Kids', description, suffix, faq)}
 <link rel="stylesheet" href="/styles.css"><link rel="manifest" href="{manifest}"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-32.png" sizes="32x32"><script defer src="/install.js"></script></head>
 <body><a class="skip" href="#guide">{skip}</a>
 <header><nav><a class="brand" href="{home_url}">{wordmark}</a><div class="languages">{links}</div></nav></header>
@@ -369,6 +409,13 @@ for lang in languages:
                     f'<section><h2>{html.escape(feature_note[0])}</h2><p>{html.escape(feature_note[1])}</p></section>'
                     f'<p><a href="/{lang}/">{guide_labels[lang][5]}</a></p>')
     write_guide_page(lang, 'install/', title, description, install_body)
+guide_index_descriptions = {
+ 'en': 'Free reading and math routines for children with dyslexia. Try each short guide with a real homework question, on paper or in the Dys Kids web app.',
+ 'fr': 'Des méthodes gratuites de lecture et de maths pour les enfants dyslexiques. Essayez chaque guide court sur un vrai devoir, sur papier ou dans l’app Dys Kids.',
+ 'nl': 'Gratis lees- en rekenroutines voor kinderen met dyslexie. Probeer elke korte gids met een echte huiswerkopgave, op papier of in de webapp van Dys Kids.',
+ 'de': 'Kostenlose Lese- und Rechentipps für Kinder mit Legasthenie. Probiere jede kurze Anleitung mit einer echten Hausaufgabe aus, auf Papier oder in der App.',
+ 'es': 'Ideas gratuitas de lectura y matemáticas para niños con dislexia. Prueba cada guía corta con unos deberes reales, en papel o en la aplicación web de Dys Kids.'
+}
 faq_descriptions = {
  'en': 'Answers for children and parents about Dys Kids homework help, reading and maths tools, photo questions, installation and privacy.',
  'fr': 'Réponses pour les enfants et les parents sur les devoirs, la lecture, le calcul, les photos, l’installation et la confidentialité.',
@@ -379,9 +426,10 @@ faq_descriptions = {
 for lang, (_, intro, back, source_label, related, _) in guide_labels.items():
     heading, _, faq = family[lang][:3]
     faq_body = f'<h1>{faq}</h1>' + faq_groups(lang).replace('<h3>', '<h2>').replace('</h3>', '</h2>')
-    write_guide_page(lang, 'faq/', faq, faq_descriptions[lang], faq_body)
+    questions = [(family[lang][i], family[lang][i + 1]) for i in (5, 7, 9, 11, 14, 16)]
+    write_guide_page(lang, 'faq/', faq, faq_descriptions[lang], faq_body, questions)
     index = f'<h1>{heading}</h1><p>{intro}</p>' + guide_links(lang, guides)
-    write_guide_page(lang, 'guides/', heading, intro, index)
+    write_guide_page(lang, 'guides/', heading, guide_index_descriptions[lang], index)
     for guide in guides:
         title, description, summary, section, steps, example, *actions = guide[lang]
         activity = (f'<a class="primary start-link" href="/{lang}/#{guide["route"]}">{html.escape(actions[0])}</a>'
@@ -400,7 +448,7 @@ for lang, (_, intro, back, source_label, related, _) in guide_labels.items():
             f'<p>{source_label} · <a href="{html.escape(url, quote=True)}" rel="noreferrer">{html.escape(reference)}</a></p>'
             f'</article><h2>{related}</h2>' + guide_links(lang, [entry for entry in guides if entry is not guide])
         )
-        write_guide_page(lang, f'guides/{guide["slug"]}/', title, description, body)
+        write_guide_page(lang, f'guides/{guide["slug"]}/', title, guide['meta'][lang], body)
 
 (out / 'robots.txt').write_text('User-agent: *\nDisallow:\n' + (f'Sitemap: {origin}/sitemap.xml\n' if origin else ''))
 indexnow_key = (source / 'indexnow-key.txt').read_text().strip()
