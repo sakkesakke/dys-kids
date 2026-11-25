@@ -236,9 +236,9 @@ for lang in languages:
     entry.write_text(entry.read_text().replace('<script src="coach.js">', '<script src="/ocr-models.js"></script>\n<script src="coach.js">'))
 
 (out / 'index.html').write_text('''<!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="msvalidate.01" content="5362FF5C002484ACBDACAEB45CE456C3">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="msvalidate.01" content="5362FF5C002484ACBDACAEB45CE456C3">
 <title>Dys Kids | Homework help for kids with dyslexia</title>__ROOT_META__<link rel="stylesheet" href="/styles.css"><link rel="manifest" href="/manifest.webmanifest">
-<link rel="icon" href="/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/icon-180.png"><body class="front"><a class="skip" href="#welcome">Skip to main content</a>
+<link rel="icon" href="/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/icon-180.png"></head><body class="front"><a class="skip" href="#welcome">Skip to main content</a>
 <header class="front-header">__WORDMARK__<nav class="languages" aria-label="Navigation"><a href="/en/guides/">Blog</a><a href="/en/install/">Get the web app</a><a href="/en/faq/">FAQ</a><a href="/en/" lang="en">English</a><a href="/fr/" lang="fr">Français</a><a href="/nl/" lang="nl">Nederlands</a><a href="/de/guides/" lang="de">Deutsch · Guides</a><a href="/es/guides/" lang="es">Español · Guías</a></nav></header>
 <main id="welcome" tabindex="-1"><section class="front-intro">
 <div><h1>Homework help for kids with dyslexia</h1>
