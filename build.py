@@ -148,6 +148,7 @@ for size in (32, 180, 192, 512):
 logo = root / 'brand' / 'Dys-Kids-Logo.png'
 copyfile(logo, out / 'dys-kids-logo.png')
 copyfile(root / 'brand' / 'Dys-Kids-Mascot.png', out / 'dys-kids-mascot.png')
+copyfile(root / 'brand' / 'Dys-Kids-Friends.png', out / 'dys-kids-friends.png')
 with Image.open(logo) as logo_image:
     w, h = logo_image.size
 wordmark = f'<img class="wordmark" src="/dys-kids-logo.png" alt="Dys Kids" width="{w}" height="{h}">'
@@ -400,7 +401,7 @@ for lang in languages:
     localized = {**manifest, 'start_url': f'/{lang}/', 'lang': lang, 'description': descriptions[lang]}
     (out / lang / 'manifest.webmanifest').write_text(json.dumps(localized, ensure_ascii=False, indent=2))
 copyfile(source / 'install.js', out / 'install.js')
-assets = ['/', '/dys-kids-logo.png', '/dys-kids-mascot.png', '/ocr-models.js', '/styles.css', f'/{style_asset}', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
+assets = ['/', '/dys-kids-logo.png', '/dys-kids-mascot.png', '/dys-kids-friends.png', '/ocr-models.js', '/styles.css', f'/{style_asset}', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
 for lang in languages:
     assets.extend([f'/{lang}/', f'/{lang}/manifest.webmanifest', *(f'/{lang}/{name}' for name in ('app.js', 'math.js', 'homework.js', 'coach.js'))])
 assets.extend(guide_paths)
