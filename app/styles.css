@@ -307,6 +307,7 @@ body.tint-blue .front-sheet, body.tint-white .front-sheet { background:#fffdf5; 
 .kid-welcome h1 { font-size:clamp(2rem,4vw,3rem); margin-bottom:.6rem; }
 .kid-welcome p { margin-bottom:.5rem; }
 .learning-friends { max-width:28rem; margin:1rem auto; }
+.kid-path .front-get { color:#174936; margin-top:.7rem; text-decoration:underline; }
 
 .brand { display: inline-flex; align-items: center; gap: .45rem }
 .brand img { border-radius: .45rem }
