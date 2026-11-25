@@ -147,6 +147,7 @@ for size in (32, 180, 192, 512):
 
 logo = root / 'brand' / 'Dys-Kids-Logo.png'
 copyfile(logo, out / 'dys-kids-logo.png')
+copyfile(root / 'brand' / 'Dys-Kids-Mascot.png', out / 'dys-kids-mascot.png')
 with Image.open(logo) as logo_image:
     w, h = logo_image.size
 wordmark = f'<img class="wordmark" src="/dys-kids-logo.png" alt="Dys Kids" width="{w}" height="{h}">'
@@ -243,8 +244,9 @@ for lang in languages:
 <main id="welcome" tabindex="-1"><section class="front-intro">
 <div><h1>Homework help for kids with dyslexia</h1>
 <p>Listen to a question. Break it into steps. Show your thinking with words or numbers.</p>
-<a class="primary start-link" href="/en/#homework">Start homework help</a> <a class="front-get" href="/en/install/">Install the free web app</a></div>
+<div class="front-actions"><a class="primary start-link" href="/en/#quest">For kids: play and learn</a> <a class="front-parent" href="/en/#about">For parents and teachers</a></div><p><a class="front-get" href="/en/install/">Install the free web app</a></p></div>
 <section class="front-sheet" aria-labelledby="sample-title"><h2 id="sample-title">Try a homework question</h2>
+<img class="front-mascot" src="/dys-kids-mascot.png" alt="" width="360" height="360">
 <p>You have 16 books. A friend brings 7 more. How many now?</p>
 <details><summary>Show me one step</summary><p>Split 7 into 4 and 3. Add 4 to reach 20. Now add the last 3 books.</p></details></section></section>
 __NOTES__<p class="front-install"><a href="/en/install/">Install the free web app</a></p></main>
@@ -398,7 +400,7 @@ for lang in languages:
     localized = {**manifest, 'start_url': f'/{lang}/', 'lang': lang, 'description': descriptions[lang]}
     (out / lang / 'manifest.webmanifest').write_text(json.dumps(localized, ensure_ascii=False, indent=2))
 copyfile(source / 'install.js', out / 'install.js')
-assets = ['/', '/dys-kids-logo.png', '/ocr-models.js', '/styles.css', f'/{style_asset}', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
+assets = ['/', '/dys-kids-logo.png', '/dys-kids-mascot.png', '/ocr-models.js', '/styles.css', f'/{style_asset}', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
 for lang in languages:
     assets.extend([f'/{lang}/', f'/{lang}/manifest.webmanifest', *(f'/{lang}/{name}' for name in ('app.js', 'math.js', 'homework.js', 'coach.js'))])
 assets.extend(guide_paths)

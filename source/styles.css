@@ -248,3 +248,37 @@ body.tint-white header, body.tint-white .card, body.tint-white .panel, body.tint
 body.tint-white .reader-text, body.tint-white .math-paper, body.tint-white .word-parts li { background:#f2f2f2; }
 body.tint-blue .hero, body.tint-white .hero, body.tint-blue .front-intro, body.tint-white .front-intro { background:#174936; color:#fff; }
 body.tint-blue .front-sheet, body.tint-white .front-sheet { background:#fffdf5; color:#173c2d; }
+
+/* Learning adventure: calm surfaces, large targets and a companion outside reading text. */
+.mascot-hello { color:#eaf6d5; font-weight:700; }
+.homework-sample { position:relative; overflow:visible; }
+.mascot-home { width:clamp(7rem,18vw,11rem); height:auto; display:block; margin:-3.8rem auto .3rem; }
+.quest-invite { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2rem; align-items:center; padding:clamp(1.3rem,4vw,2.4rem); margin:2rem 0; background:#f2e1be; color:#173e2e; border:2px solid #d8bf8b; border-radius:1rem; }
+.quest-invite h2 { font-size:clamp(1.6rem,4vw,2.25rem); margin-bottom:.5rem; }
+.quest-kicker { font-size:.78rem; letter-spacing:.09em; font-weight:800; margin-bottom:.7rem; }
+.quest-stones { display:flex; align-items:center; gap:.35rem; font-size:1.4rem; font-weight:800; }
+.quest-stones span:nth-child(odd) { display:grid; place-items:center; width:3rem; height:3rem; background:#fffaf0; border:2px solid #96aa66; border-radius:.7rem; }
+.quest-page { max-width:58rem; margin:auto; }
+.quest-intro { display:grid; grid-template-columns:1fr minmax(8rem,14rem); align-items:center; gap:1rem; color:#173e2e; }
+.quest-intro h1 { font-size:clamp(2rem,5vw,3.5rem); }
+.quest-intro img { width:100%; height:auto; }
+.quest-board { background:#fffdf7; border:2px solid #b6c7a1; border-radius:1rem; padding:clamp(1.2rem,4vw,2.4rem); }
+.quest-board h2 { font-size:1.7rem; }
+.quest-board p { max-width:42rem; }
+.quest-dots { display:flex; flex-wrap:wrap; gap:1rem; margin:1rem 0; }
+.quest-dots span { display:block; background:#e7f0cf; color:#174936; border:1px solid #b5c89e; border-radius:.6rem; padding:.6rem 1rem; font-size:1.25rem; letter-spacing:.12em; }
+.quest-equation { font-size:2.25rem; font-weight:800; line-height:1.3; }
+.quest-answers { display:flex; flex-wrap:wrap; gap:.7rem; margin-bottom:1rem; }
+.quest-answers button { min-width:4.3rem; min-height:3.5rem; font-size:1.4rem; border:2px solid #52775a; background:#fff; }
+.quest-answers button:hover:not(:disabled) { background:#e4efd4; }
+#quest-feedback:not(:empty), #quest-hint-text:not(:empty) { padding:.8rem; background:#eef5df; border-left:4px solid #487254; }
+.front-sheet { position:relative; }
+.front-mascot { display:block; width:min(12rem,55%); height:auto; margin:-3.5rem auto 0; }
+.front-actions { display:flex; flex-wrap:wrap; gap:.65rem; align-items:center; }
+.front-parent { display:inline-flex; align-items:center; min-height:46px; padding:.5rem .8rem; color:#fff; font-weight:700; text-decoration:underline; text-underline-offset:.2em; }
+.front-parent:hover { color:#e4f2ce; }
+@media(max-width:680px) { .quest-invite { grid-template-columns:1fr; gap:1rem; } .quest-stones { justify-content:flex-start; } .quest-intro { grid-template-columns:1fr 7rem; } .mascot-home { margin:0 auto; } .front-mascot { margin:0 auto; } }
+@media(max-width:390px) { .quest-intro { grid-template-columns:1fr; } .quest-intro img { width:7rem; grid-row:1; } .quest-stones span:nth-child(odd) { width:2.5rem; height:2.5rem; } }
+/* Keep the companion separate from the text in the example. */
+.front-mascot { margin:.25rem auto .65rem; }
+.homework-sample .mascot-home { margin:.25rem auto .65rem; }

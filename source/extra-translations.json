@@ -1438,5 +1438,85 @@
   "This removes your saved checklist, strengths notes, reading-space setting, and page-color choice from this browser.": {
     "de": "Dadurch werden deine gespeicherte Checkliste, Stärken-Notizen, Leseabstand und Seitenfarbe aus diesem Browser gelöscht.",
     "es": "Esto elimina de este navegador tu lista guardada, notas sobre fortalezas, espacio de lectura y color de página."
+  },
+  "Play and learn": {
+    "de": "Spielen und lernen",
+    "es": "Jugar y aprender"
+  },
+  "One small step at a time.": {
+    "de": "Ein kleiner Schritt nach dem anderen.",
+    "es": "Un pequeño paso cada vez."
+  },
+  "YOUR LITTLE LEARNING ADVENTURE": {
+    "de": "DEIN KLEINES LERNABENTEUER",
+    "es": "TU PEQUEÑA AVENTURA DE APRENDIZAJE"
+  },
+  "Play a number game": {
+    "de": "Spiele ein Zahlenspiel",
+    "es": "Juega con los números"
+  },
+  "Count, choose and try again. No timer, just your pace.": {
+    "de": "Zähle, wähle und versuche es noch einmal. Ohne Zeitdruck, in deinem Tempo.",
+    "es": "Cuenta, elige y vuelve a intentarlo. Sin reloj, a tu ritmo."
+  },
+  "Start the number game": {
+    "de": "Zahlenspiel starten",
+    "es": "Empezar el juego de números"
+  },
+  "Make the sum": {
+    "de": "Rechne die Aufgabe",
+    "es": "Haz la suma"
+  },
+  "Count the dots or count on from the first number.": {
+    "de": "Zähle die Punkte oder zähle ab der ersten Zahl weiter.",
+    "es": "Cuenta los puntos o sigue contando desde el primer número."
+  },
+  "Choose an answer:": {
+    "de": "Wähle eine Antwort:",
+    "es": "Elige una respuesta:"
+  },
+  "Next challenge": {
+    "de": "Nächste Aufgabe",
+    "es": "Siguiente reto"
+  },
+  "Practice for fun. Your answers stay on this screen.": {
+    "de": "Übe zum Spaß. Deine Antworten bleiben auf diesem Bildschirm.",
+    "es": "Practica por diversión. Tus respuestas se quedan en esta pantalla."
+  },
+  "Challenge ": {
+    "de": "Aufgabe ",
+    "es": "Reto "
+  },
+  "You did it! Every small step counts.": {
+    "de": "Geschafft! Jeder kleine Schritt zählt.",
+    "es": "¡Lo conseguiste! Cada pequeño paso cuenta."
+  },
+  "Not quite yet. Count the dots and try again.": {
+    "de": "Noch nicht ganz. Zähle die Punkte und versuche es erneut.",
+    "es": "Aún no. Cuenta los puntos y vuelve a intentarlo."
+  },
+  "Start with the first number. Count on using the second group of dots.": {
+    "de": "Beginne mit der ersten Zahl. Zähle mit der zweiten Punktgruppe weiter.",
+    "es": "Empieza con el primer número. Sigue contando con el segundo grupo de puntos."
+  },
+  "You finished! You can play again whenever you like.": {
+    "de": "Fertig! Du kannst jederzeit noch einmal spielen.",
+    "es": "¡Terminaste! Puedes volver a jugar cuando quieras."
+  },
+  "Play again": {
+    "de": "Noch einmal spielen",
+    "es": "Jugar de nuevo"
+  },
+  "Voice on this device": {
+    "de": "Stimme auf diesem Gerät",
+    "es": "Voz de este dispositivo"
+  },
+  "Automatic": {
+    "de": "Automatisch",
+    "es": "Automática"
+  },
+  "Read the question": {
+    "de": "Frage vorlesen",
+    "es": "Escuchar la pregunta"
   }
 }

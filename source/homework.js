@@ -175,9 +175,12 @@ function bindHomework() {
   $('homework-next-part').onclick = () => changePart(1);
   $('homework-stop').onclick = stopAudio;
   $('homework-language').value = state.language;
+  updateVoiceChoices('homework-voice', state.language);
   $('homework-language').onchange = event => {
     stopAudio();
     state.language = event.target.value;
+    selectedVoice = '';
+    updateVoiceChoices('homework-voice', state.language);
     state.part = 0;
     showStage();
   };

@@ -35,9 +35,10 @@ menuToggle.closest('nav').addEventListener('keydown', event => {
  }
 });
 const stopAudio=()=>window.speechSynthesis?.cancel();
-async function getLocalVoice(language) {
+let selectedVoice = '';
+async function getLocalVoices(language) {
  const speech = window.speechSynthesis;
- if (!speech) return null;
+ if (!speech) return [];
  let voices = speech.getVoices();
  if (!voices.length) {
   await new Promise(resolve => {
@@ -55,15 +56,31 @@ async function getLocalVoice(language) {
  }
  const requested = language.toLowerCase();
  const local = voices.filter(voice => voice.localService === true);
- return local.find(voice => voice.lang.toLowerCase() === requested)
-  || local.find(voice => voice.lang.toLowerCase().split(/[-_]/)[0] === requested.split(/[-_]/)[0]);
+ return local.filter(voice => voice.lang.toLowerCase().split(/[-_]/)[0] === requested.split(/[-_]/)[0]);
+}
+async function getLocalVoice(language) {
+ const voices = await getLocalVoices(language);
+ return voices.find(voice => voice.voiceURI === selectedVoice) || voices.find(voice => voice.lang.toLowerCase() === language.toLowerCase()) || voices[0];
+}
+async function updateVoiceChoices(id, language) {
+ const select = $(id);
+ if (!select) return;
+ select.dataset.voiceLanguage = language;
+ const voices = await getLocalVoices(language);
+ if (!select.isConnected || select.dataset.voiceLanguage !== language) return;
+ select.replaceChildren();
+ const automatic = document.createElement('option'); automatic.value = ''; automatic.textContent = "Automática"; select.append(automatic);
+ for (const voice of voices) { const option = document.createElement('option'); option.value = voice.voiceURI; option.textContent = voice.name + ' (' + voice.lang + ')'; select.append(option); }
+ select.value = voices.some(voice => voice.voiceURI === selectedVoice) ? selectedVoice : '';
+ select.onchange = () => { selectedVoice = select.value; stopAudio(); };
 }
 function render(moveFocus = true){
  stopAudio();
  const hash=location.hash.slice(1);
- const page=['school','strengths','practice','about','math','homework'].includes(hash)?hash:'home';
+ const page=['school','strengths','practice','about','math','homework','quest'].includes(hash)?hash:'home';
  $('app').replaceChildren($(page).content.cloneNode(true));
  document.querySelectorAll('nav [data-go]').forEach(button=>{if(button.dataset.go===page)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+ if(page==='quest')bindQuest();
  if(page==='school')bindSchool();
  if(page==='strengths')bindStrengths();
  if(page==='practice')bindPractice();
@@ -156,7 +173,8 @@ function bindSchool(){
  $('prepare').onclick=prepare;
  $('example').onclick=()=>{$('language').value='es';$('text').value="El sol calienta el agua. Una parte sube al aire como vapor. El vapor se enfría y forma nubes. El agua vuelve a la Tierra como lluvia.";prepare()};
  if(pendingExample){pendingExample=false;$('example').click()}
- $('language').onchange=()=>{language=$('language').value;if(parts.length)prepare()};
+ $('language').onchange=()=>{language=$('language').value;selectedVoice='';updateVoiceChoices('reader-voice',language);if(parts.length)prepare()};
+ updateVoiceChoices('reader-voice',$('language').value);
  $('pace').onchange=()=>{pace=$('pace').value;stopAudio()};
  function applyReaderFocus(){
   $('reader').classList.toggle('focus-reader',focusedReader);
@@ -295,3 +313,30 @@ function bindPractice(){
  show();
 }
 render(Boolean(location.hash));
+
+// A small, untimed practice activity. Answers are kept only in this screen.
+function bindQuest(){
+ const rounds=[{a:4,b:3,choices:[6,7,8]},{a:6,b:2,choices:[8,7,9]},{a:5,b:4,choices:[8,9,10]}];
+ let current=0;
+ const draw=()=>{
+  const r=rounds[current];
+  $('quest-progress').textContent="Reto "+(current+1)+" de "+rounds.length;
+  $('quest-question').textContent=r.a+' + '+r.b+' = ?';
+  $('quest-dots').replaceChildren();
+  for(const n of [r.a,r.b]){const group=document.createElement('span');group.textContent='● '.repeat(n).trim();$('quest-dots').append(group)}
+  $('quest-answers').replaceChildren();
+  $('quest-feedback').textContent='';$('quest-hint-text').textContent='';$('quest-next').hidden=true;$('quest-next').textContent="Siguiente reto";
+  r.choices.forEach(value=>{const button=document.createElement('button');button.type='button';button.textContent=value;button.onclick=()=>{
+   if(value===r.a+r.b){$('quest-feedback').textContent="¡Lo conseguiste! Cada pequeño paso cuenta.";$('quest-next').hidden=false;$('quest-answers').querySelectorAll('button').forEach(b=>b.disabled=true);}
+   else $('quest-feedback').textContent="Aún no. Cuenta los puntos y vuelve a intentarlo.";
+  };$('quest-answers').append(button)});
+ };
+ $('quest-speak').onclick=async()=>{
+  const voice=await getLocalVoice(language);
+  if(!voice || !window.SpeechSynthesisUtterance){$('quest-hint-text').textContent="No hay una voz disponible en el dispositivo para este idioma. Puedes leer el texto.";return}
+  stopAudio();const speech=new SpeechSynthesisUtterance($('quest-question').textContent);speech.voice=voice;speech.lang=voice.lang;speech.rate=Number(pace);window.speechSynthesis.speak(speech);
+ };
+ $('quest-hint').onclick=()=>{$('quest-hint-text').textContent="Empieza con el primer número. Sigue contando con el segundo grupo de puntos."};
+ $('quest-next').onclick=()=>{if(current<rounds.length-1){current++;draw();$('quest-title').focus()}else{$('quest-feedback').textContent="¡Terminaste! Puedes volver a jugar cuando quieras.";$('quest-next').textContent="Jugar de nuevo";$('quest-next').onclick=()=>{current=0;draw();bindQuest()}}};
+ $('quest-title').tabIndex=-1;draw();
+}
