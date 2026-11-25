@@ -479,6 +479,8 @@ style_asset = 'styles-' + hashlib.sha256(style_content.encode('utf-8')).hexdiges
 # Keep earlier content-hashed CSS: cached HTML may still reference it.
 (out / 'styles.css').write_text(style_content)
 (out / style_asset).write_text(style_content)
+script_policy = ('<meta http-equiv="Content-Security-Policy" content="script-src \'self\' \'wasm-unsafe-eval\'; '
+                 'worker-src \'self\' blob:; object-src \'none\'; base-uri \'none\'">')
 for page in out.rglob('*.html'):
     page.write_text(page.read_text().replace('href="/styles.css"', f'href="/{style_asset}"'))
 for page in out.rglob('*.html'):
@@ -489,6 +491,10 @@ for page in out.rglob('*.html'):
         content = re.sub(pattern, lambda m: m[1] + f'width="{width}" height="{height}"', content)
     content = content.replace('class="learning-friends"', 'class="learning-friends" loading="lazy" decoding="async"')
     content = content.replace('class="mascot-home"', 'class="mascot-home" decoding="async"')
+    # The host ignores _headers, so the script rule also ships in each page. It allows only our own
+    # script files (no inline scripts), which keeps scripts the host injects into the page from running.
+    if 'http-equiv="Content-Security-Policy"' not in content:
+        content = content.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + script_policy, 1)
     page.write_text(content)
 
 manifest = {
