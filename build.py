@@ -7,7 +7,7 @@ import re
 import os
 from urllib.parse import urlsplit
 from shutil import copyfile
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFont
 
 root = Path(__file__).resolve().parent
 source = root / 'source'
@@ -92,13 +92,23 @@ def metadata(path, title, description, guide_suffix=None):
     if not origin:
         return '\n'.join(lines + ['<meta name="robots" content="noindex">'])
     url = html.escape(origin + path, quote=True)
-    image = html.escape(origin + '/dys-kids-logo.png', quote=True)
+    image = html.escape(origin + '/social-preview.webp', quote=True)
     lines += [
         f'<link rel="canonical" href="{url}">',
         f'<meta property="og:url" content="{url}">',
         f'<meta property="og:image" content="{image}">',
         f'<meta name="twitter:image" content="{image}">'
     ]
+    entity = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': title, 'description': description, 'url': origin + path}
+    if path == '/':
+        entity = {'@context': 'https://schema.org', '@graph': [
+            {'@type': 'Organization', '@id': origin + '/#organization', 'name': 'Dys Kids', 'url': origin,
+             'founder': {'@type': 'Person', 'name': 'Said Amghar'}, 'email': 'hello@dyskids.app'},
+            {'@type': 'WebApplication', 'name': 'Dys Kids', 'url': origin + '/en/', 'applicationCategory': 'EducationalApplication',
+             'operatingSystem': 'Web browser', 'inLanguage': list(languages)}]}
+    elif guide_suffix and guide_suffix.startswith('guides/') and guide_suffix != 'guides/':
+        entity.update({'@type': 'Article', 'headline': title, 'author': {'@type': 'Person', 'name': 'Said Amghar'}})
+    lines.append('<script type="application/ld+json">' + json.dumps(entity, ensure_ascii=False).replace('<', '\u003c') + '</script>')
     suffix = guide_suffix or ''
     default = f'/en/{suffix}' if guide_suffix else '/'
     editions = reading_languages if suffix.startswith(('guides/', 'faq/')) else languages
@@ -145,12 +155,34 @@ icon = Image.open(root / 'brand' / 'Dys-Kids-App-Icon.png').convert('RGB')
 for size in (32, 180, 192, 512):
     icon.resize((size, size), Image.Resampling.LANCZOS).save(out / f'icon-{size}.png', optimize=True)
 
-logo = root / 'brand' / 'Dys-Kids-Logo.png'
-copyfile(logo, out / 'dys-kids-logo.png')
-copyfile(root / 'brand' / 'Dys-Kids-Mascot.png', out / 'dys-kids-mascot.png')
-with Image.open(logo) as logo_image:
-    w, h = logo_image.size
-wordmark = f'<img class="wordmark" src="/dys-kids-logo.png" alt="Dys Kids" width="{w}" height="{h}">'
+# Serve right-sized art; keep small PNG fallbacks for older installed pages.
+image_sizes = {}
+for filename, width in [('Logo', 420), ('Mascot', 720), ('Friends', 900)]:
+    target = 'dys-kids-' + filename.lower()
+    with Image.open(root / 'brand' / f'Dys-Kids-{filename}.png') as image:
+        image = image.convert('RGBA')
+        image.thumbnail((width, width * 2), Image.Resampling.LANCZOS)
+        image.save(out / f'{target}.webp', 'WEBP', quality=82, method=6)
+        image.save(out / f'{target}.png', optimize=True)
+        image_sizes[target] = image.size
+w, h = image_sizes['dys-kids-logo']
+wordmark = f'<img class="wordmark" src="/dys-kids-logo.webp" alt="Dys Kids" width="{w}" height="{h}">'
+icon.save(out / 'favicon.ico', sizes=[(16,16),(32,32),(48,48)])
+social = Image.new('RGB', (1200, 630), '#f6f3eb')
+with Image.open(root / 'brand' / 'Dys-Kids-Mascot.png') as art:
+    art = art.convert('RGBA'); art.thumbnail((450, 510), Image.Resampling.LANCZOS)
+    social.paste(art, (720, 60), art)
+draw = ImageDraw.Draw(social)
+try:
+    large = ImageFont.truetype('DejaVuSans-Bold.ttf', 66)
+    small = ImageFont.truetype('DejaVuSans.ttf', 34)
+except OSError:
+    large = small = ImageFont.load_default()
+draw.text((65, 90), 'Dys Kids', fill='#174936', font=large)
+draw.multiline_text((65, 220), 'Homework help\nfor kids with\ndyslexia', fill='#174936', font=large, spacing=12)
+draw.text((65, 545), 'Read. Try. Learn at your pace.', fill='#174936', font=small)
+social.save(out / 'social-preview.webp', 'WEBP', quality=85)
+
 
 markup = (source / 'index.html').read_text().replace('DIS KIDS', 'Dys Kids')
 markup = markup.replace('<span aria-hidden="true">d</span> Dys Kids', wordmark)
@@ -221,6 +253,7 @@ for lang in languages:
     page = page.replace('data-go="homework">' + translate('Help me with this homework', lang) + '</button>',
                         'data-go="homework">' + translate('Help me with this homework', lang) + '</button> ' + hero_install, 1)
     home = re.search(r'<template id="home">([\s\S]*?)</template>', page)[1]
+    home = re.sub(r'<h2 class="page-title" data-page-title>(.*?)</h2>', r'<h1>\1</h1>', home, count=1)
     page = page.replace('<main id="app" tabindex="-1"></main>', '<main id="app" tabindex="-1">' + home + '</main>')
     title = re.search(r'<title>(.*?)</title>', page)[1]
     page = page.replace('</title>', '</title>\n' + metadata(f'/{lang}/', title, descriptions[lang]), 1)
@@ -255,6 +288,11 @@ __NOTES__<p class="front-install"><a href="/en/install/">Install the free web ap
 if extra_locales:
     root_page = out / 'index.html'
     root_page.write_text(root_page.read_text().replace('href="/de/guides/" lang="de">Deutsch · Guides', 'href="/de/" lang="de">Deutsch').replace('href="/es/guides/" lang="es">Español · Guías', 'href="/es/" lang="es">Español'))
+root_page = out / 'index.html'
+root_html = root_page.read_text()
+root_html = re.sub(r'(<a href="/en/" lang="en">English</a>.*?)(</nav>)',
+                   r'<details class="language-menu"><summary>Language</summary><div>\1</div></details>\2', root_html)
+root_page.write_text(root_html)
 guide_paths = []
 guide_labels = {
     'de': ('Hausaufgabenblog', 'Lese- und Rechentipps für Kinder mit Lese-Rechtschreib-Schwierigkeiten.', 'Zurück zum Blog', 'Quelle', 'Weitere Beiträge', 'Zum Hausaufgabenblog'),
@@ -331,10 +369,17 @@ for lang in languages:
                     f'<section><h2>{html.escape(feature_note[0])}</h2><p>{html.escape(feature_note[1])}</p></section>'
                     f'<p><a href="/{lang}/">{guide_labels[lang][5]}</a></p>')
     write_guide_page(lang, 'install/', title, description, install_body)
+faq_descriptions = {
+ 'en': 'Answers for children and parents about Dys Kids homework help, reading and maths tools, photo questions, installation and privacy.',
+ 'fr': 'Réponses pour les enfants et les parents sur les devoirs, la lecture, le calcul, les photos, l’installation et la confidentialité.',
+ 'nl': 'Antwoorden voor kinderen en ouders over huiswerkhulp, lezen, rekenen, foto-opgaven, de webapp installeren en privacy bij Dys Kids.',
+ 'de': 'Antworten für Kinder und Eltern zu Hausaufgabenhilfe, Lesen, Rechnen, Fotoaufgaben, Installation und Datenschutz bei Dys Kids.',
+ 'es': 'Respuestas para niños y familias sobre deberes, lectura, matemáticas, fotos de preguntas, instalación y privacidad en Dys Kids.'
+}
 for lang, (_, intro, back, source_label, related, _) in guide_labels.items():
     heading, _, faq = family[lang][:3]
     faq_body = f'<h1>{faq}</h1>' + faq_groups(lang).replace('<h3>', '<h2>').replace('</h3>', '</h2>')
-    write_guide_page(lang, 'faq/', faq, f'{faq} · Dys Kids', faq_body)
+    write_guide_page(lang, 'faq/', faq, faq_descriptions[lang], faq_body)
     index = f'<h1>{heading}</h1><p>{intro}</p>' + guide_links(lang, guides)
     write_guide_page(lang, 'guides/', heading, intro, index)
     for guide in guides:
@@ -364,7 +409,7 @@ if not re.fullmatch(r'[A-Za-z0-9-]{8,128}', indexnow_key):
 (out / f'{indexnow_key}.txt').write_text(indexnow_key)
 if origin:
     urls = ['/', *(f'/{code}/' for code in languages), *guide_paths]
-    entries = ''.join(f'<url><loc>{origin}{url}</loc></url>' for url in urls)
+    entries = ''.join(f'<url><loc>{origin}{url}</loc><lastmod>2026-11-25</lastmod></url>' for url in urls)
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + '</urlset>')
 else:
     (out / 'sitemap.xml').unlink(missing_ok=True)
@@ -382,13 +427,21 @@ style_content = (source / 'styles.css').read_text() + '''
 .creator p { margin: .3rem 0 0; }
 '''
 style_asset = 'styles-' + hashlib.sha256(style_content.encode('utf-8')).hexdigest()[:12] + '.css'
-for old_asset in out.glob('styles-*.css'):
-    if old_asset.name != style_asset:
-        old_asset.unlink()
+# Keep earlier content-hashed CSS: cached HTML may still reference it.
 (out / 'styles.css').write_text(style_content)
 (out / style_asset).write_text(style_content)
 for page in out.rglob('*.html'):
     page.write_text(page.read_text().replace('href="/styles.css"', f'href="/{style_asset}"'))
+for page in out.rglob('*.html'):
+    content = page.read_text()
+    for stem, (width, height) in image_sizes.items():
+        content = content.replace('/' + stem + '.png', '/' + stem + '.webp')
+        pattern = r'(<img[^>]+src="/' + re.escape(stem) + r'\.webp"[^>]*?)width="[0-9]+" height="[0-9]+"'
+        content = re.sub(pattern, lambda m: m[1] + f'width="{width}" height="{height}"', content)
+    content = content.replace('class="learning-friends"', 'class="learning-friends" loading="lazy" decoding="async"')
+    content = content.replace('class="mascot-home"', 'class="mascot-home" decoding="async"')
+    page.write_text(content)
+
 manifest = {
     'id': '/', 'name': 'Dys Kids', 'short_name': 'Dys Kids', 'start_url': '/', 'scope': '/',
     'display': 'standalone', 'background_color': '#f6f3eb', 'theme_color': '#174936',
@@ -400,7 +453,7 @@ for lang in languages:
     localized = {**manifest, 'start_url': f'/{lang}/', 'lang': lang, 'description': descriptions[lang]}
     (out / lang / 'manifest.webmanifest').write_text(json.dumps(localized, ensure_ascii=False, indent=2))
 copyfile(source / 'install.js', out / 'install.js')
-assets = ['/', '/dys-kids-logo.png', '/dys-kids-mascot.png', '/ocr-models.js', '/styles.css', f'/{style_asset}', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
+assets = ['/', '/dys-kids-logo.webp', '/dys-kids-mascot.webp', '/dys-kids-friends.webp', '/ocr-models.js', '/styles.css', f'/{style_asset}', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
 for lang in languages:
     assets.extend([f'/{lang}/', f'/{lang}/manifest.webmanifest', *(f'/{lang}/{name}' for name in ('app.js', 'math.js', 'homework.js', 'coach.js'))])
 assets.extend(guide_paths)

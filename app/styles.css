@@ -301,6 +301,24 @@ body.tint-blue .front-sheet, body.tint-white .front-sheet { background:#fffdf5; 
 @media(max-width:1440px) { #app-menu { flex-basis:100%; padding-top:1rem; } nav .brand { margin-right:auto; } }
 @media(max-width:760px) { .kid-paths { grid-template-columns:1fr; }.kid-path { display:grid; grid-template-columns:auto 1fr; column-gap:1rem; }.path-number { grid-row:1/4; }.kid-path button { grid-column:2; }.kid-welcome { grid-template-columns:1fr 9rem; gap:.7rem; }.kid-welcome h1 { font-size:2rem; } }
 @media(max-width:420px) { .kid-welcome { grid-template-columns:1fr; }.kid-welcome img { width:9rem; grid-row:1; margin:auto; }.kid-welcome h1 { max-width:none; }.audience-tab { font-size:.8rem; padding:.4rem .6rem; } }
+.learning-friends { display:block; width:min(100%,42rem); height:auto; margin:0 auto -1rem; }
+.kid-welcome { padding:1.4rem 2rem; margin-bottom:1.4rem; }
+.kid-welcome img { max-height:14rem; }
+.kid-welcome h1 { font-size:clamp(2rem,4vw,3rem); margin-bottom:.6rem; }
+.kid-welcome p { margin-bottom:.5rem; }
+.learning-friends { max-width:28rem; margin:1rem auto; }
+.kid-path .front-get { color:#174936; margin-top:.7rem; text-decoration:underline; }
+/* Stable card layout on phones: every item occupies the full width. */
+.path-number { display:grid; place-items:center; width:2.5rem; height:2.5rem; padding:0; flex:none; align-self:start; }
+.page-title { font-size:clamp(2.4rem,6vw,4.35rem); line-height:1.1; margin-bottom:1rem; }
+.kid-path .front-get { display:block; width:100%; color:#174936; }
+.field-notes > p > a { color:#173f30; }
+.field-notes ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:760px) { .kid-path { display:flex; flex-direction:column; }.kid-path > * { width:auto; max-width:100%; }.kid-path button { width:100%; }.kid-path .path-number { width:2.5rem; height:2.5rem; }.kid-path .front-get { width:100%; } }
+@media(max-width:540px) { .field-notes ul { grid-template-columns:1fr; } }
+.language-menu { position:relative; }.language-menu summary { min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:700; padding:.2rem .7rem; border:1px solid #6d866c; border-radius:.5rem; }
+.language-menu[open] > div { position:absolute; top:100%; right:0; min-width:12rem; padding:.7rem; background:#fffdf7; border:1px solid #617465; box-shadow:0 5px 15px #0002; z-index:5; }
+.language-menu[open] > div a { display:block; min-height:44px; }
 
 .brand { display: inline-flex; align-items: center; gap: .45rem }
 .brand img { border-radius: .45rem }
