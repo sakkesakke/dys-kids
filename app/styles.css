@@ -308,6 +308,17 @@ body.tint-blue .front-sheet, body.tint-white .front-sheet { background:#fffdf5; 
 .kid-welcome p { margin-bottom:.5rem; }
 .learning-friends { max-width:28rem; margin:1rem auto; }
 .kid-path .front-get { color:#174936; margin-top:.7rem; text-decoration:underline; }
+/* Stable card layout on phones: every item occupies the full width. */
+.path-number { display:grid; place-items:center; width:2.5rem; height:2.5rem; padding:0; flex:none; align-self:start; }
+.page-title { font-size:clamp(2.4rem,6vw,4.35rem); line-height:1.1; margin-bottom:1rem; }
+.kid-path .front-get { display:block; width:100%; color:#174936; }
+.field-notes > p > a { color:#173f30; }
+.field-notes ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:760px) { .kid-path { display:flex; flex-direction:column; }.kid-path > * { width:auto; max-width:100%; }.kid-path button { width:100%; }.kid-path .path-number { width:2.5rem; height:2.5rem; }.kid-path .front-get { width:100%; } }
+@media(max-width:540px) { .field-notes ul { grid-template-columns:1fr; } }
+.language-menu { position:relative; }.language-menu summary { min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:700; padding:.2rem .7rem; border:1px solid #6d866c; border-radius:.5rem; }
+.language-menu[open] > div { position:absolute; top:100%; right:0; min-width:12rem; padding:.7rem; background:#fffdf7; border:1px solid #617465; box-shadow:0 5px 15px #0002; z-index:5; }
+.language-menu[open] > div a { display:block; min-height:44px; }
 
 .brand { display: inline-flex; align-items: center; gap: .45rem }
 .brand img { border-radius: .45rem }

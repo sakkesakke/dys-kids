@@ -6,7 +6,7 @@
 <main id="app" tabindex="-1"></main>
 <footer class="creator"><a href="guides/">Homework guides</a> · <a href="#about">For families and teachers</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer>
 <template id="home">
-<section class="kid-welcome"><div><p class="quest-kicker">YOUR LITTLE LEARNING ADVENTURE</p><h1>What would help today?</h1><p>One small step at a time.</p><p class="kid-description">Hear the question, find your first step, and work through reading or math at your pace.</p></div><img src="/dys-kids-mascot.png" alt="" width="360" height="360"></section>
+<section class="kid-welcome"><div><p class="quest-kicker">YOUR LITTLE LEARNING ADVENTURE</p><h2 class="page-title" data-page-title>What would help today?</h2><p>One small step at a time.</p><p class="kid-description">Hear the question, find your first step, and work through reading or math at your pace.</p></div><img src="/dys-kids-mascot.png" alt="" width="360" height="360"></section>
 <div class="kid-paths">
 <article class="kid-path path-play"><span class="path-number" aria-hidden="true">01</span><h2>Play a number game</h2><p>Count, choose and try again. No timer, just your pace.</p><button class="primary" data-go="quest">Start the number game</button></article>
 <article class="kid-path path-homework"><span class="path-number" aria-hidden="true">02</span><h2>Homework help</h2><p>Hear the question, find your first step, and work through reading or math at your pace.</p><button class="primary" data-go="homework">Help me with this homework</button></article>
@@ -15,11 +15,11 @@
 <img class="learning-friends" src="/dys-kids-friends.png" alt="" width="1536" height="1024">
 </template>
 <template id="quest">
-<div class="quest-page"><div class="quest-intro"><div><p class="quest-kicker">YOUR LITTLE LEARNING ADVENTURE</p><h1>Play a number game</h1><p>Count, choose and try again. No timer, just your pace.</p></div><img src="/dys-kids-mascot.png" alt="" width="360" height="360"></div>
+<div class="quest-page"><div class="quest-intro"><div><p class="quest-kicker">YOUR LITTLE LEARNING ADVENTURE</p><h2 class="page-title" data-page-title>Play a number game</h2><p>Count, choose and try again. No timer, just your pace.</p></div><img src="/dys-kids-mascot.png" alt="" width="360" height="360"></div>
 <section class="quest-board" aria-labelledby="quest-title"><h2 id="quest-title">Make the sum</h2><p id="quest-progress"></p><p>Count the dots or count on from the first number.</p><div id="quest-dots" class="quest-dots" aria-hidden="true"></div><p id="quest-question" class="quest-equation"></p><p>Choose an answer:</p><div id="quest-answers" class="quest-answers" role="group" aria-label="Choose an answer:"></div><div class="actions"><button id="quest-speak" type="button">Read the question</button><button id="quest-hint" type="button">Give me a hint</button><button id="quest-next" type="button" hidden>Next challenge</button></div><p id="quest-feedback" role="status" aria-live="polite"></p><p id="quest-hint-text" role="status"></p><p class="muted">Practice for fun. Your answers stay on this screen.</p></section></div>
 </template>
 <template id="school">
-<h1>School tools</h1>
+<h2 class="page-title" data-page-title>School tools</h2>
 <section class="panel" id="reader"><h2 tabindex="-1">Listen to my text</h2><label for="text">Paste or type school text</label><textarea dir="auto" id="text" placeholder="Your text goes here"></textarea>
 <div class="actions"><button id="prepare" class="primary">Split into parts</button><button id="example">Try an example</button></div>
 <div id="readerOutput" hidden><div id="piece" class="reader-text" aria-live="polite"></div><div class="actions"><button id="prev">Back</button><button id="speak">Read aloud</button><button id="stop">Stop audio</button><button id="next">Next</button></div><div class="actions"><div><label for="reader-voice">Voice on this device</label><select id="reader-voice"><option value="">Automatic</option></select></div><div><label for="pace">Reading speed</label><select id="pace"><option value="0.7">Slow</option><option value="0.85" selected>Steady</option><option value="1">Normal</option></select></div><div><label for="language">Text language</label><select id="language"><option value="en">English</option><option value="fr">French</option><option value="ar">Arabic</option><option value="nl">Dutch</option><option value="de">German</option><option value="es">Spanish</option></select></div></div><button id="focusMode" aria-pressed="false">Larger reading line</button></div><p id="readingStatus" role="status" class="muted"></p>
@@ -32,12 +32,12 @@
 <section class="panel" id="planner"><h2 tabindex="-1">Plan my homework</h2><form id="planForm"><label for="assignment">What is your assignment?</label><input id="assignment" type="text" autocomplete="off" required maxlength="180" placeholder="Example: Write about the water cycle"><div class="actions"><button class="primary">Make my checklist</button></div></form><div id="plan"></div><form id="stepForm" hidden><label for="step">Add your own step</label><input id="step" type="text" autocomplete="off" required maxlength="180"><div class="actions"><button>Add step</button></div></form><p class="muted">Your checklist stays in this browser.</p></section>
 </template>
 <template id="strengths">
-<h1>My strengths</h1><p>Pick something you enjoy. Try using it on a school topic.</p>
+<h2 class="page-title" data-page-title>My strengths</h2><p>Pick something you enjoy. Try using it on a school topic.</p>
 <section class="panel"><h2>Try a learning strategy</h2><div class="actions" id="strategies"><button data-strategy="Draw it">Draw it</button><button data-strategy="Say it">Say it</button><button data-strategy="Build it">Build it</button></div><p id="tip" aria-live="polite"></p><form id="reflection"><label for="note">What helped you learn?</label><textarea id="note" required maxlength="450" placeholder="Example: Drawing the water cycle helped me remember the steps."></textarea><div class="actions"><button class="primary">Save what worked</button></div></form><p id="noteStatus" role="status" class="muted"></p></section>
 <section class="panel"><h2>What works for me</h2><div id="notes"></div><p class="muted">Your notes stay in this browser.</p></section>
 </template>
 <template id="practice">
-<h1>Word practice</h1><section class="panel"><h2>Read the parts</h2><p>Join the parts to make a word. For example, foot · ball makes football.</p><p class="muted">A short word-building activity—not a full reading lesson. Ask your teacher about word breaks you are unsure of.</p><p id="practiceParts" class="reader-text"></p><p id="practiceHint"></p>
+<h2 class="page-title" data-page-title>Word practice</h2><section class="panel"><h2>Read the parts</h2><p>Join the parts to make a word. For example, foot · ball makes football.</p><p class="muted">A short word-building activity—not a full reading lesson. Ask your teacher about word breaks you are unsure of.</p><p id="practiceParts" class="reader-text"></p><p id="practiceHint"></p>
 <form id="practiceForm"><label for="practiceAnswer">Type the whole word</label><input id="practiceAnswer" type="text" autocomplete="off" spellcheck="false" autocapitalize="none"><div class="actions"><button class="primary">Check my word</button><button id="showWord" type="button">Show the word</button><button id="nextWord" type="button">Next word</button></div></form><p id="practiceStatus" role="status"></p></section>
 <section class="panel">
 <h2>Build a word from parts</h2>
@@ -52,7 +52,7 @@
 </section>
 </template>
 <template id="about">
-<h1>For families and teachers</h1><section class="panel"><h2>Using Dys Kids</h2><p>Start with a task your child already needs to do. Let them choose what helps, such as hearing instructions, using a checklist, or explaining an idea aloud.</p><p>The reader supports access to school text. Word Practice offers a short English activity to try alongside teaching and support from school.</p><h2>What the coach does</h2><p>The coach gives written prompts to help a learner choose a next step. It is not an AI tutor and does not grade homework. Some separate practice activities check answers to their own questions. Dys Kids does not diagnose or treat dyslexia or dyscalculia.</p><h2>Choose a page color</h2><label for="page-color">Choose the page color</label><select id="page-color"><option value="cream">Warm cream</option><option value="blue">Soft blue</option><option value="white">White</option></select><p>Try each color and keep the one that feels easiest to read. This preference is saved on this browser.</p><h2>Privacy on this device</h2>
+<h2 class="page-title" data-page-title>For families and teachers</h2><section class="panel"><h2>Using Dys Kids</h2><p>Start with a task your child already needs to do. Let them choose what helps, such as hearing instructions, using a checklist, or explaining an idea aloud.</p><p>The reader supports access to school text. Word Practice offers a short English activity to try alongside teaching and support from school.</p><h2>What the coach does</h2><p>The coach gives written prompts to help a learner choose a next step. It is not an AI tutor and does not grade homework. Some separate practice activities check answers to their own questions. Dys Kids does not diagnose or treat dyslexia or dyscalculia.</p><h2>Choose a page color</h2><label for="page-color">Choose the page color</label><select id="page-color"><option value="cream">Warm cream</option><option value="blue">Soft blue</option><option value="white">White</option></select><p>Try each color and keep the one that feels easiest to read. This preference is saved on this browser.</p><h2>Privacy on this device</h2>
 <p>Homework text and photos are processed in the browser. The planner, strengths notes, reading-space setting, and page-color choice are stored in this browser. You can remove them in your browser’s site settings.</p>
 <p>Read-aloud uses on-device voices when available. The app uses your device’s fonts and includes no ads or tracking scripts. The host may receive your IP address when it serves these pages.</p>
 <h2>Saved on this browser</h2>
@@ -64,7 +64,7 @@
 <p id="localDataStatus" role="status"></p></section>
 </template>
 <template id="math">
-<h1>Math practice</h1>
+<h2 class="page-title" data-page-title>Math practice</h2>
 <p>See the steps. Work at your own pace.</p>
 <p class="muted scope-note">Starter activities for basic addition and subtraction, including number-line stories and two-digit addition. This is not a complete maths course or a dyscalculia assessment.</p>
 <nav class="math-nav" aria-label="Math activities">
@@ -137,7 +137,7 @@
 </section>
 </template>
 <template id="homework">
-<h1>Help me with this homework</h1>
+<h2 class="page-title" data-page-title>Help me with this homework</h2>
 <ol class="homework-steps" aria-label="Homework steps">
   <li>Read</li><li>Understand</li><li>Work it out</li>
 </ol>
