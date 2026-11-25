@@ -68,7 +68,14 @@
         "Explica con tus palabras qué le ocurre al agua."
       ],
       "Una respuesta posible: El sol calienta el agua del charco y parte de ella se evapora."
-    ]
+    ],
+    "meta": {
+      "en": "A short reading routine for children with dyslexia: read or listen, find the topic, then say the main idea of a paragraph in one clear sentence.",
+      "fr": "Une routine de lecture courte pour les enfants dyslexiques : lire ou écouter, trouver le sujet, puis dire l’idée principale d’un paragraphe en une phrase.",
+      "nl": "Een korte leesroutine voor kinderen met dyslexie: lees of luister, zoek het onderwerp en zeg de hoofdgedachte van een alinea in één duidelijke zin.",
+      "de": "Eine kurze Leseroutine für Kinder mit Legasthenie: lesen oder zuhören, das Thema finden und den Hauptgedanken eines Absatzes in einem Satz sagen.",
+      "es": "Una rutina de lectura corta para niños con dislexia: lee o escucha, encuentra el tema y di la idea principal de un párrafo en una sola frase clara."
+    }
   },
   {
     "slug": "long-words",
@@ -139,7 +146,14 @@
         "Junta las partes y lee girasol. ¿Qué planta es?"
       ],
       "Ahora prueba con paraguas. Lee para y luego aguas. Vuelve a leer la palabra completa."
-    ]
+    ],
+    "meta": {
+      "en": "Help a child with dyslexia read long words: split them into meaningful parts, read each part, then join them. With a worked example and a free word tool.",
+      "fr": "Aider un enfant dyslexique à lire les mots longs : découper en parties qui ont du sens, lire chaque partie, puis les assembler. Avec un exemple et un outil.",
+      "nl": "Help je kind met dyslexie lange woorden lezen: knip ze in betekenisvolle stukjes, lees elk stukje en plak ze samen. Met voorbeeld en gratis woordtool.",
+      "de": "Lange Wörter lesen bei Legasthenie: Teile das Wort in sinnvolle Teile, lies jeden Teil und setze sie wieder zusammen. Mit Beispiel und kostenlosem Wort-Tool.",
+      "es": "Ayuda a un niño con dislexia a leer palabras largas: divídelas en partes con sentido, lee cada parte y júntalas. Con un ejemplo y una herramienta gratuita."
+    }
   },
   {
     "slug": "word-problems",
@@ -210,7 +224,14 @@
         "Avanza 3 más. ¿Tiene sentido avanzar en esta historia?"
       ],
       "Llegas al 23. Ahora hay más libros que al principio."
-    ]
+    ],
+    "meta": {
+      "en": "Start a math word problem step by step: find the known facts, name the question, and draw a first jump on a number line. Made for kids with dyslexia.",
+      "fr": "Commencer un problème de maths pas à pas : repérer les données et la question, puis faire un premier saut sur une droite numérique. Pour enfants dyslexiques.",
+      "nl": "Begin stap voor stap aan een verhaalsom: haal de feiten en de vraag eruit en zet een eerste sprong op de getallenlijn. Gemaakt voor kinderen met dyslexie.",
+      "de": "Eine Rechengeschichte Schritt für Schritt lösen: Fakten und Frage finden, dann den ersten Sprung auf dem Zahlenstrahl zeichnen. Für Kinder mit Legasthenie.",
+      "es": "Empieza un problema de matemáticas paso a paso: busca los datos y la pregunta, y dibuja el primer salto en una recta numérica. Pensado para niños con dislexia."
+    }
   },
   {
     "slug": "one-instruction-at-a-time",
@@ -282,6 +303,13 @@
       ],
       "Vuelve a leer la instrucción. ¿Has hecho las tres cosas?"
     ],
-    "checklist": true
+    "checklist": true,
+    "meta": {
+      "en": "Turn a long homework instruction into a short checklist: find each action word and tick off one task at a time. A calm routine for kids with dyslexia.",
+      "fr": "Transformer une longue consigne en petite liste : repérer chaque verbe d’action et cocher une tâche à la fois. Une routine calme pour les enfants dyslexiques.",
+      "nl": "Maak van een lange huiswerkopdracht een kort lijstje: zoek de werkwoorden en vink één taak tegelijk af. Een rustige routine voor kinderen met dyslexie.",
+      "de": "Aus einer langen Hausaufgabe wird eine kurze Liste: Finde jedes Tätigkeitswort und hake einen Schritt nach dem anderen ab. Ruhige Hilfe bei Legasthenie.",
+      "es": "Convierte una instrucción larga en una lista corta: busca cada verbo de acción y marca una tarea cada vez. Una rutina tranquila para niños con dislexia."
+    }
   }
 ]

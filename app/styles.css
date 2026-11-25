@@ -319,6 +319,10 @@ body.tint-blue .front-sheet, body.tint-white .front-sheet { background:#fffdf5; 
 .language-menu { position:relative; }.language-menu summary { min-height:44px; display:flex; align-items:center; cursor:pointer; font-weight:700; padding:.2rem .7rem; border:1px solid #6d866c; border-radius:.5rem; }
 .language-menu[open] > div { position:absolute; top:100%; right:0; min-width:12rem; padding:.7rem; background:#fffdf7; border:1px solid #617465; box-shadow:0 5px 15px #0002; z-index:5; }
 .language-menu[open] > div a { display:block; min-height:44px; }
+/* Footer links in brand green instead of browser blue. */
+.creator a { color:#174936; font-weight:650; text-underline-offset:.16em; }
+/* Start with the menu folded where app.js folds it (max-width 90rem), so the page does not jump when the script runs. */
+@media (max-width:90rem) { #menu-toggle[hidden] + #app-menu { display:none; } }
 
 .brand { display: inline-flex; align-items: center; gap: .45rem }
 .brand img { border-radius: .45rem }
