@@ -1,0 +1,4 @@
+app/
+source/*.js
+source/translations.tsv
+# The translation build matches single-quoted messages; migrate and test before formatting scripts.

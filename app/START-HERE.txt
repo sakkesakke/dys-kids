@@ -1,6 +1,0 @@
-Dys Kids — created by Said Amghar
-
-Dit ZIP-bestand bevat de webappbestanden, geen Android APK.
-Gebruik de app via https://dyskids.app/ en installeer deze via je browser.
-Voor eigen hosting: publiceer de bestanden op een HTTPS-webserver.
-Rechtstreeks openen van index.html ondersteunt mogelijk niet alle functies.
