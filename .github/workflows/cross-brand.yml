@@ -1,0 +1,32 @@
+name: Cross-brand build and link checks
+on:
+  push:
+    branches: [seo/cross-brand-links]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the existing five-language site
+        run: python3 -m pip install --disable-pip-version-check Pillow==13.0.0
+      - name: Validate source and generated links
+        env:
+          DYS_KIDS_PUBLIC_ORIGIN: https://dyskids.app
+        run: |
+          python3 build.py
+          python3 tools/audit_static.py
+          python3 tools/check_cross_brand.py
+      - name: Export generated text for the review branch
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64, json
+          files = sorted(Path('app').rglob('*.html')) + [Path('app/sw.js'), Path('app/sitemap.xml'), Path('app/ecosystem.css')]
+          for path in files:
+              print('CROSS_BUILD_FILE=' + json.dumps({'path': str(path), 'base64': base64.b64encode(path.read_bytes()).decode()}))
+          PY
