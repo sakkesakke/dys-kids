@@ -391,6 +391,7 @@
   },
   {
     "slug": "one-instruction-at-a-time",
+    "page_title": {"en":"Turn homework instructions into a checklist | DysKids"},
     "route": "school",
     "source": [
       "CAST · Action & Expression",
@@ -461,7 +462,7 @@
     ],
     "checklist": true,
     "meta": {
-      "en": "Turn a long homework instruction into a short checklist: find each action word and tick off one task at a time. A calm routine for kids with dyslexia.",
+      "en": "Turn a long homework instruction into clear steps. Try a worked example, keep important details and use the DysKids blank instruction checklist.",
       "fr": "Transformer une longue consigne en petite liste : repérer chaque verbe d’action et cocher une tâche à la fois. Une routine calme pour les enfants dyslexiques.",
       "nl": "Maak van een lange huiswerkopdracht een kort lijstje: zoek de werkwoorden en vink één taak tegelijk af. Een rustige routine voor kinderen met dyslexie.",
       "de": "Aus einer langen Hausaufgabe wird eine kurze Liste: Finde jedes Tätigkeitswort und hake einen Schritt nach dem anderen ab. Ruhige Hilfe bei Legasthenie.",
