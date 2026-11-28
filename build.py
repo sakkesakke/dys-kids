@@ -272,10 +272,24 @@ def field_notes(lang):
             f'<p><a href="/{lang}/guides/">{blog}</a></p><ul>{entries}</ul></section>'
             f'<section class="family-faq"><h2>{faq}</h2>{faq_groups(lang)}</section>')
 
+ecosystem_copy = json.loads((source / 'ecosystem-copy.json').read_text())
+
+def ecosystem_links(lang):
+    product, projects, *_ = ecosystem_copy[lang]
+    return (f'<a href="https://brainmode.dyskids.app/" rel="noreferrer">{html.escape(product)}</a>'
+            f'<a href="/ecosystem/" lang="en">{html.escape(projects)}</a>')
+
+def ecosystem_context(lang):
+    _, _, _, heading, before, anchor, after = ecosystem_copy[lang]
+    return (f'<aside class="related-project"><h2>{html.escape(heading)}</h2>'
+            f'<p>{html.escape(before)}<a href="https://brainmode.dyskids.app/" rel="noreferrer">'
+            f'{html.escape(anchor)}</a>{html.escape(after)}</p></aside>')
+
 def resource_links(lang):
     copy = install_copy[lang]
     return (f'<div class="resource-links"><a href="/{lang}/guides/">{copy[10]}</a>'
-            f'<a href="/{lang}/faq/">{family[lang][2]}</a><a href="/{lang}/install/">{copy[0]}</a></div>')
+            f'<a href="/{lang}/faq/">{family[lang][2]}</a><a href="/{lang}/install/">{copy[0]}</a>'
+            + ecosystem_links(lang) + '</div>')
 
 for lang in languages:
     directory = out / lang
@@ -286,6 +300,7 @@ for lang in languages:
         + f'>{label}</a>' for code, label in languages.items()
     )
     page = localize_html(markup, lang).replace('__LANGUAGES__', '<div class="languages">' + links + '</div>')
+    page = page.replace('__ECOSYSTEM_FOOTER__', '<div class="resource-links">' + ecosystem_links(lang) + '</div>')
     page = page.replace('<button id="roomy"', resource_links(lang) + '<button id="roomy"', 1)
     page = page.replace('href="/manifest.webmanifest"', f'href="/{lang}/manifest.webmanifest"')
     page = page.replace('</template>', '<details class="family-resources"><summary>' + translate('For families and teachers', lang) + '</summary>' + field_notes(lang) + '</details></template>', 1)
@@ -313,7 +328,7 @@ for lang in languages:
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="msvalidate.01" content="5362FF5C002484ACBDACAEB45CE456C3">
 <title>Dys Kids | Homework help for kids with dyslexia</title>__ROOT_META__<link rel="stylesheet" href="/styles.css"><link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/icon-180.png"></head><body class="front"><a class="skip" href="#welcome">Skip to main content</a>
-<header class="front-header">__WORDMARK__<nav class="languages" aria-label="Navigation"><a href="/en/guides/">Blog</a><a href="/en/install/">Get the web app</a><a href="/en/faq/">FAQ</a><a href="/en/" lang="en">English</a><a href="/fr/" lang="fr">Français</a><a href="/nl/" lang="nl">Nederlands</a><a href="/de/guides/" lang="de">Deutsch · Guides</a><a href="/es/guides/" lang="es">Español · Guías</a></nav></header>
+<header class="front-header">__WORDMARK__<nav class="languages" aria-label="Navigation"><a href="/en/guides/">Blog</a><a href="/en/install/">Get the web app</a><a href="/en/faq/">FAQ</a><a href="https://brainmode.dyskids.app/" rel="noreferrer">BrainMode reading preferences</a><a href="/ecosystem/">Our projects</a><a href="/en/" lang="en">English</a><a href="/fr/" lang="fr">Français</a><a href="/nl/" lang="nl">Nederlands</a><a href="/de/guides/" lang="de">Deutsch · Guides</a><a href="/es/guides/" lang="es">Español · Guías</a></nav></header>
 <main id="welcome" tabindex="-1"><section class="front-intro">
 <div><h1>Homework help for kids with dyslexia</h1>
 <p>Listen to a question. Break it into steps. Show your thinking with words or numbers.</p>
@@ -323,7 +338,7 @@ for lang in languages:
 <p>You have 16 books. A friend brings 7 more. How many now?</p>
 <details><summary>Show me one step</summary><p>Split 7 into 4 and 3. Add 4 to reach 20. Now add the last 3 books.</p></details></section></section>
 __NOTES__<p class="front-install"><a href="/en/install/">Install the free web app</a></p></main>
-<footer class="creator"><a href="/en/faq/">Family and privacy information</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer><script src="/install.js"></script></body></html>
+<footer class="creator"><div class="resource-links"><a href="https://brainmode.dyskids.app/" rel="noreferrer">BrainMode reading preferences</a><a href="/ecosystem/">Our projects</a></div><a href="/en/faq/">Family and privacy information</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer><script src="/install.js"></script></body></html>
 '''.replace('__NOTES__', field_notes('en')).replace('__WORDMARK__', wordmark).replace('__ROOT_META__', metadata('/', 'Dys Kids | Homework help for kids with dyslexia', descriptions['en'])))
 if extra_locales:
     root_page = out / 'index.html'
@@ -371,7 +386,7 @@ def write_guide_page(lang, suffix, title, description, contents, faq=None):
 <title>{heading}</title>{metadata(path, title + ' | Dys Kids', description, suffix, faq)}
 <link rel="stylesheet" href="/styles.css"><link rel="manifest" href="{manifest}"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-32.png" sizes="32x32"><script defer src="/install.js"></script></head>
 <body><a class="skip" href="#guide">{skip}</a>
-<header><nav><a class="brand" href="{home_url}">{wordmark}</a><div class="languages">{links}</div></nav></header>
+<header><nav><a class="brand" href="{home_url}">{wordmark}</a><div class="languages">{links}</div><div class="resource-links">{ecosystem_links(lang)}</div></nav></header>
 <main id="guide" tabindex="-1" class="guide">{contents}</main>
 <footer class="creator">{resources}<a href="{home_url}">{label}</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>{credit}</p></footer></body></html>
 """)
@@ -447,9 +462,19 @@ for lang, (_, intro, back, source_label, related, _) in guide_labels.items():
             f'{activity}'
             + ''.join(f'<h2>{html.escape(head)}</h2><p>{html.escape(text)}</p>' for head, text in guide.get('more', {}).get(lang, []))
             + f'<p>{source_label} · <a href="{html.escape(url, quote=True)}" rel="noreferrer">{html.escape(reference)}</a></p>'
-            f'</article><h2>{related}</h2>' + guide_links(lang, [entry for entry in guides if entry is not guide])
+            f'</article>' + (ecosystem_context(lang) if guide['slug'] == 'main-idea' else '')
+            + f'<h2>{related}</h2>' + guide_links(lang, [entry for entry in guides if entry is not guide])
         )
         write_guide_page(lang, f'guides/{guide["slug"]}/', title, guide['meta'][lang], body)
+
+ecosystem_title = 'DysKids and BrainMode | Projects by Said Amghar'
+ecosystem_description = 'Explore DysKids homework tools and BrainMode website reading preferences: two separate projects created and owned by Said Amghar.'
+ecosystem_meta = re.sub(r'<link rel="alternate"[^>]+>\n?', '', metadata('/ecosystem/', ecosystem_title, ecosystem_description))
+ecosystem_page = (source / 'ecosystem.html').read_text().replace('__ECOSYSTEM_METADATA__', ecosystem_meta).replace('__STYLE_ASSET__', 'styles.css')
+(out / 'ecosystem').mkdir(exist_ok=True)
+(out / 'ecosystem/index.html').write_text(ecosystem_page)
+guide_paths.append('/ecosystem/')
+copyfile(source / 'ecosystem.css', out / 'ecosystem.css')
 
 (out / 'robots.txt').write_text('User-agent: *\nDisallow:\n' + (f'Sitemap: {origin}/sitemap.xml\n' if origin else ''))
 indexnow_key = (source / 'indexnow-key.txt').read_text().strip()
@@ -458,7 +483,7 @@ if not re.fullmatch(r'[A-Za-z0-9-]{8,128}', indexnow_key):
 (out / f'{indexnow_key}.txt').write_text(indexnow_key)
 if origin:
     urls = ['/', *(f'/{code}/' for code in languages), *guide_paths]
-    entries = ''.join(f'<url><loc>{origin}{url}</loc><lastmod>2026-11-25</lastmod></url>' for url in urls)
+    entries = ''.join(f'<url><loc>{origin}{url}</loc><lastmod>{"2026-11-28" if url == "/ecosystem/" else "2026-11-25"}</lastmod></url>' for url in urls)
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + '</urlset>')
 else:
     (out / 'sitemap.xml').unlink(missing_ok=True)
@@ -512,6 +537,7 @@ assets = ['/', '/dys-kids-logo.webp', '/dys-kids-mascot.webp', '/dys-kids-friend
 for lang in languages:
     assets.extend([f'/{lang}/', f'/{lang}/manifest.webmanifest', *(f'/{lang}/{name}' for name in ('app.js', 'math.js', 'homework.js', 'coach.js'))])
 assets.extend(guide_paths)
+assets.append('/ecosystem.css')
 digest = hashlib.sha256()
 for url in assets:
     path = out / url.lstrip('/')
