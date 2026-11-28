@@ -380,10 +380,12 @@ def write_guide_page(lang, suffix, title, description, contents, faq=None):
             'de': ('Zum Inhalt', 'Erstellt von und im Eigentum von Said Amghar. © 2026 Said Amghar. Alle Rechte vorbehalten.'),
             'es': ('Saltar al contenido', 'Creado por y propiedad de Said Amghar. © 2026 Said Amghar. Todos los derechos reservados.')
         }[lang]
+    practice_style = ('<link rel="stylesheet" href="/instruction-practice.css">'
+                      if 'id="practice-sheet"' in contents else '')
     heading = html.escape(title + ' | Dys Kids')
     file.write_text(f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{heading}</title>{metadata(path, title + ' | Dys Kids', description, suffix, faq)}
+<title>{heading}</title>{metadata(path, title + ' | Dys Kids', description, suffix, faq)}{practice_style}
 <link rel="stylesheet" href="/styles.css"><link rel="manifest" href="{manifest}"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-32.png" sizes="32x32"><script defer src="/install.js"></script></head>
 <body><a class="skip" href="#guide">{skip}</a>
 <header><nav><a class="brand" href="{home_url}">{wordmark}</a><div class="languages">{links}</div><div class="resource-links">{ecosystem_links(lang)}</div></nav></header>
@@ -460,6 +462,8 @@ for lang, (_, intro, back, source_label, related, _) in guide_labels.items():
             f'<h1>{html.escape(title)}</h1><p>{html.escape(summary)}</p>'
             f'<h2>{html.escape(section)}</h2>{steps_html}<p>{html.escape(example)}</p>'
             f'{activity}'
+            + ((source / 'instruction-practice.en.html').read_text()
+               if lang == 'en' and guide['slug'] == 'one-instruction-at-a-time' else '')
             + ''.join(f'<h2>{html.escape(head)}</h2><p>{html.escape(text)}</p>' for head, text in guide.get('more', {}).get(lang, []))
             + f'<p>{source_label} · <a href="{html.escape(url, quote=True)}" rel="noreferrer">{html.escape(reference)}</a></p>'
             f'</article>' + (ecosystem_context(lang) if guide['slug'] == 'main-idea' else '')
@@ -533,10 +537,12 @@ for lang in languages:
     localized = {**manifest, 'start_url': f'/{lang}/', 'lang': lang, 'description': descriptions[lang]}
     (out / lang / 'manifest.webmanifest').write_text(json.dumps(localized, ensure_ascii=False, indent=2))
 copyfile(source / 'install.js', out / 'install.js')
+copyfile(source / 'instruction-practice.css', out / 'instruction-practice.css')
 assets = ['/', '/dys-kids-logo.webp', '/dys-kids-mascot.webp', '/dys-kids-friends.webp', '/ocr-models.js', '/styles.css', f'/{style_asset}', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
 for lang in languages:
     assets.extend([f'/{lang}/', f'/{lang}/manifest.webmanifest', *(f'/{lang}/{name}' for name in ('app.js', 'math.js', 'homework.js', 'coach.js'))])
 assets.extend(guide_paths)
+assets.append('/instruction-practice.css')
 assets.append('/ecosystem.css')
 digest = hashlib.sha256()
 for url in assets:

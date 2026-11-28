@@ -1,0 +1,30 @@
+name: Instruction guide build
+on:
+  push:
+    branches: [growth/instruction-practice-sheet]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install the existing image-build dependency
+        run: python3 -m pip install --disable-pip-version-check Pillow==13.0.0
+      - name: Build all five language editions
+        env:
+          DYS_KIDS_PUBLIC_ORIGIN: https://dyskids.app
+        run: |
+          python3 build.py
+          python3 - <<'PY'
+          from pathlib import Path
+          import base64, json
+          page = Path('app/en/guides/one-instruction-at-a-time/index.html').read_text()
+          assert 'id="practice-sheet"' in page
+          assert '/instruction-practice.css' in page
+          assert '/instruction-practice.css' in Path('app/sw.js').read_text()
+          print('GUIDE_BUILD_OUTPUT=' + json.dumps({name: base64.b64encode(Path(name).read_bytes()).decode() for name in ['app/en/guides/one-instruction-at-a-time/index.html', 'app/sw.js']}))
+          PY

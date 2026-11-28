@@ -1,0 +1,24 @@
+.instruction-practice, .instruction-sheet { margin-block: 2rem; }
+.instruction-sheet { border: 2px solid #174936; border-radius: .75rem; padding: clamp(1rem, 4vw, 2rem); }
+.sheet-brand { color: #174936; font-weight: 700; }
+.blank-steps { list-style: none; padding: 0; }
+.blank-steps li { margin-block: 1rem; break-inside: avoid; }
+.paper-box { display: inline-block; width: 1.1rem; height: 1.1rem; border: 2px solid currentColor; vertical-align: middle; margin-inline-end: .6rem; }
+.writing-space { height: 2rem; border-bottom: 1px solid #526259; }
+.original-space { height: 5rem; background: repeating-linear-gradient(transparent, transparent calc(2.5rem - 1px), #526259 2.5rem); }
+.sheet-credit { font-size: .875rem; overflow-wrap: anywhere; }
+@media print {
+  @page { margin: 14mm; }
+  body { background: white !important; color: black !important; font: 12pt/1.35 Arial, sans-serif; }
+  body > :not(main), main.guide > :not(article), article > :not(#practice-sheet) { display: none !important; }
+  main.guide, main.guide article { display: block; max-width: none; margin: 0; padding: 0; border: 0; }
+  #practice-sheet { display: block; border: 0; border-radius: 0; padding: 0; margin: 0; }
+  #practice-sheet h2 { font-size: 20pt; margin-block: .4rem 1rem; }
+  #practice-sheet h3 { font-size: 13pt; margin-block: 1rem .5rem; }
+  .print-help { display: none; }
+  .sheet-brand, .sheet-credit { color: black; }
+  .blank-steps li { margin-block: .7rem; }
+  .writing-space { height: 1.4rem; }
+  .original-space { height: 4rem; }
+  .sheet-credit { margin-top: 1rem; font-size: 9pt; }
+}
