@@ -1,4 +1,4 @@
-"""Build the three static language editions into app/. Run from any directory."""
+"""Build the static language editions into app/. Run from any directory."""
 from pathlib import Path
 import hashlib
 import html
@@ -548,3 +548,4 @@ self.addEventListener('fetch', event => {{
   }})());
 }});
 """)
+
