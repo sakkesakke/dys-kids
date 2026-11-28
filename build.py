@@ -357,7 +357,7 @@ guide_labels = {
     'nl': ('Huiswerkgidsen', 'Lees- en rekenroutines voor een echte huiswerkopgave.', 'Terug naar de gidsen', 'Bron', 'Meer gidsen', 'Open Dys Kids'),
 }
 
-def write_guide_page(lang, suffix, title, description, contents, faq=None):
+def write_guide_page(lang, suffix, title, description, contents, faq=None, page_title=None):
     path = f'/{lang}/{suffix}'
     guide_paths.append(path)
     file = out / path.strip('/') / 'index.html'
@@ -382,10 +382,11 @@ def write_guide_page(lang, suffix, title, description, contents, faq=None):
         }[lang]
     practice_style = ('<link rel="stylesheet" href="/instruction-practice.css">'
                       if 'id="practice-sheet"' in contents else '')
-    heading = html.escape(title + ' | Dys Kids')
+    document_title = page_title or title + ' | Dys Kids'
+    heading = html.escape(document_title)
     file.write_text(f"""<!doctype html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{heading}</title>{metadata(path, title + ' | Dys Kids', description, suffix, faq)}{practice_style}
+<title>{heading}</title>{metadata(path, document_title, description, suffix, faq)}{practice_style}
 <link rel="stylesheet" href="/styles.css"><link rel="manifest" href="{manifest}"><link rel="apple-touch-icon" href="/icon-180.png"><link rel="icon" href="/icon-32.png" sizes="32x32"><script defer src="/install.js"></script></head>
 <body><a class="skip" href="#guide">{skip}</a>
 <header><nav><a class="brand" href="{home_url}">{wordmark}</a><div class="languages">{links}</div><div class="resource-links">{ecosystem_links(lang)}</div></nav></header>
@@ -469,7 +470,19 @@ for lang, (_, intro, back, source_label, related, _) in guide_labels.items():
             f'</article>' + (ecosystem_context(lang) if guide['slug'] == 'main-idea' else '')
             + f'<h2>{related}</h2>' + guide_links(lang, [entry for entry in guides if entry is not guide])
         )
-        write_guide_page(lang, f'guides/{guide["slug"]}/', title, guide['meta'][lang], body)
+        if lang == 'en' and guide['slug'] == 'one-instruction-at-a-time':
+            # This English editorial copy preserves the generated activity and worksheet.
+            original_activity = (
+                f'<section class="instruction-practice"><h2>{html.escape(section)}</h2>'
+                f'<p>{html.escape(summary)}</p>{steps_html}<p>{html.escape(example)}</p>{activity}</section>'
+            )
+            article_copy = (source / 'instruction-guide.en.html').read_text()
+            article_copy = article_copy.replace('__ORIGINAL_ACTIVITY__', original_activity)
+            article_copy = article_copy.replace('__PRACTICE_SHEET__', (source / 'instruction-practice.en.html').read_text())
+            body = (f'<p><a href="/{lang}/guides/">{back}</a></p>' + article_copy
+                    + f'<h2>{related}</h2>' + guide_links(lang, [entry for entry in guides if entry is not guide]))
+        write_guide_page(lang, f'guides/{guide["slug"]}/', title, guide['meta'][lang], body,
+                         page_title=guide.get('page_title', {}).get(lang))
 
 ecosystem_title = 'DysKids and BrainMode | Projects by Said Amghar'
 ecosystem_description = 'Explore DysKids homework tools and BrainMode website reading preferences: two separate projects created and owned by Said Amghar.'
