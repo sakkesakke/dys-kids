@@ -3,7 +3,6 @@ from pathlib import Path
 import gzip
 import hashlib
 import json
-import struct
 
 root = Path(__file__).resolve().parents[1]
 images = []
@@ -19,10 +18,12 @@ for folder in ('app', 'brand'):
         try:
             from PIL import Image
             with Image.open(path) as image:
+                image.verify()
+            with Image.open(path) as image:
                 row.update({'dimensions': list(image.size),
                             'metadata_keys': sorted(image.info.keys()),
                             'exif_tag_ids': sorted(image.getexif().keys())})
-                image.verify()
+                image.load()
             row['decodes'] = True
         except Exception as error:
             row['decodes'] = False
@@ -34,9 +35,17 @@ for path in sorted((root / 'app/ocr').glob('*.traineddata.gz')):
     content = path.read_bytes()
     decoded = gzip.decompress(content)
     flags = content[3]
+    offset = 10
+    if flags & 4:
+        offset += 2 + int.from_bytes(content[offset:offset + 2], 'little')
+    filename_is_expected = None
+    if flags & 8:
+        name = content[offset:content.index(b'\0', offset)].decode('utf-8', errors='replace')
+        filename_is_expected = name == path.name[:-3]
     models.append({'path': str(path.relative_to(root)), 'compressed_bytes': len(content),
                    'decoded_bytes': len(decoded), 'sha256': hashlib.sha256(content).hexdigest(),
                    'gzip_filename_present': bool(flags & 8), 'gzip_comment_present': bool(flags & 16),
+                   'gzip_filename_is_expected_model_name': filename_is_expected,
                    'archive_integrity': 'passed'})
 print('ASSET_AUDIT=' + json.dumps({'images': images, 'models': models}, sort_keys=True))
 if len(models) != 5:
