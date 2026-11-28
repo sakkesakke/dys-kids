@@ -65,3 +65,7 @@ These are single lab runs of the existing production homepages, not before/after
 Live console inspection found browser-extension errors only, not an application error in the inspected states. DysKids number-game progression worked. Full registration, confirmation email, login/logout and password-recovery delivery tests remain incomplete; they need a working test inbox and user-entered credentials. A WordPress installation, screen-reader review, physical-device checks, OCR/photo functionality and printed-paper output remain to be verified. No claim that every existing feature passed end-to-end testing is made.
 
 This branch is review-only. No production publication or merge occurred. Revert the cleanup commit to undo it. No database migration is involved. Additional expenditure: EUR 0.
+
+## Verified CI result
+
+Full-history Gitleaks and the 61-page static SEO check passed for commit c6d9ffb877d2e6b21468df545b98239969ffb741: https://github.com/sakkesakke/dys-kids/actions/runs/46123055921. No private-credential finding was reported under default rules. This is a scanner result, not a guarantee that no secret can exist.
