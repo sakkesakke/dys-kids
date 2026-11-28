@@ -20,7 +20,7 @@
 
 No child-facing JS, CSS, HTML, artwork, manifests or OCR licenses are changed by this cleanup. Existing storage keys and historic content-hashed CSS remain for installed/cached clients. Automatic formatting or purging would risk translations or saved-client compatibility, so no unverified dead-code deletion was made.
 
-The separate English instruction worksheet is PR 9 and is not included in this branch. Its original-art rebuild, printed output and educational review remain open before publication.
+The separate English instruction worksheet is PR 9 and is not included in this branch. Its full original-art/five-language rebuild passed in PR 9; printed output and educational review remain open before publication.
 
 ## Tool selection and supply-chain checks
 
@@ -46,7 +46,7 @@ Registry metadata matched the official npm repositories/licenses for installed t
 
 ## Scope and remaining verification
 
-The current main trees contain 163 DysKids files and 20 BrainMode files. All 161 original text files were retrieved and checked against Git blob IDs. The large OCR WASM wrapper was retrieved from the live site and matched its Git blob ID. Fourteen image paths (12 distinct binary files) were inspected: no EXIF tags; no author, location or personal metadata was observed. Two large original source images (brand icon/logo) could not be retrieved through the connected GitHub file interface. Five compressed OCR model files could not be downloaded in this environment (HTTP 403); their inventoried Git IDs and notices were retained. No claim of inspecting those seven binaries is made.
+The current main trees contain 163 DysKids files and 20 BrainMode files. All 161 original text files were retrieved and checked against Git blob IDs. The large OCR WASM wrapper was retrieved from the live site and matched its Git blob ID. Fourteen image paths (12 distinct binary files) were inspected: no EXIF tags; no author, location or personal metadata was observed. Those seven files were initially unavailable locally. The complete-checkout CI audit then inspected both original images and all five OCR archives. All 16 image paths decode and verify; all five model archives decompress with intact CRCs. No EXIF tags were found. The English gzip filename is the expected model filename; other models have no filename/comment metadata. Authenticity markers in the original app icon and logo were detected and preserved. Their signatures were not cryptographically validated.
 
 The initial 1,243 per-file ESLint messages for DysKids were configuration artifacts: separate classic scripts share bindings. After linting each edition as its actual combined script scope, with the OCR binding and browser Event declared, the source plus five editions had zero messages under the selected correctness rules. They were not fixed by removing working code.
 
@@ -69,3 +69,9 @@ This branch is review-only. No production publication or merge occurred. Revert 
 ## Verified CI result
 
 Full-history Gitleaks and the 61-page static SEO check passed for commit c6d9ffb877d2e6b21468df545b98239969ffb741: https://github.com/sakkesakke/dys-kids/actions/runs/46123055921. No private-credential finding was reported under default rules. This is a scanner result, not a guarantee that no secret can exist.
+
+## Complete-checkout asset audit and security follow-up
+
+The local binary retrieval gap is closed by CI: https://github.com/sakkesakke/dys-kids/actions/runs/46123650307 (implementation d8496ee57cc156a0758f6a1a04132df96a05cb1c). All 16 image paths pass stream verification and pixel decoding; no EXIF tags found. Five OCR archives pass decompression/CRC checks. The English archive contains only the expected model filename. Original icon/logo contain authenticity markers; these are retained and their cryptographic authenticity has not been independently validated. The initial asset-auditor verify-order error was corrected before accepting the result. No image or OCR bytes were modified.
+
+Read-only live BrainMode database checks confirmed RLS on accounts and sites; anon SELECT/INSERT/UPDATE privileges are false on both. Existing authenticated ownership SELECT and site DELETE policies use auth.uid(). No rows, credentials, grants, policies or schema were changed. These checks are not a substitute for the pending test-inbox auth journey.
