@@ -49,7 +49,15 @@ function inspectPlanner() {
   const findings = [];
 
   if (root.scrollWidth > root.clientWidth + tolerance) {
-    findings.push(`Page is ${root.scrollWidth - root.clientWidth} px wider than the viewport.`);
+    const rightEdge = root.clientWidth;
+    const overflow = [...document.querySelectorAll("header *, main *, footer *")]
+      .map(element => ({ element, box: element.getBoundingClientRect() }))
+      .filter(({ box }) => box.width > 0 && box.right > rightEdge + tolerance)
+      .sort((left, right) => right.box.right - left.box.right)
+      .slice(0, 3)
+      .map(({ element }) => element.id ? `#${element.id}` : `${element.localName}.${[...element.classList].join(".")}`);
+    const detail = overflow.length ? ` Affected elements: ${overflow.join(", ")}.` : "";
+    findings.push(`Page is ${root.scrollWidth - root.clientWidth} px wider than the viewport.${detail}`);
   }
 
   const controls = planner.querySelectorAll("input[type=text], label, button");
@@ -71,7 +79,7 @@ function inspectPlanner() {
     );
     if (!textFits) findings.push(`Text extends outside its control: ${name}.`);
   }
-  return { fontSize: Number.parseFloat(getComputedStyle(planner).fontSize), findings };
+  return findings;
 }
 
 async function check(browser, origin, locale, width, roomy) {
@@ -104,7 +112,13 @@ async function check(browser, origin, locale, width, roomy) {
     await planner.waitFor({ state: "visible" });
 
     const initialSize = await planner.evaluate(element => Number.parseFloat(getComputedStyle(element).fontSize));
-    if (roomy) await roomyControl.click();
+    if (roomy) {
+      const menu = page.locator("#menu-toggle");
+      const openMenu = !(await roomyControl.isVisible());
+      if (openMenu) await menu.click();
+      await roomyControl.click();
+      if (openMenu) await menu.click();
+    }
     assert.equal(await roomyControl.getAttribute("aria-pressed"), String(roomy), "Wrong reading mode.");
     const expectedSize = await planner.evaluate(element => Number.parseFloat(getComputedStyle(element).fontSize));
     if (roomy) assert(expectedSize > initialSize, "The larger-text control did not enlarge the planner text.");
@@ -119,9 +133,9 @@ async function check(browser, origin, locale, width, roomy) {
     assert(await task.isChecked(), "The added step could not be checked off.");
     result.checks.push("Created a checklist, added a step, and marked it done.");
 
-    const layout = await page.evaluate(inspectPlanner);
-    result.failures.push(...layout.findings);
-    if (!layout.findings.length) result.checks.push("The page fits and planner labels and controls fit their boxes.");
+    const layoutFindings = await page.evaluate(inspectPlanner);
+    result.failures.push(...layoutFindings);
+    if (!layoutFindings.length) result.checks.push("The page fits and planner labels and controls fit their boxes.");
 
     await planner.screenshot({ path: join(report, image), animations: "disabled" });
     result.image = image;
