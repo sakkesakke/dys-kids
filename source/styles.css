@@ -311,7 +311,8 @@ body.tint-blue .front-sheet, body.tint-white .front-sheet { background:#fffdf5; 
 .kid-path .front-get { color:#174936; margin-top:.7rem; text-decoration:underline; }
 /* Stable card layout on phones: every item occupies the full width. */
 .path-number { display:grid; place-items:center; width:2.5rem; height:2.5rem; padding:0; flex:none; align-self:start; }
-.page-title { font-size:clamp(2.4rem,6vw,4.35rem); line-height:1.1; margin-bottom:1rem; }
+.page-title { font-size:clamp(2.4rem,6vw,4.35rem); line-height:1.1; margin-bottom:1rem; overflow-wrap:anywhere; }
+@media (max-width:400px) { .page-title { font-size:clamp(1.9rem,10vw,2.4rem); } }
 .kid-path .front-get { display:block; width:100%; color:#174936; }
 .field-notes > p > a { color:#173f30; }
 .field-notes ul { grid-template-columns:repeat(2,minmax(0,1fr)); }
