@@ -23,3 +23,19 @@ Without a public origin, generated pages deliberately contain `noindex`. Do not 
 - See `docs/cleanup-audit.md` for the current audit scope, measurements and remaining checks.
 
 No analytics or new runtime dependency is required by this cleanup.
+
+## Planner readability check
+
+On a pull request that changes the app or its build, open **Checks → DysKids planner readability**. Download the **dyskids-planner-readability** artifact from the workflow summary, unzip it and open `index.html` beside its screenshots. The workflow can also be started manually from **Actions** once it is on the default branch.
+
+The check uses fresh Chromium sessions at 320 and 390 CSS pixels. It runs the French and Dutch planners with the default display and the app’s larger-text mode. It creates a fictional assignment, adds and ticks a step, reloads the app, and checks the planner for horizontal overflow and labels that extend outside their controls. It exercises this route and these settings only.
+
+For a local run, build the app first, then run:
+
+```sh
+npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.58.2
+npx playwright install --only-shell chromium
+node tools/check_planner_readability.cjs
+```
+
+Open `audit-results/planner-readability/index.html` to compare the results and screenshots. Each test context uses sample text, browser-local data, and the loopback server.
