@@ -1,0 +1,43 @@
+name: DysKids planner readability
+
+on:
+  pull_request:
+    paths:
+      - 'source/**'
+      - 'app/**'
+      - 'build.py'
+      - 'tools/check_planner_readability.cjs'
+      - '.github/workflows/planner-readability.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  planner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Build the app
+        env:
+          DYS_KIDS_PUBLIC_ORIGIN: https://dyskids.app
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow==13.0.0
+          python3 build.py
+      - name: Install the test browser
+        run: |
+          npm install --no-save --package-lock=false --no-audit --no-fund playwright@1.58.2
+          npx playwright install --with-deps --only-shell chromium
+      - name: Check the French and Dutch planners
+        run: node tools/check_planner_readability.cjs
+      - name: Save the planner report
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: dyskids-planner-readability
+          path: audit-results/planner-readability
+          if-no-files-found: warn
+          retention-days: 14
