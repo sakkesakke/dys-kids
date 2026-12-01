@@ -52,7 +52,11 @@ function inspectPlanner() {
     const rightEdge = root.clientWidth;
     const overflow = [...document.querySelectorAll("header *, main *, footer *")]
       .map(element => ({ element, box: element.getBoundingClientRect() }))
-      .filter(({ box }) => box.width > 0 && box.right > rightEdge + tolerance)
+      .filter(({ element, box }) => {
+        const contentRight = box.left + element.scrollWidth;
+        return box.width > 0 && Math.max(box.right, contentRight) > rightEdge + tolerance &&
+          !element.matches("input, textarea, select") && getComputedStyle(element).overflowX === "visible";
+      })
       .sort((left, right) => right.box.right - left.box.right)
       .slice(0, 3)
       .map(({ element }) => element.id ? `#${element.id}` : `${element.localName}.${[...element.classList].join(".")}`);
@@ -60,13 +64,14 @@ function inspectPlanner() {
     findings.push(`Page is ${root.scrollWidth - root.clientWidth} px wider than the viewport.${detail}`);
   }
 
-  const controls = planner.querySelectorAll("input[type=text], label, button");
+  const controls = document.querySelectorAll("#planner input[type=text], #planner label, #planner button, nav .audience-tab, #menu-toggle");
   for (const control of controls) {
     const box = control.getBoundingClientRect();
     if (!box.width || !box.height) continue;
     const name = control.textContent.trim() || control.labels?.[0]?.textContent.trim() || control.id;
-    if (box.left < bounds.left - tolerance || box.right > bounds.right + tolerance) {
-      findings.push(`Outside the planner: ${name}.`);
+    const container = planner.contains(control) ? bounds : { left: 0, right: root.clientWidth };
+    if (box.left < container.left - tolerance || box.right > container.right + tolerance) {
+      findings.push(`Outside its layout: ${name}.`);
       continue;
     }
 
@@ -135,7 +140,7 @@ async function check(browser, origin, locale, width, roomy) {
 
     const layoutFindings = await page.evaluate(inspectPlanner);
     result.failures.push(...layoutFindings);
-    if (!layoutFindings.length) result.checks.push("The page fits and planner labels and controls fit their boxes.");
+    if (!layoutFindings.length) result.checks.push("The page fits and the planner and mobile navigation controls fit their boxes.");
 
     await planner.screenshot({ path: join(report, image), animations: "disabled" });
     result.image = image;
