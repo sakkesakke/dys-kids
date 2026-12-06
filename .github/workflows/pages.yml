@@ -1,0 +1,70 @@
+name: Publish DysKids to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Install image build dependency
+        run: python -m pip install --disable-pip-version-check Pillow==13.0.0
+      - name: Build the production site
+        env:
+          DYS_KIDS_PUBLIC_ORIGIN: https://dyskids.app
+        run: python build.py
+      - name: Validate production output
+        run: |
+          python tools/audit_static.py
+          python tools/check_cross_brand.py
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          root = Path('app')
+          pages = list(root.rglob('*.html'))
+          assert pages, 'No HTML pages generated'
+          for page in pages:
+              text = page.read_text()
+              assert 'noindex' not in text.lower(), f'{page}: noindex'
+              footer = re.search(r'<footer\b.*?</footer>', text, re.S)
+              assert footer and 'href="https://www.linkedin.com/in/amghar-said-67a95a22/"' in footer.group(), f'{page}: missing creator link'
+          print(f'Validated {len(pages)} HTML pages and {sum(p.is_file() for p in root.rglob("*"))} public files')
+          PY
+      - name: Upload only public site files
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: app
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4
