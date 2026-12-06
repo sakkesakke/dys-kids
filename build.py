@@ -521,6 +521,7 @@ style_asset = 'styles-' + hashlib.sha256(style_content.encode('utf-8')).hexdiges
 # Keep earlier content-hashed CSS: cached HTML may still reference it.
 (out / 'styles.css').write_text(style_content)
 (out / style_asset).write_text(style_content)
+creator_profile = 'https://www.linkedin.com/in/amghar-said-67a95a22/'
 script_policy = ('<meta http-equiv="Content-Security-Policy" content="script-src \'self\' \'wasm-unsafe-eval\'; '
                  'worker-src \'self\' blob:; object-src \'none\'; base-uri \'none\'">')
 for page in out.rglob('*.html'):
@@ -537,6 +538,10 @@ for page in out.rglob('*.html'):
     # script files (no inline scripts), which keeps scripts the host injects into the page from running.
     if 'http-equiv="Content-Security-Policy"' not in content:
         content = content.replace('<meta charset="utf-8">', '<meta charset="utf-8">' + script_policy, 1)
+    # The creator's name in each footer credit links to his LinkedIn profile.
+    content = re.sub(r'(<footer class="creator">.*?<p>)([^<]*?)Said Amghar',
+                     lambda m: m[1] + m[2] + f'<a href="{creator_profile}" rel="me noreferrer">Said Amghar</a>',
+                     content, count=1, flags=re.S)
     page.write_text(content)
 
 manifest = {
