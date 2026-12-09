@@ -77,7 +77,7 @@ async function updateVoiceChoices(id, language) {
 function render(moveFocus = true){
  window.stopLearning?.();
  stopAudio();
- const hash=location.hash.slice(1);
+ const hash=location.hash.slice(1).split('/')[0];
  const page=['school','strengths','practice','about','math','homework','quest','readinglab','numberlab','resources'].includes(hash)?hash:'home';
  $('app').replaceChildren($(page).content.cloneNode(true));
  const title = $('app').querySelector('[data-page-title]');

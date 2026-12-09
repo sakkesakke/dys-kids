@@ -289,7 +289,7 @@ def resource_links(lang):
     copy = install_copy[lang]
     return (f'<div class="resource-links"><a href="/{lang}/guides/">{copy[10]}</a>'
             f'<a href="/{lang}/faq/">{family[lang][2]}</a><a href="/{lang}/install/">{copy[0]}</a>'
-            + ecosystem_links(lang) + '</div>')
+            + f'<a href="/{lang}/reading-workshop/">{learning_content[lang]["ui"]["reading"]}</a><a href="/{lang}/number-workshop/">{learning_content[lang]["ui"]["numbers"]}</a>' + ecosystem_links(lang) + '</div>')
 
 learning_content = json.loads((source / 'learning-content.json').read_text())
 
@@ -317,7 +317,7 @@ for lang in languages:
     page = page.replace('__LEARNING_NAV__', ''.join(f'<button data-go="{route}">{html.escape(ui[label])}</button>' for route, label in [('readinglab', 'reading'), ('numberlab', 'numbers'), ('resources', 'resources')]))
     page = page.replace('__LEARNING_PRIVACY__', '<p class="learning-privacy">' + html.escape(ui['recordInfo']) + '</p>')
     (directory / 'learning-data.js').write_text('const learningContent = ' + json.dumps(learning_content[lang], ensure_ascii=False).replace('<', '\\u003c') + ';\n')
-    page = page.replace('__ECOSYSTEM_FOOTER__', '<div class="resource-links">' + ecosystem_links(lang) + '</div>')
+    page = page.replace('__ECOSYSTEM_FOOTER__', '<div class="resource-links">' + f'<a href="/{lang}/reading-workshop/">{learning_content[lang]["ui"]["reading"]}</a><a href="/{lang}/number-workshop/">{learning_content[lang]["ui"]["numbers"]}</a>' + ecosystem_links(lang) + '</div>')
     page = page.replace('<button id="roomy"', resource_links(lang) + '<button id="roomy"', 1)
     page = page.replace('href="/manifest.webmanifest"', f'href="/{lang}/manifest.webmanifest"')
     page = page.replace('</template>', '<details class="family-resources"><summary>' + translate('For families and teachers', lang) + '</summary>' + field_notes(lang) + '</details></template>', 1)
@@ -350,7 +350,7 @@ for lang in languages:
 __ROOT_LEARNING_START__<section class="welcome-demo" aria-labelledby="sample-title"><div><h2 id="sample-title">Big question?<br>Start with one small step.</h2><p>Try an example together. A hint helps your child find a way forward.</p><a class="text-link" href="/en/#homework">Try homework help</a></div><div class="sample-work"><p class="sample-question">You have <strong>16 books</strong>. A friend brings <strong>7 more</strong>. How many now?</p><details><summary>Show me one step</summary><p>Split 7 into 4 and 3. Add 4 to reach 20. Now add the last 3 books.</p><div class="sample-sum" aria-label="16 plus 4 equals 20. Then add 3."><span>16</span><span>+ 4</span><strong>20</strong><span>+ 3</span></div><a href="/en/#homework">Try your own question</a></details></div></section>
 <section class="parent-welcome"><div><h2>A little less stuck.<br>A little more together.</h2><p>For parents and teachers: start with what your child needs today. Let them choose to listen, break a task into steps, or explore numbers.</p><div class="front-actions"><a class="primary start-link" href="/en/#about">For parents and teachers</a><a class="text-link" href="/en/faq/">How DysKids works</a></div></div><ul><li><strong>Space to try</strong><span>No countdowns or pressure to keep a streak.</span></li><li><strong>Practical support</strong><span>Read-aloud, checklists and visual maths tools.</span></li><li><strong>Clear expectations</strong><span>A support tool alongside teaching. No diagnosis or treatment.</span></li></ul></section>
 __NOTES__<section class="take-along"><div><h2>A little help, ready when you are.</h2><p>Add DysKids to your phone or tablet.</p></div><a class="primary start-link" href="/en/install/">Install the free web app</a></section></main>
-<footer class="creator"><div class="resource-links"><a href="https://brainmode.dyskids.app/" rel="noreferrer">BrainMode reading preferences</a><a href="/ecosystem/">Our projects</a></div><a href="/en/faq/">Family and privacy information</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer><script src="/install.js"></script></body></html>
+<footer class="creator"><div class="resource-links"><a href="https://brainmode.dyskids.app/" rel="noreferrer">BrainMode reading preferences</a><a href="/ecosystem/">Our projects</a></div><a href="/en/reading-workshop/">Reading workshop</a> · <a href="/en/number-workshop/">Number workshop</a> · <a href="/en/faq/">Family and privacy information</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer><script src="/install.js"></script></body></html>
 '''.replace('__ROOT_LEARNING_START__', learning_start('en', links=True)).replace('__NOTES__', field_notes('en')).replace('__WORDMARK__', wordmark).replace('__ROOT_META__', metadata('/', 'Dys Kids | Homework help for kids with dyslexia', descriptions['en'])))
 if extra_locales:
     root_page = out / 'index.html'
@@ -394,6 +394,8 @@ def write_guide_page(lang, suffix, title, description, contents, faq=None, page_
         }[lang]
     practice_style = ('<link rel="stylesheet" href="/instruction-practice.css">'
                       if 'id="practice-sheet"' in contents else '')
+    if 'class="skill-page"' in contents:
+        practice_style += '<link rel="stylesheet" href="/skill-pages.css"><script defer src="/print-sheet.js"></script>'
     document_title = page_title or title + ' | Dys Kids'
     heading = html.escape(document_title)
     file.write_text(f"""<!doctype html>
@@ -505,6 +507,12 @@ ecosystem_page = (source / 'ecosystem.html').read_text().replace('__ECOSYSTEM_ME
 guide_paths.append('/ecosystem/')
 copyfile(source / 'ecosystem.css', out / 'ecosystem.css')
 
+skill_namespace = {}
+exec((source / 'skill-pages.py').read_text(), skill_namespace)
+skill_namespace['build_skill_pages'](write_guide_page, languages)
+for filename in ('skill-pages.css', 'print-sheet.js'):
+    copyfile(source / filename, out / filename)
+
 (out / 'robots.txt').write_text('User-agent: *\nDisallow:\n' + (f'Sitemap: {origin}/sitemap.xml\n' if origin else ''))
 indexnow_key = (source / 'indexnow-key.txt').read_text().strip()
 if not re.fullmatch(r'[A-Za-z0-9-]{8,128}', indexnow_key):
@@ -512,7 +520,7 @@ if not re.fullmatch(r'[A-Za-z0-9-]{8,128}', indexnow_key):
 (out / f'{indexnow_key}.txt').write_text(indexnow_key)
 if origin:
     urls = ['/', *(f'/{code}/' for code in languages), *guide_paths]
-    entries = ''.join(f'<url><loc>{origin}{url}</loc><lastmod>{"2026-11-28" if url == "/ecosystem/" else "2026-11-25"}</lastmod></url>' for url in urls)
+    entries = ''.join(f'<url><loc>{origin}{url}</loc><lastmod>{"2026-11-28" if url == "/ecosystem/" else "2026-12-09" if any(url.endswith("/" + slug + "/") for slug in skill_namespace["SLUGS"]) else "2026-11-25"}</lastmod></url>' for url in urls)
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + '</urlset>')
 else:
     (out / 'sitemap.xml').unlink(missing_ok=True)
@@ -573,6 +581,7 @@ assets = ['/learning.js', *(f'/{code}/learning-data.js' for code in languages), 
 for lang in languages:
     assets.extend([f'/{lang}/', f'/{lang}/manifest.webmanifest', *(f'/{lang}/{name}' for name in ('app.js', 'math.js', 'homework.js', 'coach.js'))])
 assets.extend(guide_paths)
+assets.extend(['/skill-pages.css', '/print-sheet.js'])
 assets.append('/instruction-practice.css')
 assets.append('/ecosystem.css')
 digest = hashlib.sha256()

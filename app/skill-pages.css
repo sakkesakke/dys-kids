@@ -1,0 +1,12 @@
+.skill-page { max-width: 52rem; margin-inline: auto; }
+.skill-page h1 { max-width: 24ch; text-wrap: balance; }
+.skill-page li { margin-block: .8rem; }
+.skill-page .actions { align-items: center; gap: 1rem; }
+.skill-example { background: #edf5ef; border-left: .3rem solid #23614a; padding: 1rem 1.4rem; margin-block: 2rem; border-radius: .4rem; }
+.skill-example h2 { margin-top: 0; }
+.paper-frame { display: grid; grid-template-columns: repeat(5, 1fr); width: min(100%, 15rem); border: 1px solid currentColor; margin-block: 1rem; break-inside: avoid; }
+.paper-frame span { display: grid; place-items: center; min-height: 2rem; border: 1px solid currentColor; font-size: 1.3rem; }
+.paper-line { display: flex; justify-content: space-between; margin-block: 2rem; border-top: 2px solid currentColor; font-size: clamp(.55rem, 2vw, .85rem); }
+.paper-line span { padding-top: .4rem; position: relative; }
+.paper-line span::before { content: ''; height: .5rem; width: 1px; background: currentColor; position: absolute; top: -.3rem; left: 50%; }
+@media print { .skill-page .print-help { display: none !important; } .paper-frame { width: 11rem; display: inline-grid; margin-right: 1rem; } .paper-frame span { min-height: 1.6rem; } .paper-line { font-size: 10pt; } }
