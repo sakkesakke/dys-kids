@@ -72,7 +72,9 @@
  window.bindLearning = page => {
   clear();
   if (page === 'resources') { resources(); return; }
-  let tab = page === 'readinglab' ? 'sounds' : 'frames';
+  const allowed = page === 'readinglab' ? ['sounds','build','stories','fluency','meaning'] : ['frames','place','line','compare','problems'];
+  const requested = location.hash.split('/')[1];
+  let tab = allowed.includes(requested) ? requested : allowed[0];
   get('app').innerHTML = shell(page,tab);
   const draw = focus => {
    clear();

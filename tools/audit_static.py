@@ -57,7 +57,10 @@ def audit(root, inventory=None):
             exists=relative in available if available is not None else (root/relative).is_file()
             if not exists: issues.append(f'{url}: missing local destination {ref}')
             desturl=urljoin(url,ref).split('#')[0]
-            if dest.fragment and desturl in pages and dest.fragment not in pages[desturl].ids:
+            routes = {'readinglab': {'sounds','build','stories','fluency','meaning'}, 'numberlab': {'frames','place','line','compare','problems'}}
+            route, _, activity = dest.fragment.partition('/')
+            is_activity = route in routes and activity in routes[route] and desturl in pages and route in pages[desturl].ids
+            if dest.fragment and desturl in pages and dest.fragment not in pages[desturl].ids and not is_activity:
                 issues.append(f'{url}: missing anchor {ref}')
         # x-default home is a distinct English landing page; use its cluster role,
         # rather than assuming every English page must be the language target.

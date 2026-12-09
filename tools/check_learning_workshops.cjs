@@ -37,6 +37,23 @@ const server=http.createServer(async(req,res)=>{try{const pathname=decodeURIComp
    await page.locator('[data-lab=compare]').click();await page.locator('#compare-right').click();assert.equal(await page.locator('#lab-status').textContent(),ui.correct);await page.locator('#compare-next').click();await page.locator('#compare-equal').click();assert.equal(await page.locator('#lab-status').textContent(),ui.correct);
    await page.locator('[data-lab=problems]').click();await page.locator('#problem-step').click();await page.locator('#problem-step').click();assert.equal(await page.locator('#problem-working').textContent(),'10 + 3 = 13');assert.equal(await page.evaluate(()=>document.activeElement.id),'lab-title');await page.locator('#problem-answer').fill('21');await page.locator('#problem-transfer button').click();assert.equal(await page.locator('#lab-status').textContent(),ui.correct);
    for(const width of [320,390]){await page.setViewportSize({width,height:844});for(const route of ['readinglab','numberlab']){await page.goto(`${base}/${lang}/#${route}`);await page.locator('#lab-title').waitFor();for(const tab of route==='readinglab'?['sounds','build','stories','fluency','meaning']:['frames','place','line','compare','problems']){await page.locator(`[data-lab="${tab}"]`).click();const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1);assert(!overflow,`${lang}/${route}/${tab}: overflow at ${width}`);if(width===390&&tab===(route==='readinglab'?'stories':'place'))await page.screenshot({path:path.join(report,`${lang}-${tab}.png`),fullPage:true});}}}
+   // Search pages render useful content without scripts and open the intended tool.
+   const skills=['reading-workshop','number-workshop','word-building','reading-comprehension','ten-frames','place-value','number-lines'];
+   const tabs=['sounds','frames','build','meaning','frames','place','line'];
+   for(let i=0;i<skills.length;i++){
+    await page.goto(`${base}/${lang}/${skills[i]}/`);
+    assert.equal(await page.locator('h1').count(),1);
+    assert(await page.locator('#practice-sheet').isVisible());
+    for(const width of [320,390]){await page.setViewportSize({width,height:844});assert(!(await page.evaluate(()=>document.documentElement.scrollWidth>document.documentElement.clientWidth+1)),`${lang}/${skills[i]} overflow ${width}`);}
+    await page.emulateMedia({media:'print'});
+    assert(await page.locator('#practice-sheet').isVisible());
+    assert(!(await page.locator('h1').isVisible()));
+    assert(!(await page.locator('[data-print-sheet]').isVisible()));
+    assert(!(await page.locator('article>details').isVisible()));
+    await page.emulateMedia({media:'screen'});
+    await page.locator('a.primary').click();await page.locator('#lab-title').waitFor();
+    assert.equal(await page.locator('[data-lab][aria-current]').getAttribute('data-lab'),tabs[i]);
+   }
    // Missing APIs must leave both modules usable, with no microphone request on page entry.
    await page.addInitScript(()=>Object.defineProperty(window,'MediaRecorder',{value:undefined,configurable:true}));await page.goto(`${base}/${lang}/#readinglab`);await page.reload();await page.locator('#sound-target').waitFor({state:'attached'});await page.locator('.adult-model>summary').click();await page.locator('.lab-record>summary').click();await page.locator('#lab-record').click();assert.equal(await page.locator('#lab-record-status').textContent(),ui.recordUnavailable);
    await page.goto(`${base}/${lang}/#resources`);await page.locator('.resource-directory').waitFor();assert.equal(await page.locator('.resource-directory a').count(),4);assert.equal(await page.locator('iframe').count(),0);assert.deepEqual(errors,[],`${lang}: script errors`);results.push({lang,status:'passed',widths:[320,390]});await context.close();
