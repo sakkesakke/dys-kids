@@ -266,7 +266,7 @@ def field_notes(lang):
     blog, tips, faq = family[lang][:3]
     entries = ''.join(
         f'<li><a href="/{lang}/guides/{g["slug"]}/">{html.escape(g[lang][0])}</a>'
-        f'<p>{html.escape(g[lang][1])}</p></li>' for g in guides[:4]
+        f'<p>{html.escape(g[lang][1])}</p></li>' for g in guides
     )
     return (f'<section class="field-notes"><h2>{tips}</h2>'
             f'<p><a href="/{lang}/guides/">{blog}</a></p><ul>{entries}</ul></section>'
@@ -278,6 +278,14 @@ def ecosystem_links(lang):
     product, projects, *_ = ecosystem_copy[lang]
     return (f'<a href="https://brainmode.dyskids.app/" rel="noreferrer">{html.escape(product)}</a>'
             f'<a href="/ecosystem/" lang="en">{html.escape(projects)}</a>')
+
+all_languages_labels = {
+    'en': 'Dys Kids in all languages', 'fr': 'Dys Kids dans toutes les langues',
+    'nl': 'Dys Kids in alle talen', 'de': 'Dys Kids in allen Sprachen', 'es': 'Dys Kids en todos los idiomas',
+}
+
+def all_languages_link(lang):
+    return f'<a href="/">{all_languages_labels[lang]}</a>'
 
 def ecosystem_context(lang):
     _, _, _, heading, before, anchor, after = ecosystem_copy[lang]
@@ -317,7 +325,7 @@ for lang in languages:
     page = page.replace('__LEARNING_NAV__', ''.join(f'<button data-go="{route}">{html.escape(ui[label])}</button>' for route, label in [('readinglab', 'reading'), ('numberlab', 'numbers'), ('resources', 'resources')]))
     page = page.replace('__LEARNING_PRIVACY__', '<p class="learning-privacy">' + html.escape(ui['recordInfo']) + '</p>')
     (directory / 'learning-data.js').write_text('const learningContent = ' + json.dumps(learning_content[lang], ensure_ascii=False).replace('<', '\\u003c') + ';\n')
-    page = page.replace('__ECOSYSTEM_FOOTER__', '<div class="resource-links">' + f'<a href="/{lang}/reading-workshop/">{learning_content[lang]["ui"]["reading"]}</a><a href="/{lang}/number-workshop/">{learning_content[lang]["ui"]["numbers"]}</a>' + ecosystem_links(lang) + '</div>')
+    page = page.replace('__ECOSYSTEM_FOOTER__', '<div class="resource-links">' + f'<a href="/{lang}/reading-workshop/">{learning_content[lang]["ui"]["reading"]}</a><a href="/{lang}/number-workshop/">{learning_content[lang]["ui"]["numbers"]}</a>' + ecosystem_links(lang) + all_languages_link(lang) + '</div>')
     page = page.replace('<button id="roomy"', resource_links(lang) + '<button id="roomy"', 1)
     page = page.replace('href="/manifest.webmanifest"', f'href="/{lang}/manifest.webmanifest"')
     page = page.replace('</template>', '<details class="family-resources"><summary>' + translate('For families and teachers', lang) + '</summary>' + field_notes(lang) + '</details></template>', 1)
@@ -405,7 +413,7 @@ def write_guide_page(lang, suffix, title, description, contents, faq=None, page_
 <body><a class="skip" href="#guide">{skip}</a>
 <header><nav><a class="brand" href="{home_url}">{wordmark}</a><div class="languages">{links}</div><div class="resource-links">{ecosystem_links(lang)}</div></nav></header>
 <main id="guide" tabindex="-1" class="guide">{contents}</main>
-<footer class="creator">{resources}<a href="{home_url}">{label}</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>{credit}</p></footer></body></html>
+<footer class="creator">{resources}<a href="{home_url}">{label}</a> · {all_languages_link(lang)} · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>{credit}</p></footer></body></html>
 """)
 
 def guide_links(lang, entries):
@@ -439,6 +447,7 @@ for lang in languages:
                     f'<p role="status" data-installed hidden>{installed}</p>'
                     f'<p role="status" data-install-dismissed tabindex="-1" hidden>{dismissed}</p>{instructions}'
                     f'<section><h2>{html.escape(feature_note[0])}</h2><p>{html.escape(feature_note[1])}</p></section>'
+                    f'<section><h2>{guide_labels[lang][0]}</h2>{guide_links(lang, guides)}</section>'
                     f'<p><a href="/{lang}/">{guide_labels[lang][5]}</a></p>')
     write_guide_page(lang, 'install/', title, description, install_body)
 guide_index_descriptions = {
@@ -457,7 +466,8 @@ faq_descriptions = {
 }
 for lang, (_, intro, back, source_label, related, _) in guide_labels.items():
     heading, _, faq = family[lang][:3]
-    faq_body = f'<h1>{faq}</h1>' + faq_groups(lang).replace('<h3>', '<h2>').replace('</h3>', '</h2>')
+    faq_body = (f'<h1>{faq}</h1>' + faq_groups(lang).replace('<h3>', '<h2>').replace('</h3>', '</h2>')
+                + f'<section><h2>{guide_labels[lang][0]}</h2>{guide_links(lang, guides)}</section>')
     questions = [(family[lang][i], family[lang][i + 1]) for i in (5, 7, 9, 11, 14, 16)]
     write_guide_page(lang, 'faq/', faq, faq_descriptions[lang], faq_body, questions)
     index = f'<h1>{heading}</h1><p>{intro}</p>' + guide_links(lang, guides)
