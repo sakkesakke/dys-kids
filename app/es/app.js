@@ -75,13 +75,15 @@ async function updateVoiceChoices(id, language) {
  select.onchange = () => { selectedVoice = select.value; stopAudio(); };
 }
 function render(moveFocus = true){
+ window.stopLearning?.();
  stopAudio();
  const hash=location.hash.slice(1);
- const page=['school','strengths','practice','about','math','homework','quest'].includes(hash)?hash:'home';
+ const page=['school','strengths','practice','about','math','homework','quest','readinglab','numberlab','resources'].includes(hash)?hash:'home';
  $('app').replaceChildren($(page).content.cloneNode(true));
  const title = $('app').querySelector('[data-page-title]');
  if (title) { const h1 = document.createElement('h1'); h1.className = title.className; h1.textContent = title.textContent; title.replaceWith(h1); }
  document.querySelectorAll('nav [data-go]').forEach(button=>{if(button.dataset.go===page)button.setAttribute('aria-current','page');else button.removeAttribute('aria-current')});
+ if(['readinglab','numberlab','resources'].includes(page))window.bindLearning(page);
  if(page==='quest')bindQuest();
  if(page==='school')bindSchool();
  if(page==='strengths')bindStrengths();

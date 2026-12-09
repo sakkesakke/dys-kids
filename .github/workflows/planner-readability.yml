@@ -7,6 +7,7 @@ on:
       - 'app/**'
       - 'build.py'
       - 'tools/check_planner_readability.cjs'
+      - 'tools/check_learning_workshops.cjs'
       - '.github/workflows/planner-readability.yml'
   workflow_dispatch:
 
@@ -33,11 +34,15 @@ jobs:
           npx playwright install --with-deps --only-shell chromium
       - name: Check the French and Dutch planners
         run: node tools/check_planner_readability.cjs
-      - name: Save the planner report
+      - name: Check the reading and number workshops
+        run: node tools/check_learning_workshops.cjs
+      - name: Save the planner and workshop reports
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: dyskids-planner-readability
-          path: audit-results/planner-readability
+          path: |
+            audit-results/planner-readability
+            audit-results/learning-workshops
           if-no-files-found: warn
           retention-days: 14
