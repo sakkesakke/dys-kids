@@ -1,0 +1,1114 @@
+{
+  "en": {
+    "ui": {
+      "reading": "Reading workshop",
+      "numbers": "Number workshop",
+      "resources": "Research and other tools",
+      "back": "Choose an activity",
+      "readIntro": "Practise sounds, build words, and read short texts together.",
+      "numIntro": "See the quantity. Build the number. Explain your steps.",
+      "scope": "Starter practice alongside teaching, not an assessment or a complete course.",
+      "sounds": "Sounds and letters",
+      "build": "Build and spell",
+      "stories": "Short stories",
+      "fluency": "Listen, then read",
+      "meaning": "Read and understand",
+      "frames": "Ten-frames",
+      "place": "Tens and ones",
+      "line": "Number-line coach",
+      "compare": "Compare quantities",
+      "problems": "Word problems",
+      "next": "Try another",
+      "check": "Check my answer",
+      "again": "Try again. Use the model to help.",
+      "correct": "You found it. Explain how you know.",
+      "answer": "Your answer",
+      "reset": "Start again",
+      "show": "Show the answer",
+      "adult": "For the adult helping",
+      "soundHelp": "Say a speech sound, not the letter name. Model it first, then let the child match it. This starter set covers m, s and f; it is not a full phonics sequence.",
+      "soundPrompt": "Adult: model this sound, then close this panel.",
+      "soundQuestion": "Which letter matches the sound your adult says?",
+      "recordModel": "Record an adult’s sound model",
+      "recordReading": "Record my reading",
+      "recordInfo": "Optional microphone recording, up to 15 seconds. It stays on this screen, is not uploaded, and is discarded when you change activities or leave. Playback is for listening together, not automatic scoring.",
+      "record": "Start recording",
+      "stopRecord": "Stop recording",
+      "recording": "Recording. Stop when you finish.",
+      "recordReady": "Recording ready. Play it back together.",
+      "recordUnavailable": "Recording is unavailable or microphone access was not granted. You can practise aloud without recording.",
+      "waitingMic": "Waiting for microphone permission. You can also practise without recording.",
+      "buildHelp": "Say the word together. Tap the tiles in order to build it. Then read it and try writing it without the tiles.",
+      "word": "Word to build",
+      "hideWord": "Hide the word",
+      "showWord": "Show the word",
+      "undo": "Remove last tile",
+      "tiles": "Letter tiles",
+      "selected": "Your word",
+      "write": "Now write it from memory",
+      "storyChoice": "Choose a text",
+      "beforeRead": "Before reading: practise these patterns and support words with an adult.",
+      "listen": "Hear the whole word or sentence",
+      "stopAudio": "Stop audio",
+      "noVoice": "No on-device voice is available for this language. Ask an adult to read the model aloud.",
+      "wordHelp": "Choose a word for help",
+      "readSteps": "Listen to the model or your adult. Read the same sentence yourself. Pause at the punctuation. Read it again for meaning, not speed.",
+      "sentence": "Choose a sentence",
+      "readMyself": "I practised this sentence",
+      "practiceDone": "Nice effort. Tell your adult what became easier, or what still needs help.",
+      "evidence": "Which sentence helped you answer? Choose it in the text.",
+      "evidenceGood": "That sentence supports the answer.",
+      "evidenceTry": "Read that sentence again. Does it answer the question?",
+      "gist": "Tell the main idea in your own words",
+      "reflect": "Keep my thought on this screen",
+      "reflection": "Your thought is on this screen. Discuss it with an adult; it has not been graded.",
+      "frameHelp": "Each frame holds ten. Tap a space to add or remove a counter.",
+      "make": "Build this number",
+      "counter": "Counter space",
+      "total": "Total",
+      "tens": "Tens",
+      "ones": "Ones",
+      "placeHelp": "Ten ones have the same value as one ten. Build a number, then exchange the pieces.",
+      "addOne": "Add one",
+      "removeOne": "Take one away",
+      "exchange": "Exchange ten ones for one ten",
+      "unbundle": "Exchange one ten for ten ones",
+      "numberInput": "Build a number from 0 to 99",
+      "buildNumber": "Build this number",
+      "sameValue": "The pieces changed. The total stayed the same.",
+      "lineHelp": "Watch a worked example, one jump at a time. Then try a similar question.",
+      "nextStep": "Show the next step",
+      "startAt": "Start at",
+      "jump": "Jump",
+      "nowTry": "Now you try",
+      "bridgeHint": "First reach the next ten. Then add what is left.",
+      "subtractHint": "First go back to ten. Then take away what is left.",
+      "compareHelp": "Compare the quantities. Count or group the dots, then match them to the numbers.",
+      "leftMore": "The left has more",
+      "rightMore": "The right has more",
+      "equal": "The same amount",
+      "known": "What do we know?",
+      "find": "What are we finding?",
+      "model": "Show it with a model",
+      "part": "Part",
+      "whole": "Whole",
+      "externalIntro": "Other tools to explore with an adult. These links leave DysKids; their privacy rules and availability may differ. No external app is embedded or loaded here.",
+      "researchNote": "The teaching approaches have research support. These new DysKids starter activities have not been independently tested for effectiveness and do not diagnose or treat dyslexia or dyscalculia.",
+      "sourceLinks": "Teaching references",
+      "newWorkshops": "More ways to practise",
+      "readLink": "Sounds, words and short stories",
+      "numLink": "Counters, tens and number lines",
+      "emptyWord": "Choose letter tiles first."
+    },
+    "words": [
+      [
+        "m",
+        "a",
+        "t"
+      ],
+      [
+        "s",
+        "a",
+        "t"
+      ],
+      [
+        "c",
+        "a",
+        "t"
+      ],
+      [
+        "p",
+        "a",
+        "t"
+      ]
+    ],
+    "stories": [
+      {
+        "title": "Sam and the cat",
+        "patterns": "Short a, short o; c, m, n, s, t. Support word: the.",
+        "sentences": [
+          "Sam sat on the mat.",
+          "The cat sat on Sam."
+        ],
+        "question": "Who sat on Sam?",
+        "choices": [
+          "The cat",
+          "Sam",
+          "The mat"
+        ],
+        "correct": 0,
+        "evidence": 1,
+        "parts": {
+          "Sam": [
+            "S",
+            "a",
+            "m"
+          ],
+          "cat": [
+            "c",
+            "a",
+            "t"
+          ],
+          "sat": [
+            "s",
+            "a",
+            "t"
+          ],
+          "mat": [
+            "m",
+            "a",
+            "t"
+          ],
+          "on": [
+            "o",
+            "n"
+          ],
+          "the": [
+            "the"
+          ]
+        }
+      },
+      {
+        "title": "A red pen",
+        "patterns": "Short e, short i; p, n, r, d, m, s, t. Support word: a.",
+        "sentences": [
+          "Tim has a red pen.",
+          "Tim taps the pen."
+        ],
+        "question": "What is red?",
+        "choices": [
+          "Tim",
+          "The pen",
+          "A mat"
+        ],
+        "correct": 1,
+        "evidence": 0,
+        "parts": {
+          "Tim": [
+            "T",
+            "i",
+            "m"
+          ],
+          "red": [
+            "r",
+            "e",
+            "d"
+          ],
+          "pen": [
+            "p",
+            "e",
+            "n"
+          ],
+          "has": [
+            "h",
+            "a",
+            "s"
+          ],
+          "taps": [
+            "t",
+            "a",
+            "p",
+            "s"
+          ],
+          "the": [
+            "the"
+          ],
+          "a": [
+            "a"
+          ]
+        }
+      }
+    ],
+    "problems": [
+      "There are 8 apples. Add 5 more apples.",
+      "How many apples are there altogether?",
+      "There are 12 books. Add 9 more books.",
+      "How many books are there altogether?"
+    ],
+    "resourceCopy": [
+      "Sound–letter practice. Results vary across studies; adult-supported use matters.",
+      "Early number comparison game. Research shows some specific gains, not a proven general treatment.",
+      "Visual maths tools: frames, number pieces, fractions and number lines. These are tools, not a dyscalculia treatment.",
+      "Structured reading app with published studies. Its repository lists French, Spanish and Brazilian Portuguese; a browser version is not yet listed as ready."
+    ]
+  },
+  "fr": {
+    "ui": {
+      "reading": "Atelier de lecture",
+      "numbers": "Atelier des nombres",
+      "resources": "Recherches et autres outils",
+      "back": "Choisir une activité",
+      "readIntro": "Entraînez-vous aux sons, formez des mots et lisez ensemble de courts textes.",
+      "numIntro": "Observe la quantité. Construis le nombre. Explique tes étapes.",
+      "scope": "Des activités pour accompagner l’enseignement, pas une évaluation ni un cours complet.",
+      "sounds": "Sons et lettres",
+      "build": "Former et écrire",
+      "stories": "Petites histoires",
+      "fluency": "Écoute, puis lis",
+      "meaning": "Lire et comprendre",
+      "frames": "Cadres de dix",
+      "place": "Dizaines et unités",
+      "line": "Guide sur la droite numérique",
+      "compare": "Comparer les quantités",
+      "problems": "Problèmes écrits",
+      "next": "Essayer un autre",
+      "check": "Vérifier ma réponse",
+      "again": "Réessaie. Aide-toi du modèle.",
+      "correct": "Tu as trouvé. Explique comment tu le sais.",
+      "answer": "Ta réponse",
+      "reset": "Recommencer",
+      "show": "Montrer la réponse",
+      "adult": "Pour l’adulte qui accompagne",
+      "soundHelp": "Dis le son, pas le nom de la lettre. Montre d’abord, puis laisse l’enfant retrouver la lettre. Ce premier ensemble comprend m, s et f ; ce n’est pas une progression complète.",
+      "soundPrompt": "Adulte : prononce ce son, puis ferme ce panneau.",
+      "soundQuestion": "Quelle lettre correspond au son prononcé par l’adulte ?",
+      "recordModel": "Enregistrer le modèle sonore de l’adulte",
+      "recordReading": "Enregistrer ma lecture",
+      "recordInfo": "Enregistrement facultatif de 15 secondes maximum. Il reste sur cet écran, n’est pas envoyé et disparaît au changement d’activité ou au départ. Écoutez-le ensemble ; aucune note automatique.",
+      "record": "Commencer l’enregistrement",
+      "stopRecord": "Arrêter l’enregistrement",
+      "recording": "Enregistrement en cours. Arrête quand tu as fini.",
+      "recordReady": "Enregistrement prêt. Écoutez-le ensemble.",
+      "recordUnavailable": "Enregistrement indisponible ou accès au micro non autorisé. Vous pouvez pratiquer à voix haute sans enregistrer.",
+      "waitingMic": "En attente de l’autorisation du micro. Vous pouvez aussi pratiquer sans enregistrer.",
+      "buildHelp": "Dites le mot ensemble. Choisis les lettres dans l’ordre pour le former. Lis-le, puis essaie de l’écrire sans les lettres.",
+      "word": "Mot à former",
+      "hideWord": "Cacher le mot",
+      "showWord": "Montrer le mot",
+      "undo": "Retirer la dernière lettre",
+      "tiles": "Lettres mobiles",
+      "selected": "Ton mot",
+      "write": "Écris-le maintenant de mémoire",
+      "storyChoice": "Choisir un texte",
+      "beforeRead": "Avant de lire : entraîne-toi à ces graphies et mots avec un adulte.",
+      "listen": "Écouter le mot ou la phrase entière",
+      "stopAudio": "Arrêter l’audio",
+      "noVoice": "Aucune voix locale pour cette langue. Demande à un adulte de lire le modèle à voix haute.",
+      "wordHelp": "Choisir un mot pour s’aider",
+      "readSteps": "Écoute le modèle ou l’adulte. Lis la même phrase toi-même. Respecte la ponctuation. Relis pour comprendre, pas pour aller vite.",
+      "sentence": "Choisir une phrase",
+      "readMyself": "J’ai lu cette phrase",
+      "practiceDone": "Bel effort. Dis à l’adulte ce qui est plus facile ou ce qui reste difficile.",
+      "evidence": "Quelle phrase t’a aidé à répondre ? Choisis-la dans le texte.",
+      "evidenceGood": "Cette phrase justifie la réponse.",
+      "evidenceTry": "Relis cette phrase. Répond-elle à la question ?",
+      "gist": "Dis l’idée principale avec tes mots",
+      "reflect": "Garder mon idée sur cet écran",
+      "reflection": "Ton idée reste sur cet écran. Discutes-en avec un adulte ; elle n’a pas été notée.",
+      "frameHelp": "Chaque cadre contient dix cases. Touche une case pour ajouter ou retirer un jeton.",
+      "make": "Construis ce nombre",
+      "counter": "Case de jeton",
+      "total": "Total",
+      "tens": "Dizaines",
+      "ones": "Unités",
+      "placeHelp": "Dix unités valent une dizaine. Construis un nombre, puis échange les pièces.",
+      "addOne": "Ajouter une unité",
+      "removeOne": "Retirer une unité",
+      "exchange": "Échanger dix unités contre une dizaine",
+      "unbundle": "Échanger une dizaine contre dix unités",
+      "numberInput": "Construire un nombre de 0 à 99",
+      "buildNumber": "Construire ce nombre",
+      "sameValue": "Les pièces ont changé. Le total est resté identique.",
+      "lineHelp": "Observe un exemple, un saut à la fois. Puis essaie une question similaire.",
+      "nextStep": "Montrer l’étape suivante",
+      "startAt": "Commence à",
+      "jump": "Saut",
+      "nowTry": "À toi maintenant",
+      "bridgeHint": "Atteins d’abord la dizaine suivante. Ajoute ensuite ce qui reste.",
+      "subtractHint": "Reviens d’abord à dix. Retire ensuite ce qui reste.",
+      "compareHelp": "Compare les quantités. Compte ou regroupe les points, puis associe-les aux nombres.",
+      "leftMore": "Il y en a plus à gauche",
+      "rightMore": "Il y en a plus à droite",
+      "equal": "La même quantité",
+      "known": "Que sait-on ?",
+      "find": "Que cherche-t-on ?",
+      "model": "Représenter avec un modèle",
+      "part": "Partie",
+      "whole": "Tout",
+      "externalIntro": "D’autres outils à explorer avec un adulte. Ces liens quittent DysKids ; leurs règles de confidentialité et leur disponibilité peuvent différer. Aucune application externe n’est intégrée ou chargée ici.",
+      "researchNote": "Les approches pédagogiques s’appuient sur la recherche. Ces nouvelles activités DysKids n’ont pas été évaluées indépendamment et ne diagnostiquent ni ne traitent la dyslexie ou la dyscalculie.",
+      "sourceLinks": "Références pédagogiques",
+      "newWorkshops": "D’autres façons de s’entraîner",
+      "readLink": "Sons, mots et petites histoires",
+      "numLink": "Jetons, dizaines et droites numériques",
+      "emptyWord": "Choisis d’abord des lettres."
+    },
+    "words": [
+      [
+        "a",
+        "m",
+        "i"
+      ],
+      [
+        "p",
+        "a",
+        "p",
+        "a"
+      ],
+      [
+        "l",
+        "a",
+        "m",
+        "a"
+      ],
+      [
+        "m",
+        "o",
+        "t",
+        "o"
+      ]
+    ],
+    "stories": [
+      {
+        "title": "Lila et le lama",
+        "patterns": "a, i, l, m. Mots à préparer : un, le, mal.",
+        "sentences": [
+          "Lila a un lama.",
+          "Le lama a mal."
+        ],
+        "question": "Qui a mal ?",
+        "choices": [
+          "Lila",
+          "Le lama",
+          "Papa"
+        ],
+        "correct": 1,
+        "evidence": 1,
+        "parts": {
+          "Lila": [
+            "L",
+            "i",
+            "l",
+            "a"
+          ],
+          "lama": [
+            "l",
+            "a",
+            "m",
+            "a"
+          ],
+          "mal": [
+            "m",
+            "a",
+            "l"
+          ],
+          "un": [
+            "un"
+          ],
+          "Le": [
+            "Le"
+          ],
+          "a": [
+            "a"
+          ]
+        }
+      },
+      {
+        "title": "La moto",
+        "patterns": "a, o, m, t, p. Mots à préparer : une, la, de, rouge.",
+        "sentences": [
+          "Papa a une moto.",
+          "La moto de papa est rouge."
+        ],
+        "question": "De quelle couleur est la moto ?",
+        "choices": [
+          "Rouge",
+          "Bleue",
+          "Verte"
+        ],
+        "correct": 0,
+        "evidence": 1,
+        "parts": {
+          "Papa": [
+            "P",
+            "a",
+            "p",
+            "a"
+          ],
+          "moto": [
+            "m",
+            "o",
+            "t",
+            "o"
+          ],
+          "rouge": [
+            "r",
+            "ou",
+            "ge"
+          ]
+        }
+      }
+    ],
+    "problems": [
+      "Il y a 8 pommes. On ajoute 5 pommes.",
+      "Combien y a-t-il de pommes en tout ?",
+      "Il y a 12 livres. On ajoute 9 livres.",
+      "Combien y a-t-il de livres en tout ?"
+    ],
+    "resourceCopy": [
+      "Entraînement sons-lettres. Les résultats varient selon les études ; l’accompagnement adulte compte.",
+      "Jeu de comparaison de petits nombres. Certains progrès précis sont observés, sans preuve d’un traitement général.",
+      "Outils visuels : cadres, blocs, fractions et droites numériques. Ce ne sont pas un traitement de la dyscalculie.",
+      "Application de lecture structurée avec des études publiées. Le dépôt indique français, espagnol et portugais brésilien ; la version web n’est pas annoncée comme prête."
+    ]
+  },
+  "nl": {
+    "ui": {
+      "reading": "Leeswerkplaats",
+      "numbers": "Getallenwerkplaats",
+      "resources": "Onderzoek en andere hulpmiddelen",
+      "back": "Kies een activiteit",
+      "readIntro": "Oefen klanken, bouw woorden en lees samen korte teksten.",
+      "numIntro": "Bekijk de hoeveelheid. Bouw het getal. Leg je stappen uit.",
+      "scope": "Startoefeningen naast het onderwijs, geen test of volledige cursus.",
+      "sounds": "Klanken en letters",
+      "build": "Bouwen en spellen",
+      "stories": "Korte verhalen",
+      "fluency": "Luister en lees",
+      "meaning": "Lezen en begrijpen",
+      "frames": "Tienframes",
+      "place": "Tientallen en eenheden",
+      "line": "Getallenlijncoach",
+      "compare": "Hoeveelheden vergelijken",
+      "problems": "Verhaalsommen",
+      "next": "Probeer een andere",
+      "check": "Controleer mijn antwoord",
+      "again": "Probeer opnieuw. Gebruik het voorbeeld.",
+      "correct": "Gevonden! Leg uit hoe je het weet.",
+      "answer": "Jouw antwoord",
+      "reset": "Opnieuw beginnen",
+      "show": "Toon het antwoord",
+      "adult": "Voor de begeleidende volwassene",
+      "soundHelp": "Zeg de klank, niet de letternaam. Doe het eerst voor en laat het kind de letter kiezen. Deze startset bevat m, s en f; dit is geen volledige leesleerlijn.",
+      "soundPrompt": "Volwassene: zeg deze klank en sluit daarna dit paneel.",
+      "soundQuestion": "Welke letter hoort bij de klank van de volwassene?",
+      "recordModel": "Neem de klank van de volwassene op",
+      "recordReading": "Mijn lezen opnemen",
+      "recordInfo": "Optionele microfoonopname van maximaal 15 seconden. Deze blijft op dit scherm, wordt niet verstuurd en verdwijnt bij wisselen of verlaten. Luister samen; er is geen automatische beoordeling.",
+      "record": "Opname starten",
+      "stopRecord": "Opname stoppen",
+      "recording": "Bezig met opnemen. Stop wanneer je klaar bent.",
+      "recordReady": "Opname klaar. Luister samen terug.",
+      "recordUnavailable": "Opnemen is niet beschikbaar of de microfoon is niet toegestaan. Je kunt hardop oefenen zonder opname.",
+      "waitingMic": "Wachten op toestemming voor de microfoon. Je kunt ook zonder opname oefenen.",
+      "buildHelp": "Zeg samen het woord. Tik de letters in de juiste volgorde aan. Lees het en probeer het daarna zonder letters op te schrijven.",
+      "word": "Te bouwen woord",
+      "hideWord": "Verberg het woord",
+      "showWord": "Toon het woord",
+      "undo": "Laatste letter weghalen",
+      "tiles": "Lettertegels",
+      "selected": "Jouw woord",
+      "write": "Schrijf het nu uit je hoofd",
+      "storyChoice": "Kies een tekst",
+      "beforeRead": "Voor het lezen: oefen deze patronen en steunwoorden met een volwassene.",
+      "listen": "Hoor het hele woord of de hele zin",
+      "stopAudio": "Audio stoppen",
+      "noVoice": "Geen stem op dit apparaat voor deze taal. Vraag een volwassene het voorbeeld voor te lezen.",
+      "wordHelp": "Kies een woord voor hulp",
+      "readSteps": "Luister naar het voorbeeld of de volwassene. Lees dezelfde zin zelf. Pauzeer bij leestekens. Lees opnieuw voor de betekenis, niet voor snelheid.",
+      "sentence": "Kies een zin",
+      "readMyself": "Ik heb deze zin geoefend",
+      "practiceDone": "Goed geoefend. Vertel wat makkelijker werd of nog hulp nodig heeft.",
+      "evidence": "Welke zin hielp je antwoorden? Kies die in de tekst.",
+      "evidenceGood": "Die zin ondersteunt het antwoord.",
+      "evidenceTry": "Lees die zin opnieuw. Beantwoordt hij de vraag?",
+      "gist": "Vertel de hoofdgedachte in je eigen woorden",
+      "reflect": "Bewaar mijn idee op dit scherm",
+      "reflection": "Je idee staat op dit scherm. Bespreek het met een volwassene; het is niet beoordeeld.",
+      "frameHelp": "Elk frame heeft tien vakjes. Tik om een fiche toe te voegen of weg te halen.",
+      "make": "Bouw dit getal",
+      "counter": "Fichevakje",
+      "total": "Totaal",
+      "tens": "Tientallen",
+      "ones": "Eenheden",
+      "placeHelp": "Tien eenheden zijn evenveel als één tiental. Bouw een getal en wissel de blokjes.",
+      "addOne": "Eén erbij",
+      "removeOne": "Eén eraf",
+      "exchange": "Wissel tien eenheden voor één tiental",
+      "unbundle": "Wissel één tiental voor tien eenheden",
+      "numberInput": "Bouw een getal van 0 tot 99",
+      "buildNumber": "Bouw dit getal",
+      "sameValue": "De blokjes veranderden. Het totaal bleef gelijk.",
+      "lineHelp": "Bekijk een voorbeeld, één sprong tegelijk. Probeer daarna een soortgelijke som.",
+      "nextStep": "Toon de volgende stap",
+      "startAt": "Begin bij",
+      "jump": "Sprong",
+      "nowTry": "Nu jij",
+      "bridgeHint": "Ga eerst naar het volgende tiental. Tel daarna de rest erbij.",
+      "subtractHint": "Ga eerst terug naar tien. Haal daarna de rest eraf.",
+      "compareHelp": "Vergelijk de hoeveelheden. Tel of groepeer de stippen en verbind ze met de getallen.",
+      "leftMore": "Links heeft meer",
+      "rightMore": "Rechts heeft meer",
+      "equal": "Evenveel",
+      "known": "Wat weten we?",
+      "find": "Wat zoeken we?",
+      "model": "Laat het zien met een model",
+      "part": "Deel",
+      "whole": "Geheel",
+      "externalIntro": "Andere hulpmiddelen om samen te bekijken. Deze links verlaten DysKids; privacyregels en beschikbaarheid kunnen verschillen. Hier worden geen externe apps ingeladen.",
+      "researchNote": "De lesaanpakken hebben onderzoeksondersteuning. Deze nieuwe DysKids-startoefeningen zijn niet onafhankelijk op effect onderzocht en stellen geen diagnose of behandeling voor dyslexie of dyscalculie.",
+      "sourceLinks": "Onderwijsbronnen",
+      "newWorkshops": "Meer manieren om te oefenen",
+      "readLink": "Klanken, woorden en korte verhalen",
+      "numLink": "Fiches, tientallen en getallenlijnen",
+      "emptyWord": "Kies eerst lettertegels."
+    },
+    "words": [
+      [
+        "m",
+        "a",
+        "t"
+      ],
+      [
+        "k",
+        "a",
+        "t"
+      ],
+      [
+        "z",
+        "i",
+        "t"
+      ],
+      [
+        "s",
+        "o",
+        "k"
+      ]
+    ],
+    "stories": [
+      {
+        "title": "Sam en de kat",
+        "patterns": "a, i, o; s, m, k, t, z, p. Steunwoorden: de, bij.",
+        "sentences": [
+          "Sam zit op de mat.",
+          "De kat zit bij Sam."
+        ],
+        "question": "Wie zit bij Sam?",
+        "choices": [
+          "De kat",
+          "De sok",
+          "De pen"
+        ],
+        "correct": 0,
+        "evidence": 1,
+        "parts": {
+          "Sam": [
+            "S",
+            "a",
+            "m"
+          ],
+          "zit": [
+            "z",
+            "i",
+            "t"
+          ],
+          "op": [
+            "o",
+            "p"
+          ],
+          "mat": [
+            "m",
+            "a",
+            "t"
+          ],
+          "kat": [
+            "k",
+            "a",
+            "t"
+          ],
+          "bij": [
+            "b",
+            "ij"
+          ],
+          "de": [
+            "de"
+          ]
+        }
+      },
+      {
+        "title": "De rode pen",
+        "patterns": "e, i, o; p, n, t, m, r, d. Steunwoorden: een, heeft, rode, de.",
+        "sentences": [
+          "Tim heeft een rode pen.",
+          "De pen ligt op de mat."
+        ],
+        "question": "Waar ligt de pen?",
+        "choices": [
+          "Bij de kat",
+          "Op de mat",
+          "In de sok"
+        ],
+        "correct": 1,
+        "evidence": 1,
+        "parts": {
+          "pen": [
+            "p",
+            "e",
+            "n"
+          ],
+          "mat": [
+            "m",
+            "a",
+            "t"
+          ],
+          "Tim": [
+            "T",
+            "i",
+            "m"
+          ],
+          "rode": [
+            "ro",
+            "de"
+          ]
+        }
+      }
+    ],
+    "problems": [
+      "Er zijn 8 appels. Er komen 5 appels bij.",
+      "Hoeveel appels zijn er samen?",
+      "Er zijn 12 boeken. Er komen 9 boeken bij.",
+      "Hoeveel boeken zijn er samen?"
+    ],
+    "resourceCopy": [
+      "Klank-letteroefening. Resultaten verschillen per onderzoek; begeleiding door een volwassene doet ertoe.",
+      "Spel voor getalvergelijking. Onderzoek toont enkele specifieke verbeteringen, geen bewezen algemene behandeling.",
+      "Visuele rekenhulpmiddelen: frames, blokken, breuken en getallenlijnen. Geen behandeling voor dyscalculie.",
+      "Gestructureerde leesapp met gepubliceerd onderzoek. De repository noemt Frans, Spaans en Braziliaans Portugees; de webversie is nog niet als gereed vermeld."
+    ]
+  },
+  "de": {
+    "ui": {
+      "reading": "Lesewerkstatt",
+      "numbers": "Zahlenwerkstatt",
+      "resources": "Forschung und weitere Hilfsmittel",
+      "back": "Wähle eine Aktivität",
+      "readIntro": "Übt Laute, baut Wörter und lest gemeinsam kurze Texte.",
+      "numIntro": "Sieh die Menge. Baue die Zahl. Erkläre deine Schritte.",
+      "scope": "Einstiegsübungen ergänzend zum Unterricht, kein Test und kein vollständiger Kurs.",
+      "sounds": "Laute und Buchstaben",
+      "build": "Wörter bauen",
+      "stories": "Kurze Geschichten",
+      "fluency": "Hören, dann lesen",
+      "meaning": "Lesen und verstehen",
+      "frames": "Zehnerfelder",
+      "place": "Zehner und Einer",
+      "line": "Zahlenstrahl-Hilfe",
+      "compare": "Mengen vergleichen",
+      "problems": "Textaufgaben",
+      "next": "Noch eine Übung",
+      "check": "Antwort prüfen",
+      "again": "Versuche es noch einmal. Nutze das Modell.",
+      "correct": "Gefunden! Erkläre, woher du es weißt.",
+      "answer": "Deine Antwort",
+      "reset": "Neu beginnen",
+      "show": "Antwort zeigen",
+      "adult": "Für die begleitende Person",
+      "soundHelp": "Sprich den Laut, nicht den Buchstabennamen. Mache es vor, dann wählt das Kind den Buchstaben. Dieses Startset umfasst m, s und f; es ist kein vollständiger Leselehrgang.",
+      "soundPrompt": "Erwachsene Person: Sprich diesen Laut und schließe dann dieses Feld.",
+      "soundQuestion": "Welcher Buchstabe passt zum Laut der erwachsenen Person?",
+      "recordModel": "Lautmodell aufnehmen",
+      "recordReading": "Mein Lesen aufnehmen",
+      "recordInfo": "Optionale Mikrofonaufnahme bis 15 Sekunden. Sie bleibt auf diesem Bildschirm, wird nicht hochgeladen und beim Wechsel oder Verlassen verworfen. Hört gemeinsam zu; es gibt keine automatische Bewertung.",
+      "record": "Aufnahme starten",
+      "stopRecord": "Aufnahme beenden",
+      "recording": "Aufnahme läuft. Beende sie, wenn du fertig bist.",
+      "recordReady": "Aufnahme bereit. Hört sie gemeinsam an.",
+      "recordUnavailable": "Aufnahme nicht verfügbar oder Mikrofonzugriff nicht erlaubt. Ihr könnt ohne Aufnahme laut üben.",
+      "waitingMic": "Warte auf die Mikrofonfreigabe. Üben geht auch ohne Aufnahme.",
+      "buildHelp": "Sprecht das Wort gemeinsam. Tippe die Buchstaben in der richtigen Reihenfolge an. Lies es und schreibe es danach ohne die Steine.",
+      "word": "Zielwort",
+      "hideWord": "Wort verbergen",
+      "showWord": "Wort zeigen",
+      "undo": "Letzten Stein entfernen",
+      "tiles": "Buchstabensteine",
+      "selected": "Dein Wort",
+      "write": "Schreibe es jetzt aus dem Gedächtnis",
+      "storyChoice": "Text auswählen",
+      "beforeRead": "Vor dem Lesen: Übe diese Muster und Hilfswörter mit einer erwachsenen Person.",
+      "listen": "Ganzes Wort oder ganzen Satz hören",
+      "stopAudio": "Audio beenden",
+      "noVoice": "Keine lokale Stimme für diese Sprache verfügbar. Bitte eine erwachsene Person, das Modell vorzulesen.",
+      "wordHelp": "Wort für Hilfe auswählen",
+      "readSteps": "Höre das Modell oder die erwachsene Person. Lies den Satz selbst. Pausiere bei Satzzeichen. Lies erneut für den Sinn, nicht für Tempo.",
+      "sentence": "Satz auswählen",
+      "readMyself": "Ich habe den Satz geübt",
+      "practiceDone": "Gut geübt. Sage, was leichter wurde oder noch Hilfe braucht.",
+      "evidence": "Welcher Satz half bei der Antwort? Wähle ihn im Text.",
+      "evidenceGood": "Dieser Satz stützt die Antwort.",
+      "evidenceTry": "Lies den Satz erneut. Beantwortet er die Frage?",
+      "gist": "Sage die Hauptidee in eigenen Worten",
+      "reflect": "Gedanken auf diesem Bildschirm behalten",
+      "reflection": "Dein Gedanke bleibt hier. Besprich ihn mit einer erwachsenen Person; er wurde nicht bewertet.",
+      "frameHelp": "Jedes Feld fasst zehn. Tippe auf einen Platz, um einen Punkt hinzuzufügen oder zu entfernen.",
+      "make": "Baue diese Zahl",
+      "counter": "Punktplatz",
+      "total": "Gesamt",
+      "tens": "Zehner",
+      "ones": "Einer",
+      "placeHelp": "Zehn Einer sind so viel wie ein Zehner. Baue eine Zahl und tausche die Teile.",
+      "addOne": "Einen Einer dazu",
+      "removeOne": "Einen Einer wegnehmen",
+      "exchange": "Zehn Einer gegen einen Zehner tauschen",
+      "unbundle": "Einen Zehner gegen zehn Einer tauschen",
+      "numberInput": "Zahl von 0 bis 99 bauen",
+      "buildNumber": "Diese Zahl bauen",
+      "sameValue": "Die Teile haben sich verändert. Die Gesamtzahl blieb gleich.",
+      "lineHelp": "Sieh dir ein Beispiel Sprung für Sprung an. Versuche dann eine ähnliche Aufgabe.",
+      "nextStep": "Nächsten Schritt zeigen",
+      "startAt": "Beginne bei",
+      "jump": "Sprung",
+      "nowTry": "Jetzt du",
+      "bridgeHint": "Erreiche zuerst den nächsten Zehner. Addiere dann den Rest.",
+      "subtractHint": "Gehe zuerst zur Zehn zurück. Ziehe dann den Rest ab.",
+      "compareHelp": "Vergleiche die Mengen. Zähle oder gruppiere die Punkte und ordne sie den Zahlen zu.",
+      "leftMore": "Links sind mehr",
+      "rightMore": "Rechts sind mehr",
+      "equal": "Gleich viele",
+      "known": "Was wissen wir?",
+      "find": "Was suchen wir?",
+      "model": "Mit einem Modell zeigen",
+      "part": "Teil",
+      "whole": "Ganzes",
+      "externalIntro": "Weitere Hilfsmittel zum gemeinsamen Erkunden. Diese Links verlassen DysKids; Datenschutz und Verfügbarkeit können abweichen. Hier werden keine externen Apps geladen.",
+      "researchNote": "Die Lehransätze sind forschungsbasiert. Diese neuen DysKids-Einstiegsübungen wurden nicht unabhängig auf Wirksamkeit geprüft und diagnostizieren oder behandeln weder Legasthenie noch Dyskalkulie.",
+      "sourceLinks": "Pädagogische Quellen",
+      "newWorkshops": "Weitere Übungsmöglichkeiten",
+      "readLink": "Laute, Wörter und kurze Geschichten",
+      "numLink": "Punkte, Zehner und Zahlenstrahlen",
+      "emptyWord": "Wähle zuerst Buchstabensteine."
+    },
+    "words": [
+      [
+        "M",
+        "a",
+        "m",
+        "a"
+      ],
+      [
+        "m",
+        "a",
+        "l",
+        "t"
+      ],
+      [
+        "m",
+        "i",
+        "t"
+      ],
+      [
+        "T",
+        "o",
+        "m"
+      ]
+    ],
+    "stories": [
+      {
+        "title": "Mama und Tom",
+        "patterns": "a, i, o; m, l, t. Namen: Mama, Tom.",
+        "sentences": [
+          "Mama malt.",
+          "Tom malt mit Mama."
+        ],
+        "question": "Wer malt mit Mama?",
+        "choices": [
+          "Tom",
+          "Sam",
+          "Lila"
+        ],
+        "correct": 0,
+        "evidence": 1,
+        "parts": {
+          "Mama": [
+            "M",
+            "a",
+            "m",
+            "a"
+          ],
+          "malt": [
+            "m",
+            "a",
+            "l",
+            "t"
+          ],
+          "Tom": [
+            "T",
+            "o",
+            "m"
+          ],
+          "mit": [
+            "m",
+            "i",
+            "t"
+          ]
+        }
+      },
+      {
+        "title": "Der rote Ball",
+        "patterns": "a, o; B, l, T, m. Hilfswörter: hat, einen, rot, ist, der.",
+        "sentences": [
+          "Tom hat einen Ball.",
+          "Der Ball ist rot."
+        ],
+        "question": "Welche Farbe hat der Ball?",
+        "choices": [
+          "Blau",
+          "Rot",
+          "Grün"
+        ],
+        "correct": 1,
+        "evidence": 1,
+        "parts": {
+          "Tom": [
+            "T",
+            "o",
+            "m"
+          ],
+          "Ball": [
+            "B",
+            "a",
+            "ll"
+          ],
+          "rot": [
+            "r",
+            "o",
+            "t"
+          ]
+        }
+      }
+    ],
+    "problems": [
+      "Es gibt 8 Äpfel. 5 Äpfel kommen dazu.",
+      "Wie viele Äpfel sind es insgesamt?",
+      "Es gibt 12 Bücher. 9 Bücher kommen dazu.",
+      "Wie viele Bücher sind es insgesamt?"
+    ],
+    "resourceCopy": [
+      "Laut-Buchstaben-Übung. Ergebnisse unterscheiden sich je nach Studie; Begleitung durch Erwachsene ist wichtig.",
+      "Spiel zum Vergleich kleiner Zahlen. Forschung zeigt einzelne Verbesserungen, keine belegte allgemeine Behandlung.",
+      "Visuelle Mathewerkzeuge: Felder, Zahlenteile, Brüche und Zahlenstrahlen. Keine Dyskalkulie-Behandlung.",
+      "Strukturierte Lese-App mit veröffentlichten Studien. Das Repository nennt Französisch, Spanisch und brasilianisches Portugiesisch; eine fertige Webversion ist noch nicht aufgeführt."
+    ]
+  },
+  "es": {
+    "ui": {
+      "reading": "Taller de lectura",
+      "numbers": "Taller de números",
+      "resources": "Investigación y otras herramientas",
+      "back": "Elige una actividad",
+      "readIntro": "Practicad sonidos, formad palabras y leed juntos textos cortos.",
+      "numIntro": "Observa la cantidad. Forma el número. Explica tus pasos.",
+      "scope": "Práctica inicial junto a la enseñanza, no una evaluación ni un curso completo.",
+      "sounds": "Sonidos y letras",
+      "build": "Formar y escribir",
+      "stories": "Historias cortas",
+      "fluency": "Escucha y lee",
+      "meaning": "Leer y comprender",
+      "frames": "Marcos de diez",
+      "place": "Decenas y unidades",
+      "line": "Guía de la recta numérica",
+      "compare": "Comparar cantidades",
+      "problems": "Problemas escritos",
+      "next": "Prueba otro",
+      "check": "Comprobar mi respuesta",
+      "again": "Inténtalo de nuevo. Usa el modelo.",
+      "correct": "Lo has encontrado. Explica cómo lo sabes.",
+      "answer": "Tu respuesta",
+      "reset": "Empezar de nuevo",
+      "show": "Mostrar la respuesta",
+      "adult": "Para el adulto que acompaña",
+      "soundHelp": "Di el sonido, no el nombre de la letra. Muéstralo primero y deja que el niño elija la letra. Este conjunto inicial incluye m, s y f; no es una secuencia completa.",
+      "soundPrompt": "Adulto: pronuncia este sonido y cierra este panel.",
+      "soundQuestion": "¿Qué letra corresponde al sonido que dice el adulto?",
+      "recordModel": "Grabar el modelo del adulto",
+      "recordReading": "Grabar mi lectura",
+      "recordInfo": "Grabación opcional de hasta 15 segundos. Permanece en esta pantalla, no se sube y se elimina al cambiar de actividad o salir. Escuchad juntos; no hay evaluación automática.",
+      "record": "Iniciar grabación",
+      "stopRecord": "Detener grabación",
+      "recording": "Grabando. Detén la grabación cuando termines.",
+      "recordReady": "Grabación lista. Escuchadla juntos.",
+      "recordUnavailable": "La grabación no está disponible o no se permitió el micrófono. Podéis practicar en voz alta sin grabar.",
+      "waitingMic": "Esperando permiso del micrófono. También podéis practicar sin grabar.",
+      "buildHelp": "Decid la palabra juntos. Toca las letras en orden para formarla. Léela e intenta escribirla sin las fichas.",
+      "word": "Palabra que formar",
+      "hideWord": "Ocultar palabra",
+      "showWord": "Mostrar palabra",
+      "undo": "Quitar última ficha",
+      "tiles": "Fichas de letras",
+      "selected": "Tu palabra",
+      "write": "Escríbela ahora de memoria",
+      "storyChoice": "Elige un texto",
+      "beforeRead": "Antes de leer: practica estos patrones y palabras de apoyo con un adulto.",
+      "listen": "Escuchar la palabra o frase completa",
+      "stopAudio": "Detener audio",
+      "noVoice": "No hay una voz local para este idioma. Pide a un adulto que lea el modelo.",
+      "wordHelp": "Elige una palabra para recibir ayuda",
+      "readSteps": "Escucha el modelo o al adulto. Lee la misma frase tú. Haz pausas en los signos. Relee para comprender, no para correr.",
+      "sentence": "Elige una frase",
+      "readMyself": "He practicado esta frase",
+      "practiceDone": "Buen esfuerzo. Cuenta qué fue más fácil o dónde necesitas ayuda.",
+      "evidence": "¿Qué frase te ayudó a responder? Elígela en el texto.",
+      "evidenceGood": "Esa frase apoya la respuesta.",
+      "evidenceTry": "Relee esa frase. ¿Responde a la pregunta?",
+      "gist": "Cuenta la idea principal con tus palabras",
+      "reflect": "Guardar mi idea en esta pantalla",
+      "reflection": "Tu idea queda en esta pantalla. Coméntala con un adulto; no se ha evaluado.",
+      "frameHelp": "Cada marco tiene diez espacios. Toca para añadir o quitar una ficha.",
+      "make": "Forma este número",
+      "counter": "Espacio para ficha",
+      "total": "Total",
+      "tens": "Decenas",
+      "ones": "Unidades",
+      "placeHelp": "Diez unidades valen una decena. Forma un número e intercambia las piezas.",
+      "addOne": "Añadir una unidad",
+      "removeOne": "Quitar una unidad",
+      "exchange": "Cambiar diez unidades por una decena",
+      "unbundle": "Cambiar una decena por diez unidades",
+      "numberInput": "Formar un número de 0 a 99",
+      "buildNumber": "Formar este número",
+      "sameValue": "Las piezas cambiaron. El total sigue igual.",
+      "lineHelp": "Observa un ejemplo, salto a salto. Después prueba una pregunta similar.",
+      "nextStep": "Mostrar el siguiente paso",
+      "startAt": "Empieza en",
+      "jump": "Salto",
+      "nowTry": "Ahora tú",
+      "bridgeHint": "Llega primero a la siguiente decena. Después suma lo que queda.",
+      "subtractHint": "Retrocede primero hasta diez. Después resta lo que queda.",
+      "compareHelp": "Compara las cantidades. Cuenta o agrupa los puntos y relaciónalos con los números.",
+      "leftMore": "Hay más a la izquierda",
+      "rightMore": "Hay más a la derecha",
+      "equal": "La misma cantidad",
+      "known": "¿Qué sabemos?",
+      "find": "¿Qué buscamos?",
+      "model": "Mostrar con un modelo",
+      "part": "Parte",
+      "whole": "Total",
+      "externalIntro": "Otras herramientas para explorar con un adulto. Estos enlaces salen de DysKids; sus normas de privacidad y disponibilidad pueden variar. No se carga ninguna aplicación externa aquí.",
+      "researchNote": "Los enfoques educativos tienen apoyo científico. Estas nuevas actividades DysKids no se han evaluado de forma independiente y no diagnostican ni tratan la dislexia o la discalculia.",
+      "sourceLinks": "Referencias educativas",
+      "newWorkshops": "Más formas de practicar",
+      "readLink": "Sonidos, palabras e historias cortas",
+      "numLink": "Fichas, decenas y rectas numéricas",
+      "emptyWord": "Elige primero fichas de letras."
+    },
+    "words": [
+      [
+        "m",
+        "a",
+        "p",
+        "a"
+      ],
+      [
+        "l",
+        "o",
+        "m",
+        "a"
+      ],
+      [
+        "p",
+        "a",
+        "l",
+        "a"
+      ],
+      [
+        "m",
+        "a",
+        "m",
+        "á"
+      ]
+    ],
+    "stories": [
+      {
+        "title": "Mamá y Lola",
+        "patterns": "a, i, o; m, l. Prepara también la tilde de mamá.",
+        "sentences": [
+          "Mamá ama a Lola.",
+          "Lola mima a mamá."
+        ],
+        "question": "¿A quién mima Lola?",
+        "choices": [
+          "A mamá",
+          "A un gato",
+          "A un pato"
+        ],
+        "correct": 0,
+        "evidence": 1,
+        "parts": {
+          "Mamá": [
+            "M",
+            "a",
+            "m",
+            "á"
+          ],
+          "ama": [
+            "a",
+            "m",
+            "a"
+          ],
+          "Lola": [
+            "L",
+            "o",
+            "l",
+            "a"
+          ],
+          "mima": [
+            "m",
+            "i",
+            "m",
+            "a"
+          ],
+          "a": [
+            "a"
+          ]
+        }
+      },
+      {
+        "title": "El mapa",
+        "patterns": "a, e, i; m, p, s, l. Palabras de apoyo: tiene, está, mesa.",
+        "sentences": [
+          "Lola tiene un mapa.",
+          "El mapa está en la mesa."
+        ],
+        "question": "¿Dónde está el mapa?",
+        "choices": [
+          "En la mesa",
+          "En la cama",
+          "En la moto"
+        ],
+        "correct": 0,
+        "evidence": 1,
+        "parts": {
+          "mapa": [
+            "m",
+            "a",
+            "p",
+            "a"
+          ],
+          "Lola": [
+            "L",
+            "o",
+            "l",
+            "a"
+          ],
+          "mesa": [
+            "m",
+            "e",
+            "s",
+            "a"
+          ]
+        }
+      }
+    ],
+    "problems": [
+      "Hay 8 manzanas. Añade 5 manzanas más.",
+      "¿Cuántas manzanas hay en total?",
+      "Hay 12 libros. Añade 9 libros más.",
+      "¿Cuántos libros hay en total?"
+    ],
+    "resourceCopy": [
+      "Práctica de sonidos y letras. Los resultados varían entre estudios; el apoyo adulto importa.",
+      "Juego para comparar números pequeños. La investigación muestra algunas mejoras específicas, no un tratamiento general probado.",
+      "Herramientas visuales: marcos, bloques, fracciones y rectas numéricas. No son un tratamiento de la discalculia.",
+      "Aplicación de lectura estructurada con estudios publicados. El repositorio indica francés, español y portugués brasileño; la versión web aún no figura como lista."
+    ]
+  }
+}

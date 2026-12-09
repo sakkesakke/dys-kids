@@ -22,3 +22,6 @@ Working tools, multilingual guides, FAQs and install pages. No supplied evidence
 
 ## Accessibility & Inclusion
 Readable, left-aligned text; obvious task labels; large controls; keyboard focus; reduced motion; no timers, forced streaks or automatic audio. Retain reading space and page-color preferences.
+
+## Starter Learning Workshops
+The owner approved reading foundations, word building, short texts, supported rereading, comprehension, visual number representations, worked examples and external research resources. These starter exercises accompany teaching; they are not a complete curriculum, diagnostic assessment or independently validated treatment. Optional 15-second recordings stay in memory and are discarded on activity changes. No recordings are uploaded or graded.

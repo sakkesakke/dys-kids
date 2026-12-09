@@ -291,6 +291,18 @@ def resource_links(lang):
             f'<a href="/{lang}/faq/">{family[lang][2]}</a><a href="/{lang}/install/">{copy[0]}</a>'
             + ecosystem_links(lang) + '</div>')
 
+learning_content = json.loads((source / 'learning-content.json').read_text())
+
+def learning_start(lang, links=False):
+    ui = learning_content[lang]['ui']
+    def destination(route):
+        return f'href="/{lang}/#{route}"' if links else f'data-go="{route}"'
+    tag = 'a' if links else 'button'
+    rows = ''.join(f'<{tag} {destination(route)}>{html.escape(ui[label])}<small>{html.escape(ui[desc])}</small></{tag}>'
+                   for route, label, desc in [('readinglab', 'reading', 'readLink'), ('numberlab', 'numbers', 'numLink')])
+    return (f'<section class="learning-start"><h2>{html.escape(ui["newWorkshops"])}</h2><div class="actions">{rows}</div>'
+            + f'<{tag} {destination("resources")}>{html.escape(ui["resources"])}</{tag}></section>')
+
 for lang in languages:
     directory = out / lang
     directory.mkdir(exist_ok=True)
@@ -300,6 +312,11 @@ for lang in languages:
         + f'>{label}</a>' for code, label in languages.items()
     )
     page = localize_html(markup, lang).replace('__LANGUAGES__', '<div class="languages">' + links + '</div>')
+    ui = learning_content[lang]['ui']
+    page = page.replace('__LEARNING_START__', learning_start(lang))
+    page = page.replace('__LEARNING_NAV__', ''.join(f'<button data-go="{route}">{html.escape(ui[label])}</button>' for route, label in [('readinglab', 'reading'), ('numberlab', 'numbers'), ('resources', 'resources')]))
+    page = page.replace('__LEARNING_PRIVACY__', '<p class="learning-privacy">' + html.escape(ui['recordInfo']) + '</p>')
+    (directory / 'learning-data.js').write_text('const learningContent = ' + json.dumps(learning_content[lang], ensure_ascii=False).replace('<', '\\u003c') + ';\n')
     page = page.replace('__ECOSYSTEM_FOOTER__', '<div class="resource-links">' + ecosystem_links(lang) + '</div>')
     page = page.replace('<button id="roomy"', resource_links(lang) + '<button id="roomy"', 1)
     page = page.replace('href="/manifest.webmanifest"', f'href="/{lang}/manifest.webmanifest"')
@@ -330,11 +347,11 @@ for lang in languages:
 <link rel="icon" href="/icon-32.png" sizes="32x32"><link rel="apple-touch-icon" href="/icon-180.png"></head><body class="front"><a class="skip" href="#welcome">Skip to main content</a>
 <header class="front-header">__WORDMARK__<nav class="languages" aria-label="Navigation"><a href="/en/guides/">Blog</a><a href="/en/install/">Get the web app</a><a href="/en/faq/">FAQ</a><a href="/en/#about">For parents</a><a href="/en/" lang="en">English</a><a href="/fr/" lang="fr">Français</a><a href="/nl/" lang="nl">Nederlands</a><a href="/de/guides/" lang="de">Deutsch · Guides</a><a href="/es/guides/" lang="es">Español · Guías</a></nav></header>
 <main id="welcome" tabindex="-1"><section class="clubhouse" aria-labelledby="clubhouse-title"><div class="clubhouse-heading"><h1 id="clubhouse-title">A little help.<br>A big “I can.”</h1><p>Reading, homework and maths support for kids with dyslexia. One small step at a time.</p></div><div class="companion"><img src="/dys-kids-mascot.png" alt="A friendly fox waves beside a school notebook." width="720" height="720" fetchpriority="high"><p>Your pace. Your way.</p></div><div class="clubhouse-choices"><h2>What would help today?</h2><div class="activity-choices"><a class="activity-choice activity-read" href="/en/#school"><svg class="activity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 5 0 8 2 3-2 5-3 8-2v14c-3-1-5 0-8 2-3-2-5-3-8-2z"/><path d="M12 7v14"/></svg><span><strong>Listen to my text</strong><span>Paste school text and hear it a little at a time.</span></span></a><a class="activity-choice activity-homework" href="/en/#homework"><svg class="activity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 3h6v4H9zM9 11h6M9 15h6"/></svg><span><strong>Homework help</strong><span>One small step at a time.</span></span></a><a class="activity-choice activity-math" href="/en/#math"><svg class="activity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 8h4M9 6v4M15 8h3M7 15l4 4m0-4-4 4M15 15h3m-3 3h3"/></svg><span><strong>Math practice</strong><span>See the steps. Work at your own pace.</span></span></a><a class="activity-choice activity-play" href="/en/#quest"><svg class="activity-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 8 7 4-7 4z"/><circle cx="12" cy="12" r="10"/></svg><span><strong>Play a number game</strong><span>No timer, just your pace.</span></span></a></div><p class="chooser-note">Free to use. No account needed.</p></div></section>
-<section class="welcome-demo" aria-labelledby="sample-title"><div><h2 id="sample-title">Big question?<br>Start with one small step.</h2><p>Try an example together. A hint helps your child find a way forward.</p><a class="text-link" href="/en/#homework">Try homework help</a></div><div class="sample-work"><p class="sample-question">You have <strong>16 books</strong>. A friend brings <strong>7 more</strong>. How many now?</p><details><summary>Show me one step</summary><p>Split 7 into 4 and 3. Add 4 to reach 20. Now add the last 3 books.</p><div class="sample-sum" aria-label="16 plus 4 equals 20. Then add 3."><span>16</span><span>+ 4</span><strong>20</strong><span>+ 3</span></div><a href="/en/#homework">Try your own question</a></details></div></section>
+__ROOT_LEARNING_START__<section class="welcome-demo" aria-labelledby="sample-title"><div><h2 id="sample-title">Big question?<br>Start with one small step.</h2><p>Try an example together. A hint helps your child find a way forward.</p><a class="text-link" href="/en/#homework">Try homework help</a></div><div class="sample-work"><p class="sample-question">You have <strong>16 books</strong>. A friend brings <strong>7 more</strong>. How many now?</p><details><summary>Show me one step</summary><p>Split 7 into 4 and 3. Add 4 to reach 20. Now add the last 3 books.</p><div class="sample-sum" aria-label="16 plus 4 equals 20. Then add 3."><span>16</span><span>+ 4</span><strong>20</strong><span>+ 3</span></div><a href="/en/#homework">Try your own question</a></details></div></section>
 <section class="parent-welcome"><div><h2>A little less stuck.<br>A little more together.</h2><p>For parents and teachers: start with what your child needs today. Let them choose to listen, break a task into steps, or explore numbers.</p><div class="front-actions"><a class="primary start-link" href="/en/#about">For parents and teachers</a><a class="text-link" href="/en/faq/">How DysKids works</a></div></div><ul><li><strong>Space to try</strong><span>No countdowns or pressure to keep a streak.</span></li><li><strong>Practical support</strong><span>Read-aloud, checklists and visual maths tools.</span></li><li><strong>Clear expectations</strong><span>A support tool alongside teaching. No diagnosis or treatment.</span></li></ul></section>
 __NOTES__<section class="take-along"><div><h2>A little help, ready when you are.</h2><p>Add DysKids to your phone or tablet.</p></div><a class="primary start-link" href="/en/install/">Install the free web app</a></section></main>
 <footer class="creator"><div class="resource-links"><a href="https://brainmode.dyskids.app/" rel="noreferrer">BrainMode reading preferences</a><a href="/ecosystem/">Our projects</a></div><a href="/en/faq/">Family and privacy information</a> · <a href="mailto:hello@dyskids.app">hello@dyskids.app</a><p>Created and owned by Said Amghar. © 2026 Said Amghar. All rights reserved.</p></footer><script src="/install.js"></script></body></html>
-'''.replace('__NOTES__', field_notes('en')).replace('__WORDMARK__', wordmark).replace('__ROOT_META__', metadata('/', 'Dys Kids | Homework help for kids with dyslexia', descriptions['en'])))
+'''.replace('__ROOT_LEARNING_START__', learning_start('en', links=True)).replace('__NOTES__', field_notes('en')).replace('__WORDMARK__', wordmark).replace('__ROOT_META__', metadata('/', 'Dys Kids | Homework help for kids with dyslexia', descriptions['en'])))
 if extra_locales:
     root_page = out / 'index.html'
     root_page.write_text(root_page.read_text().replace('href="/de/guides/" lang="de">Deutsch · Guides', 'href="/de/" lang="de">Deutsch').replace('href="/es/guides/" lang="es">Español · Guías', 'href="/es/" lang="es">Español'))
@@ -499,7 +516,7 @@ if origin:
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + '</urlset>')
 else:
     (out / 'sitemap.xml').unlink(missing_ok=True)
-style_content = (source / 'styles.css').read_text() + '\n' + (source / 'clubhouse.css').read_text() + '''
+style_content = (source / 'styles.css').read_text() + '\n' + (source / 'clubhouse.css').read_text() + '\n' + (source / 'learning.css').read_text() + '''
 .brand { display: inline-flex; align-items: center; gap: .45rem }
 .brand img { border-radius: .45rem }
 .languages { display: flex; flex-wrap: wrap; gap: .35rem .65rem }
@@ -551,7 +568,8 @@ for lang in languages:
     (out / lang / 'manifest.webmanifest').write_text(json.dumps(localized, ensure_ascii=False, indent=2))
 copyfile(source / 'install.js', out / 'install.js')
 copyfile(source / 'instruction-practice.css', out / 'instruction-practice.css')
-assets = ['/', '/dys-kids-logo.webp', '/dys-kids-mascot.webp', '/dys-kids-friends.webp', '/ocr-models.js', '/styles.css', f'/{style_asset}', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
+copyfile(source / 'learning.js', out / 'learning.js')
+assets = ['/learning.js', *(f'/{code}/learning-data.js' for code in languages), '/', '/dys-kids-logo.webp', '/dys-kids-mascot.webp', '/dys-kids-friends.webp', '/ocr-models.js', '/styles.css', f'/{style_asset}', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
 for lang in languages:
     assets.extend([f'/{lang}/', f'/{lang}/manifest.webmanifest', *(f'/{lang}/{name}' for name in ('app.js', 'math.js', 'homework.js', 'coach.js'))])
 assets.extend(guide_paths)
