@@ -1518,5 +1518,25 @@
   "Read the question": {
     "de": "Frage vorlesen",
     "es": "Escuchar la pregunta"
+  },
+  "No timer, just your pace.": {
+    "de": "Ohne Zeitdruck, in deinem Tempo.",
+    "es": "Sin cronómetro, a tu ritmo."
+  },
+  "Go at your own pace.": {
+    "de": "Lerne in deinem Tempo.",
+    "es": "Avanza a tu ritmo."
+  },
+  "Your pace. Your way.": {
+    "de": "Dein Tempo. Dein Weg.",
+    "es": "Tu ritmo. Tu manera."
+  },
+  "Listen, take a break, or try again. Small steps count.": {
+    "de": "Höre zu, mache eine Pause oder versuche es noch einmal. Kleine Schritte zählen.",
+    "es": "Escucha, descansa o vuelve a intentarlo. Cada pequeño paso cuenta."
+  },
+  "Choose an activity": {
+    "de": "Wähle eine Aktivität",
+    "es": "Elige una actividad"
   }
 }
