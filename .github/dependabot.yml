@@ -1,0 +1,12 @@
+version: 2
+updates:
+  # Monthly check for new versions of the GitHub Actions in .github/workflows.
+  # All updates arrive together in one pull request; review SHAs and release notes before merging.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      github-actions:
+        patterns: ["*"]
+    open-pull-requests-limit: 3
