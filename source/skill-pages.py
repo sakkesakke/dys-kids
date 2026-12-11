@@ -123,7 +123,7 @@ def build_skill_pages(write, languages):
             if i in (0,1):
                 hub=HUB[lang]; offset=0 if i==0 else 3
                 example,tasks,answers=hub[offset:offset+3]
-            graphic=(frame(8) if i in (1,4) else '')
+            graphic = frame(10) + frame(5) if i == 1 else frame(8) if i == 4 else ''
             sheetgraphic=(frame()+frame()) if i==1 else (frame()+frame()+frame()+frame()) if i==4 else line if i==6 else ''
             reference=21 if reading and i!=3 else 14 if i==3 else 26
             refname={21:'Foundational Skills to Support Reading for Understanding (2016, revised 2019)',14:'Improving Reading Comprehension (2010)',26:'Assisting Students Struggling with Mathematics (2021)'}[reference]
