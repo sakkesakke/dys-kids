@@ -33,6 +33,7 @@ jobs:
         run: |
           python tools/audit_static.py
           python tools/check_cross_brand.py
+          python tools/check_skill_pages.py
           python - <<'PY'
           from pathlib import Path
           import re
