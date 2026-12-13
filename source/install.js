@@ -35,7 +35,7 @@ if (installButton && installState) {
     } finally {
       installButton.disabled = false;
       installButton.hidden = true;
-      document.querySelector('#install-heading').focus();
+      if (!installDismissed || installDismissed.hidden) document.querySelector('#install-heading').focus();
     }
   });
   window.addEventListener('appinstalled', showInstalled);
