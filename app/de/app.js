@@ -335,7 +335,12 @@ function bindPractice(){
  $('nextWord').onclick=()=>{wordIndex=(wordIndex+1)%practiceWords.length;show();answer.focus()};
  show();
 }
-render(Boolean(location.hash));
+// The initial document already contains the localized home screen.
+if (location.hash) render(true);
+else {
+ document.querySelector('main h1')?.classList.add('page-title');
+ document.querySelectorAll('nav [data-go="home"]').forEach(link=>link.setAttribute('aria-current','page'));
+}
 
 // A small, untimed practice activity. Answers are kept only in this screen.
 function bindQuest(){
