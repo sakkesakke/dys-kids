@@ -82,7 +82,10 @@
    ({sounds,build,stories,fluency,meaning,frames,place,line,compare,problems})[tab]();
    if (focus) { get('lab-title').tabIndex = -1; get('lab-title').focus(); }
   };
-  document.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>{tab=b.dataset.lab;draw(true);});
+  document.querySelectorAll('[data-lab]').forEach(b=>b.onclick=()=>{if (tab === b.dataset.lab) return;
+    tab = b.dataset.lab;
+    history.pushState(null, '', '#' + page + '/' + tab);
+    draw(true);});
   draw(false);
  };
  function focusActivity(id) { const control = get(id); if (control && !control.disabled) control.focus(); else { get('lab-title').tabIndex=-1; get('lab-title').focus(); } }
@@ -106,13 +109,14 @@
    get('lab-activity').innerHTML = title('build')+`<p>${h(t('buildHelp'))}</p><p>${h(t('word'))}: <strong id="build-target" class="lab-large">${h(word)}</strong></p><div class="actions">${button('build-hide','hideWord')}${button('lab-listen','listen')}${button('lab-stop','stopAudio')}</div><div id="build-tiles-stage"><div id="build-bank" class="letter-choices" role="group" aria-label="${h(t('tiles'))}">${bank.map((letter,i)=>`<button type="button" data-tile="${i}">${h(letter)}</button>`).join('')}</div><p>${h(t('selected'))}: <strong id="build-selected" class="lab-large" aria-live="polite"></strong></p><div class="actions">${button('build-undo','undo')}${button('build-check','check','class="primary"')}</div></div><form id="build-memory" hidden><label for="build-spelling">${h(t('write'))}</label><input id="build-spelling" autocomplete="off" spellcheck="false" autocapitalize="none" maxlength="40" required><button class="primary">${h(t('check'))}</button></form>${status()}<div class="actions">${button('build-show','showWord')}${button('build-next','next')}</div>`;
    audioActions(word);
    const update=()=>{get('build-selected').textContent=selected.map(i=>bank[i]).join('');document.querySelectorAll('[data-tile]').forEach(b=>b.disabled=selected.includes(Number(b.dataset.tile)));get('build-undo').disabled=!selected.length;};
-   document.querySelectorAll('[data-tile]').forEach(b=>b.onclick=()=>{selected.push(Number(b.dataset.tile));update();});
+   document.querySelectorAll('[data-tile]').forEach(b=>b.onclick=()=>{selected.push(Number(b.dataset.tile));update();
+    (document.querySelector('[data-tile]:enabled') || get('build-check')).focus();});
    get('build-hide').onclick=()=>{get('build-target').hidden=!get('build-target').hidden;get('build-hide').textContent=t(get('build-target').hidden?'showWord':'hideWord');};
    get('build-undo').onclick=()=>{selected.pop();update();};
    get('build-check').onclick=()=>{
     if(!selected.length){message(t('emptyWord'));return;}
     if(normalize(selected.map(i=>bank[i]).join(''))!==normalize(word)){message(t('again'));return;}
-    get('build-target').hidden=true;get('build-tiles-stage').hidden=true;get('build-memory').hidden=false;get('build-spelling').focus();message(t('write'));
+    get('build-target').hidden=true;get('build-hide').textContent=t('showWord');get('build-tiles-stage').hidden=true;get('build-memory').hidden=false;get('build-spelling').focus();message(t('write'));
    };
    get('build-memory').onsubmit=event=>{event.preventDefault();message(t(normalize(get('build-spelling').value)===normalize(word)?'correct':'again'));};
    get('build-show').onclick=()=>{get('build-target').hidden=false;get('build-hide').textContent=t('hideWord');};
@@ -172,11 +176,22 @@
   const jumps=history.slice(1).map((n,i)=>{const from=20+history[i]*20,to=20+n*20;return `<path d="M ${from} 60 Q ${(from+to)/2} ${i%2===0?5:22} ${to} 60" fill="none" stroke="#9c4718" stroke-width="3"/>`;}).join('');
   return `<div class="number-line-scroll" tabindex="0" role="img" aria-label="${h(t('line'))}: ${history.join(', ')}"><svg viewBox="0 0 640 110" width="640" height="110" aria-hidden="true"><line x1="20" y1="65" x2="620" y2="65" stroke="currentColor" stroke-width="2"/>${ticks}${jumps}<circle cx="${20+current*20}" cy="65" r="7" fill="#146457"/></svg></div>`;
  }
+ function centerNumber(current) {
+  const viewport = get('lab-activity').querySelector('.number-line-scroll');
+  viewport.scrollLeft = 20 + current * 20 - viewport.clientWidth / 2;
+ }
  function line() {
   let round=0,step=0;const examples=[{a:16,b:7,jumps:[4,3],tryA:12,tryB:9},{a:8,b:5,jumps:[2,3],tryA:7,tryB:6},{a:14,b:-6,jumps:[-4,-2],tryA:13,tryB:-5}];
   const draw=()=>{message('');const e=examples[round],hist=[e.a];for(let i=0;i<step;i++)hist.push(hist.at(-1)+e.jumps[i]);const current=hist.at(-1),op=e.b<0?'−':'+';
    get('lab-activity').innerHTML=title('line')+`<p>${h(t('lineHelp'))}</p><p class="lab-large">${e.a} ${op} ${Math.abs(e.b)} = ${step===e.jumps.length?current:'?'}</p>${numberLine(current,hist)}<ol class="line-working" aria-live="polite"><li>${h(t('startAt'))} ${e.a}.</li>${e.jumps.slice(0,step).map((jump,i)=>`<li>${h(t('jump'))}: ${hist[i]} ${jump<0?'−':'+'} ${Math.abs(jump)} = ${hist[i+1]}.</li>`).join('')}</ol><div class="actions">${button('line-step','nextStep',step===e.jumps.length?'disabled':'class="primary"')}${button('line-reset','reset')}${button('line-next','next')}</div><form id="line-transfer"><h3>${h(t('nowTry'))}: ${e.tryA} ${op} ${Math.abs(e.tryB)} = ?</h3><p>${h(t(e.b<0?'subtractHint':'bridgeHint'))}</p><label for="line-answer">${h(t('answer'))}</label><input id="line-answer" type="number" min="0" max="30" step="1" inputmode="numeric" required><button class="primary">${h(t('check'))}</button></form>${status()}`;
-   get('line-step').onclick=()=>{step++;draw();message(`${t('jump')}: ${e.jumps.slice(0,step).reduce((sum,n)=>sum+n,e.a)}`);focusActivity('line-step');};get('line-reset').onclick=()=>{step=0;draw();focusActivity('line-reset');};get('line-next').onclick=()=>{round=(round+1)%examples.length;step=0;draw();focusActivity('line-next');};get('line-transfer').onsubmit=event=>{event.preventDefault();message(t(Number(get('line-answer').value)===e.tryA+e.tryB?'correct':'again'));};
+   centerNumber(current);
+   const advance = next => {
+    const answer = get('line-answer').value;
+    step = next;
+    draw();
+    get('line-answer').value = answer;
+   };
+   get('line-step').onclick=()=>{advance(step+1);message(`${t('jump')}: ${e.jumps.slice(0,step).reduce((sum,n)=>sum+n,e.a)}`);focusActivity('line-step');};get('line-reset').onclick=()=>{advance(0);focusActivity('line-reset');};get('line-next').onclick=()=>{round=(round+1)%examples.length;step=0;draw();focusActivity('line-next');};get('line-transfer').onsubmit=event=>{event.preventDefault();message(t(Number(get('line-answer').value)===e.tryA+e.tryB?'correct':'again'));};
   };draw();
  }
  function compare() {
@@ -184,7 +199,12 @@
   const draw=()=>{message('');const [a,b]=pairs[round];get('lab-activity').innerHTML=title('compare')+`<p>${h(t('compareHelp'))}</p><div class="quantity-pair"><section aria-label="${a}">${dots(a)}<strong class="lab-large">${a}</strong></section><section aria-label="${b}">${dots(b)}<strong class="lab-large">${b}</strong></section></div><div class="actions">${button('compare-left','leftMore')}${button('compare-equal','equal')}${button('compare-right','rightMore')}</div>${status()}${button('compare-next','next')}`;for(const [id,correct]of[['left',a>b],['equal',a===b],['right',a<b]])get('compare-'+id).onclick=()=>message(t(correct?'correct':'again'));get('compare-next').onclick=()=>{round=(round+1)%pairs.length;draw();focusActivity('compare-next');};};draw();
  }
  function problems() {
-  let step=0;const draw=()=>{message('');get('lab-activity').innerHTML=title('problems')+`<p class="lab-passage">${h(C.problems[0])}</p><h3>${h(t('known'))}</h3><p>8 + 5</p><h3>${h(t('find'))}</h3><p>${h(C.problems[1])}</p><h3>${h(t('model'))}</h3><div class="part-whole"><div><span>${h(t('part'))}: 8</span><span>${h(t('part'))}: 5</span></div><strong>${h(t('whole'))}: ${step===2?'13':'?'}</strong></div><div class="problem-model">${dots(8)}<span>+</span>${dots(5)}</div><p class="lab-equivalence" id="problem-working" role="status">${step===0?'8 + 5 = ?':step===1?'8 + 2 = 10; 5 = 2 + 3':'10 + 3 = 13'}</p>${button('problem-step','nextStep',step===2?'disabled':'class="primary"')}<form id="problem-transfer"><h3>${h(t('nowTry'))}</h3><p>${h(C.problems[2])}</p><label for="problem-answer">${h(C.problems[3])}</label><input id="problem-answer" type="number" min="0" max="99" step="1" inputmode="numeric" required><button class="primary">${h(t('check'))}</button></form>${status()}`;get('problem-step').onclick=()=>{step++;draw();message(get('problem-working').textContent);focusActivity('problem-step');};get('problem-transfer').onsubmit=e=>{e.preventDefault();message(t(Number(get('problem-answer').value)===21?'correct':'again'));};};draw();
+  let step=0;const draw=()=>{message('');get('lab-activity').innerHTML=title('problems')+`<p class="lab-passage">${h(C.problems[0])}</p><h3>${h(t('known'))}</h3><p>8 + 5</p><h3>${h(t('find'))}</h3><p>${h(C.problems[1])}</p><h3>${h(t('model'))}</h3><div class="part-whole"><div><span>${h(t('part'))}: 8</span><span>${h(t('part'))}: 5</span></div><strong>${h(t('whole'))}: ${step===2?'13':'?'}</strong></div><div class="problem-model">${dots(8)}<span>+</span>${dots(5)}</div><p class="lab-equivalence" id="problem-working" role="status">${step===0?'8 + 5 = ?':step===1?'8 + 2 = 10; 5 = 2 + 3':'10 + 3 = 13'}</p>${button('problem-step','nextStep',step===2?'disabled':'class="primary"')}<form id="problem-transfer"><h3>${h(t('nowTry'))}</h3><p>${h(C.problems[2])}</p><label for="problem-answer">${h(C.problems[3])}</label><input id="problem-answer" type="number" min="0" max="99" step="1" inputmode="numeric" required><button class="primary">${h(t('check'))}</button></form>${status()}`;get('problem-step').onclick=()=>{
+    const answer = get('problem-answer').value;
+    step++;
+    draw();
+    get('problem-answer').value = answer;
+    message(get('problem-working').textContent);focusActivity('problem-step');};get('problem-transfer').onsubmit=e=>{e.preventDefault();message(t(Number(get('problem-answer').value)===21?'correct':'again'));};};draw();
  }
  function resources() {
   const links=[['GraphoGame','https://graphogame.com/'],['The Number Race','https://www.thenumberrace.com/'],['Math Learning Center','https://www.mathlearningcenter.org/apps'],['Kalulu','https://github.com/Excello-Recherche-Education/Kalulu-Frontend']];

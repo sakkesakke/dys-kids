@@ -210,15 +210,30 @@ function bindSchool(){
   if(!title){$('assignment').focus();return}
   if(title===plan?.title)return;
   plan={title,steps:['Read or listen to the instructions','Pick one small part to start','Work on that part and take a short break','Check your work against the instructions'].map(text=>({text,done:false}))};
-  save('plan',plan);showPlan();
+  savePlan();showPlan();
  };
  $('stepForm').onsubmit=event=>{
   event.preventDefault();
   const text=$('step').value.trim();
   if(!text||!plan)return;
-  plan.steps.push({text,done:false});save('plan',plan);$('step').value='';showPlan();$('step').focus();
+  plan.steps.push({text,done:false});savePlan();$('step').value='';showPlan();$('step').focus();
  };
  showPiece();showPlan();
+}
+let planSaved = true;
+function savePlan(){
+ planSaved = save('plan',plan);
+ const notice = $('plan-notice');
+ if(notice) notice.textContent = planSaved ? '' : planWarning();
+}
+function planWarning(){
+ return ({
+  en: "Changes are temporary. Browser storage is unavailable.",
+  fr: "Modifications temporaires. Le stockage du navigateur est indisponible.",
+  nl: "Wijzigingen zijn tijdelijk. Browseropslag is niet beschikbaar.",
+  de: "Änderungen sind nur vorübergehend. Der Browserspeicher ist nicht verfügbar.",
+  es: "Cambios temporales. El almacenamiento del navegador no está disponible."
+ })[document.documentElement.lang];
 }
 function showPlan(){
  $('stepForm').hidden=!plan;
@@ -226,11 +241,15 @@ function showPlan(){
  const title=document.createElement('h3');title.textContent=plan.title;
  const progress=document.createElement('p');progress.setAttribute('role','status');
  function count(){progress.textContent=plan.steps.filter(s=>s.done).length+' of '+plan.steps.length+' steps done'}
- $('plan').replaceChildren(title,progress);
+ const notice=document.createElement('div');
+ notice.id='plan-notice';
+ notice.setAttribute('role','alert');
+ if(!planSaved) notice.textContent=planWarning();
+ $('plan').replaceChildren(title,progress,notice);
  plan.steps.forEach(step=>{
   const label=document.createElement('label');label.className='check';
   const input=document.createElement('input');input.type='checkbox';input.checked=step.done;
-  input.onchange=()=>{step.done=input.checked;save('plan',plan);count()};
+  input.onchange=()=>{step.done=input.checked;savePlan();count()};
   label.append(input,step.text);$('plan').append(label);
  });
  count();

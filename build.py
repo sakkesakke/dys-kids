@@ -61,6 +61,8 @@ word_sets = {
 }
 
 origin = os.environ.get('DYS_KIDS_PUBLIC_ORIGIN', '').rstrip('/')
+if os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('GITHUB_REF') == 'refs/heads/main' and origin != 'https://dyskids.app':
+    raise ValueError('Main branch builds require https://dyskids.app')
 if origin:
     parsed = urlsplit(origin)
     if parsed.scheme != 'https' or not parsed.hostname or parsed.netloc != parsed.hostname or parsed.path or parsed.query or parsed.fragment:
@@ -530,7 +532,7 @@ if not re.fullmatch(r'[A-Za-z0-9-]{8,128}', indexnow_key):
 (out / f'{indexnow_key}.txt').write_text(indexnow_key)
 if origin:
     urls = ['/', *(f'/{code}/' for code in languages), *guide_paths]
-    entries = ''.join(f'<url><loc>{origin}{url}</loc><lastmod>{"2026-11-28" if url == "/ecosystem/" else "2026-12-09" if any(url.endswith("/" + slug + "/") for slug in skill_namespace["SLUGS"]) else "2026-11-25"}</lastmod></url>' for url in urls)
+    entries = ''.join(f'<url><loc>{origin}{url}</loc></url>' for url in urls)
     (out / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + entries + '</urlset>')
 else:
     (out / 'sitemap.xml').unlink(missing_ok=True)
@@ -598,35 +600,7 @@ digest = hashlib.sha256()
 for url in assets:
     path = out / url.lstrip('/')
     digest.update((path / 'index.html' if url.endswith('/') else path).read_bytes())
+worker = (source / 'service-worker.js').read_text()
+digest.update(worker.encode())
 cache = 'dys-kids-' + digest.hexdigest()[:12]
-(out / 'sw.js').write_text(f"""const cacheName = {json.dumps(cache)};
-const assets = {json.dumps(assets)};
-self.addEventListener('install', event => {{
-  event.waitUntil(caches.open(cacheName).then(cache => cache.addAll(assets)).then(() => self.skipWaiting()));
-}});
-self.addEventListener('activate', event => {{
-  event.waitUntil(caches.keys().then(keys => Promise.all(keys
-    .filter(key => key.startsWith('dys-kids-') && key !== cacheName)
-    .map(key => caches.delete(key)))).then(() => self.clients.claim()));
-}});
-self.addEventListener('fetch', event => {{
-  const url = new URL(event.request.url);
-  if (event.request.method !== 'GET' || url.origin !== self.location.origin
-      || !assets.includes(url.pathname)) return;
-  event.respondWith((async () => {{
-    const cache = await caches.open(cacheName);
-    try {{
-      const response = await fetch(event.request, {{cache: 'no-cache'}});
-      if (response.ok) {{
-        await cache.put(url.pathname, response.clone());
-        return response;
-      }}
-      return (await cache.match(url.pathname)) || response;
-    }} catch (error) {{
-      const saved = await cache.match(url.pathname);
-      if (saved) return saved;
-      throw error;
-    }}
-  }})());
-}});
-""")
+(out / 'sw.js').write_text(f"const cacheName = {json.dumps(cache)};\nconst assets = {json.dumps(assets)};\n" + worker)
