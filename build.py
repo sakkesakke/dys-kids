@@ -596,6 +596,30 @@ assets.extend(guide_paths)
 assets.extend(['/skill-pages.css', '/print-sheet.js'])
 assets.append('/instruction-practice.css')
 assets.append('/ecosystem.css')
+# Cache compact artwork for offline use. Large screens can request the original.
+responsive_assets = []
+image_options = {}
+for stem, width, sizes in [
+    ('dys-kids-mascot', 192, '(max-width: 650px) 64px, clamp(160px, 24vw, 304px)'),
+    ('dys-kids-logo', 240, '(max-width: 650px) 120px, 160px'),
+]:
+    with Image.open(out / f'{stem}.webp') as original:
+        small = original.copy()
+        small.thumbnail((width, width * 2), Image.Resampling.LANCZOS)
+        variant = f'{stem}-{width}.webp'
+        small.save(out / variant, 'WEBP', quality=84, method=6)
+        responsive_assets.append('/' + variant)
+        image_options[stem] = (f'srcset="/{variant} {small.width}w, /{stem}.webp {original.width}w" '
+                               f'sizes="{sizes}" decoding="async"')
+
+for entry in [out / 'index.html', *(out / lang / 'index.html' for lang in languages)]:
+    document = entry.read_text()
+    for stem, options in image_options.items():
+        src = f'src="/{stem}.webp"'
+        document = document.replace(src, src + ' ' + options)
+    # Classic deferred scripts preserve dependency order.
+    entry.write_text(document.replace('<script src=', '<script defer src='))
+assets.extend(responsive_assets)
 digest = hashlib.sha256()
 for url in assets:
     path = out / url.lstrip('/')

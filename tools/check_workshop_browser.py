@@ -33,7 +33,7 @@ with sync_playwright() as pw:
   p.press('#assignment','Enter')
   p.reload()
   assert p.input_value('#assignment')=='Test '+lang
-  p.evaluate("Storage.prototype.setItem=()=>{throw Error('blocked')}")
+  p.evaluate("void (Storage.prototype.setItem=()=>{throw Error('blocked')})")
   p.locator('#plan input').first.check()
   assert p.inner_text('#plan-notice')
   p.goto(base+'#readinglab/build')
