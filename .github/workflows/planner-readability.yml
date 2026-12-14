@@ -48,3 +48,8 @@ jobs:
             audit-results/learning-workshops
           if-no-files-found: warn
           retention-days: 14
+
+# Cancel superseded runs so repeated pushes cannot accumulate jobs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
