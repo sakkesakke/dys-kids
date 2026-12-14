@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   build:
+    timeout-minutes: 30
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,3 +29,8 @@ jobs:
           assert '/instruction-practice.css' in Path('app/sw.js').read_text()
           print('GUIDE_BUILD_OUTPUT=' + json.dumps({name: base64.b64encode(Path(name).read_bytes()).decode() for name in ['app/en/guides/one-instruction-at-a-time/index.html', 'app/sw.js']}))
           PY
+
+# Cancel superseded runs so repeated pushes cannot accumulate jobs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true

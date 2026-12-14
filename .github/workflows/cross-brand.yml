@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   links:
+    timeout-minutes: 10
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,3 +31,8 @@ jobs:
           for path in files:
               print('CROSS_BUILD_FILE=' + json.dumps({'path': str(path), 'base64': base64.b64encode(path.read_bytes()).decode()}))
           PY
+
+# Cancel superseded runs so repeated pushes cannot accumulate jobs.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
