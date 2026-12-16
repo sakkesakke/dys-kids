@@ -55,6 +55,7 @@ function bindHomeworkCoach() {
         status.textContent = "Het voorlezen startte niet. Lees de hint hierboven.";
       }
     };
+    window.DysKidsHighlight?.attach(speech, output);
     window.speechSynthesis.speak(speech);
   };
 }

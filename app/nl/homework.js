@@ -207,6 +207,7 @@ function bindHomework() {
         status.textContent = "Het voorlezen startte niet. Probeer een andere taal of lees de tekst hierboven.";
       }
     };
+    window.DysKidsHighlight?.attach(speech, $('homework-piece'));
     window.speechSynthesis.speak(speech);
   };
 

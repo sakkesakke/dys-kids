@@ -201,6 +201,7 @@ function bindSchool(){
   speech.lang = voice.lang;
   speech.voice = voice;
   speech.onerror=event=>{if(!['interrupted','canceled'].includes(event.error)&&$('readingStatus'))$('readingStatus').textContent='Read aloud could not start. Check your browser’s voice settings.'};
+  window.DysKidsHighlight?.attach(speech, $('piece'));
   window.speechSynthesis.speak(speech);
  };
  $('assignment').value=plan?.title||'';
@@ -368,7 +369,9 @@ function bindQuest(){
  $('quest-speak').onclick=async()=>{
   const voice=await getLocalVoice(language);
   if(!voice || !window.SpeechSynthesisUtterance){$('quest-hint-text').textContent='No on-device voice is available for this language. You can still read the text.';return}
-  stopAudio();const speech=new SpeechSynthesisUtterance($('quest-question').textContent);speech.voice=voice;speech.lang=voice.lang;speech.rate=Number(pace);window.speechSynthesis.speak(speech);
+  stopAudio();const speech=new SpeechSynthesisUtterance($('quest-question').textContent);speech.voice=voice;speech.lang=voice.lang;speech.rate=Number(pace);
+  window.DysKidsHighlight?.attach(speech, $('quest-question'));
+  window.speechSynthesis.speak(speech);
  };
  $('quest-hint').onclick=()=>{$('quest-hint-text').textContent='Start with the first number. Count on using the second group of dots.'};
  $('quest-next').onclick=()=>{if(current<rounds.length-1){current++;draw();$('quest-title').focus()}else{$('quest-feedback').textContent='You finished! You can play again whenever you like.';$('quest-next').textContent='Play again';$('quest-next').onclick=()=>{current=0;draw();bindQuest()}}};

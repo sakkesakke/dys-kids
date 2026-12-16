@@ -55,6 +55,7 @@ function bindHomeworkCoach() {
         status.textContent = 'Audio could not start. Read the hint above.';
       }
     };
+    window.DysKidsHighlight?.attach(speech, output);
     window.speechSynthesis.speak(speech);
   };
 }

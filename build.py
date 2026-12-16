@@ -589,7 +589,7 @@ for lang in languages:
 copyfile(source / 'install.js', out / 'install.js')
 copyfile(source / 'instruction-practice.css', out / 'instruction-practice.css')
 copyfile(source / 'learning.js', out / 'learning.js')
-for filename in ('reading-settings.css', 'reading-settings.js'):
+for filename in ('reading-settings.css', 'reading-settings.js', 'word-highlight.css', 'word-highlight.js'):
     copyfile(source / filename, out / filename)
 assets = ['/learning.js', *(f'/{code}/learning-data.js' for code in languages), '/', '/dys-kids-logo.webp', '/dys-kids-mascot.webp', '/dys-kids-friends.webp', '/ocr-models.js', '/styles.css', f'/{style_asset}', '/install.js', '/manifest.webmanifest', '/icon-32.png', '/icon-180.png', '/icon-192.png', '/icon-512.png']
 for lang in languages:
@@ -598,7 +598,7 @@ assets.extend(guide_paths)
 assets.extend(['/skill-pages.css', '/print-sheet.js'])
 assets.append('/instruction-practice.css')
 assets.append('/ecosystem.css')
-assets.extend(['/reading-settings.css', '/reading-settings.js'])
+assets.extend(['/reading-settings.css', '/reading-settings.js', '/word-highlight.css', '/word-highlight.js'])
 # Cache compact artwork for offline use. Large screens can request the original.
 responsive_assets = []
 image_options = {}
@@ -624,9 +624,12 @@ for entry in [out / 'index.html', *(out / lang / 'index.html' for lang in langua
     entry.write_text(document.replace('<script src=', '<script defer src='))
 assets.extend(responsive_assets)
 # Every page loads the reading settings first and without defer, so saved choices apply before drawing.
+# Word highlighting loads with them, before the app scripts that use it.
 # This runs after the step above that adds defer to the other scripts.
 reading_settings = ('\n<link rel="stylesheet" href="/reading-settings.css">\n'
-                    '<script src="/reading-settings.js"></script>\n')
+                    '<script src="/reading-settings.js"></script>\n'
+                    '<link rel="stylesheet" href="/word-highlight.css">\n'
+                    '<script src="/word-highlight.js"></script>\n')
 for page in out.rglob('*.html'):
     content, added = re.subn(r'<meta name="viewport"[^>]*>', lambda m: m[0] + reading_settings, page.read_text(), count=1)
     if not added:
