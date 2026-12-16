@@ -207,6 +207,7 @@ function bindHomework() {
         status.textContent = "La lecture n’a pas démarré. Essaie une autre langue ou lis le texte ci-dessus.";
       }
     };
+    window.DysKidsHighlight?.attach(speech, $('homework-piece'));
     window.speechSynthesis.speak(speech);
   };
 

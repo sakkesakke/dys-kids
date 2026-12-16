@@ -207,6 +207,7 @@ function bindHomework() {
         status.textContent = "No se pudo iniciar el audio. Prueba otro idioma de voz o lee el texto de arriba.";
       }
     };
+    window.DysKidsHighlight?.attach(speech, $('homework-piece'));
     window.speechSynthesis.speak(speech);
   };
 

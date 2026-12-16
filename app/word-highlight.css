@@ -1,0 +1,15 @@
+/* DysKids word highlighting during read-aloud */
+.dk-word { border-radius: 4px; }
+.dk-word-now {
+  background: #ffd84d;
+  color: #183f3c;
+  box-shadow: 0 0 0 3px #ffd84d;
+  text-decoration: underline 2px;
+  text-underline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dk-word { transition: background-color .08s, box-shadow .08s; }
+}
+@media (forced-colors: active) {
+  .dk-word-now { background: Highlight; color: HighlightText; box-shadow: none; }
+}

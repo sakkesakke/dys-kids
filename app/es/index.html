@@ -2,6 +2,8 @@
 <html lang="es"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; object-src 'none'; base-uri 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="stylesheet" href="/reading-settings.css">
 <script src="/reading-settings.js"></script>
+<link rel="stylesheet" href="/word-highlight.css">
+<script src="/word-highlight.js"></script>
 <title>Ayuda con los deberes para niños con dislexia · Dys Kids</title>
 <meta name="description" content="Escucha preguntas escolares, divídelas en pasos y usa una recta numérica. Ayuda con los deberes para niños con dislexia.">
 <meta property="og:type" content="website">
@@ -115,7 +117,7 @@
 </section>
 <section class="panel math-panel" id="math-story">
   <h2 tabindex="-1">Comprender un problema escrito</h2>
-  <div class="math-paper"><p id="story-text"></p><p id="story-question"></p></div>
+  <div class="math-paper" id="story-paper"><p id="story-text"></p> <p id="story-question"></p></div>
   <div class="actions">
     <button id="story-listen">Leer el problema en voz alta</button>
     <button id="story-stop">Detener audio</button>

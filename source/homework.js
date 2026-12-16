@@ -207,6 +207,7 @@ function bindHomework() {
         status.textContent = 'Audio could not start. Try another voice language or use the text above.';
       }
     };
+    window.DysKidsHighlight?.attach(speech, $('homework-piece'));
     window.speechSynthesis.speak(speech);
   };
 

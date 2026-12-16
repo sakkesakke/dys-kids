@@ -55,6 +55,7 @@ function bindHomeworkCoach() {
         status.textContent = "No se pudo iniciar el audio. Lee la pista de arriba.";
       }
     };
+    window.DysKidsHighlight?.attach(speech, output);
     window.speechSynthesis.speak(speech);
   };
 }

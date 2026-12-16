@@ -201,6 +201,7 @@ function bindSchool(){
   speech.lang = voice.lang;
   speech.voice = voice;
   speech.onerror=event=>{if(!['interrupted','canceled'].includes(event.error)&&$('readingStatus'))$('readingStatus').textContent="Vérifie les réglages de synthèse vocale du navigateur."};
+  window.DysKidsHighlight?.attach(speech, $('piece'));
   window.speechSynthesis.speak(speech);
  };
  $('assignment').value=plan?.title||'';
@@ -362,7 +363,9 @@ function bindQuest(){
  $('quest-speak').onclick=async()=>{
   const voice=await getLocalVoice(language);
   if(!voice || !window.SpeechSynthesisUtterance){$('quest-hint-text').textContent="Aucune voix hors ligne n’est disponible dans cette langue. Tu peux toujours lire le texte.";return}
-  stopAudio();const speech=new SpeechSynthesisUtterance($('quest-question').textContent);speech.voice=voice;speech.lang=voice.lang;speech.rate=Number(pace);window.speechSynthesis.speak(speech);
+  stopAudio();const speech=new SpeechSynthesisUtterance($('quest-question').textContent);speech.voice=voice;speech.lang=voice.lang;speech.rate=Number(pace);
+  window.DysKidsHighlight?.attach(speech, $('quest-question'));
+  window.speechSynthesis.speak(speech);
  };
  $('quest-hint').onclick=()=>{$('quest-hint-text').textContent="Pars du premier nombre. Continue à compter avec le deuxième groupe de points."};
  $('quest-next').onclick=()=>{if(current<rounds.length-1){current++;draw();$('quest-title').focus()}else{$('quest-feedback').textContent="Tu as terminé ! Tu peux rejouer quand tu veux.";$('quest-next').textContent="Rejouer";$('quest-next').onclick=()=>{current=0;draw();bindQuest()}}};

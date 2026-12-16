@@ -55,6 +55,7 @@ function bindHomeworkCoach() {
         status.textContent = "La lecture n’a pas démarré. Lis l’indice ci-dessus.";
       }
     };
+    window.DysKidsHighlight?.attach(speech, output);
     window.speechSynthesis.speak(speech);
   };
 }

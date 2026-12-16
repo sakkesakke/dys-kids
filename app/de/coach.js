@@ -55,6 +55,7 @@ function bindHomeworkCoach() {
         status.textContent = "Die Wiedergabe konnte nicht starten. Lies den Tipp oben.";
       }
     };
+    window.DysKidsHighlight?.attach(speech, output);
     window.speechSynthesis.speak(speech);
   };
 }

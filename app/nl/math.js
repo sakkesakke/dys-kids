@@ -107,6 +107,8 @@ function bindMathStory() {
         status.textContent = "Het voorlezen startte niet. Je kunt de som hierboven lezen.";
       }
     };
+    // The paper shows the same words, with one space between story and question, as the voice reads.
+    window.DysKidsHighlight?.attach(speech, $('story-paper'));
     window.speechSynthesis.speak(speech);
   };
   $('story-stop').onclick = stopAudio;

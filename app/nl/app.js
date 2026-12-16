@@ -201,6 +201,7 @@ function bindSchool(){
   speech.lang = voice.lang;
   speech.voice = voice;
   speech.onerror=event=>{if(!['interrupted','canceled'].includes(event.error)&&$('readingStatus'))$('readingStatus').textContent="Controleer de voorleesinstellingen van je browser."};
+  window.DysKidsHighlight?.attach(speech, $('piece'));
   window.speechSynthesis.speak(speech);
  };
  $('assignment').value=plan?.title||'';
@@ -362,7 +363,9 @@ function bindQuest(){
  $('quest-speak').onclick=async()=>{
   const voice=await getLocalVoice(language);
   if(!voice || !window.SpeechSynthesisUtterance){$('quest-hint-text').textContent="Voor deze taal is er geen stem op dit apparaat. Je kunt de tekst wel lezen.";return}
-  stopAudio();const speech=new SpeechSynthesisUtterance($('quest-question').textContent);speech.voice=voice;speech.lang=voice.lang;speech.rate=Number(pace);window.speechSynthesis.speak(speech);
+  stopAudio();const speech=new SpeechSynthesisUtterance($('quest-question').textContent);speech.voice=voice;speech.lang=voice.lang;speech.rate=Number(pace);
+  window.DysKidsHighlight?.attach(speech, $('quest-question'));
+  window.speechSynthesis.speak(speech);
  };
  $('quest-hint').onclick=()=>{$('quest-hint-text').textContent="Begin met het eerste getal. Tel verder met de tweede groep stippen."};
  $('quest-next').onclick=()=>{if(current<rounds.length-1){current++;draw();$('quest-title').focus()}else{$('quest-feedback').textContent="Je bent klaar! Je mag altijd opnieuw spelen.";$('quest-next').textContent="Opnieuw spelen";$('quest-next').onclick=()=>{current=0;draw();bindQuest()}}};
