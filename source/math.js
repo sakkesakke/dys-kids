@@ -107,6 +107,8 @@ function bindMathStory() {
         status.textContent = 'Audio could not start. You can still read the problem above.';
       }
     };
+    // The paper shows the same words, with one space between story and question, as the voice reads.
+    window.DysKidsHighlight?.attach(speech, $('story-paper'));
     window.speechSynthesis.speak(speech);
   };
   $('story-stop').onclick = stopAudio;
