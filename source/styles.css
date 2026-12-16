@@ -194,6 +194,23 @@ button:disabled{opacity:.55;cursor:default}
 .guide p, .guide li { max-width: 65ch }
 .guide .start-link { margin-block: .6rem 1.2rem }
 :root { font-size: 112.5%; }
+/* Reading settings scale from this site's own base size, so M stays the normal size. */
+html.rs-on:root { font-size: calc(112.5% * var(--rs-scale, 1)); }
+/* Larger text and wide spacing: long words wrap instead of making a phone scroll sideways. */
+html.rs-on main, html.rs-font-easy main { overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  /* Keep table words whole: the table scrolls inside its own box. */
+  :is(html.rs-on, html.rs-font-easy) .place-grid { display: block; overflow-x: auto; }
+  :is(html.rs-on, html.rs-font-easy) .place-grid :is(th, td) { overflow-wrap: normal; }
+  :is(html.rs-on, html.rs-font-easy) .counter-dots { grid-template-columns: repeat(5, minmax(0, 2.2rem)); }
+  :is(html.rs-on, html.rs-font-easy) .counter-dot { width: auto; height: auto; aspect-ratio: 1; }
+  /* Titles are already large: cap them by screen width so a word is not cut in two. */
+  :is(html.rs-on, html.rs-font-easy) main h1 { font-size: min(1.9rem, 7.4vw) !important; }
+  :is(html.rs-on, html.rs-font-easy) main .clubhouse-heading { padding-inline: 0; }
+  :is(html.rs-on, html.rs-font-easy) main .activity-choice { gap: 10px; padding-inline: 12px; }
+  :is(html.rs-on, html.rs-font-easy) main .activity-choice strong { font-size: min(1.1rem, 5.2vw); letter-spacing: normal; }
+  :is(html.rs-on, html.rs-font-easy) main .workshop-heading h1 { font-size: min(1.75rem, 6.5vw); overflow-wrap: anywhere; }
+}
 .resource-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
 .resource-links a, .install-option summary { display: inline-flex; align-items: center; min-height: 44px; }
 .resource-links a { color: #174936; font-weight: 650; text-underline-offset: .16em; }
