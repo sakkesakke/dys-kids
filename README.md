@@ -39,3 +39,7 @@ node tools/check_planner_readability.cjs
 ```
 
 Open `audit-results/planner-readability/index.html` to compare the results and screenshots. Each test context uses sample text, browser-local data, and the loopback server.
+
+## Next ideas
+
+Planned ideas for after the Mindveto launch: read `docs/NEXT-IDEAS.md` before starting new features.
